@@ -1,0 +1,282 @@
+<view class="settings-bar {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <view class="settings-group">
+    <view bindtap="cycleKeyboardMode" class="setting-item">
+      <text class="setting-label">键盘</text>
+      <view class="keyboard-mode-control">
+        <view class="mode-option {{((keyboardMode === 'normal') ? 'active' : '')}}" data-mode="normal">正序</view>
+        <view class="mode-option {{((keyboardMode === 'reversed') ? 'active' : '')}}" data-mode="reversed">倒序</view>
+        <view class="mode-option {{((keyboardMode === 'random') ? 'active' : '')}}" data-mode="random">乱序</view>
+      </view>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">触控笔</text>
+      <switch bindchange="togglePenMode" checked="{{isPenMode}}" class="setting-switch" color="{{((currentStyle === 'minimal') ? '#666' : '#178526')}}" />
+      <text class="setting-value">{{(isPenMode ? '开' : '关')}}</text>
+      <view bindtap="showPenModeInfo" class="info-btn">?</view>
+    </view>
+  </view>
+</view>
+<block wx:if="{{showPenModeDialog}}">
+  <view bindtap="hidePenModeInfo" class="dialog-overlay">
+    <view catchtap="preventBubble" class="dialog-box {{((currentStyle === 'minimal') ? 'minimal' : '')}} {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+      <view class="dialog-title">触控笔模式</view>
+      <view class="dialog-text">适合在平板上使用pencil的场景，避免出现二次点击问题。如果使用手指操作请关闭这个开关。</view>
+      <view bindtap="hidePenModeInfo" class="dialog-btn">知道了</view>
+    </view>
+  </view>
+</block>
+<view class="main-container {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <canvas canvasId="questionCanvas" style="width:794px;height:1123px;position:fixed;left:-9999px;visibility:hidden;" />
+  <view class="type-grid">
+    <block wx:for="{{array}}" wx:key="index">
+      <view bindtap="changeStyle" class="type-card {{((index == id) ? 'selected' : '')}}" data-id="{{index}}" data-tihao="{{item.tihao}}">
+        <text class="type-name">{{item.title}}</text>
+      </view>
+    </block>
+    <view bindtap="openCustomTypeModal" class="type-card {{(isCustomType ? 'selected' : '')}}">
+      <text class="type-name">{{((customTypeConfig || powerTypeConfig) ? '已定义' : '自定义')}}</text>
+    </view>
+  </view>
+  <view class="settings-panel">
+    <view bindtap="btnmode" class="setting-row">
+      <text class="row-label">题量</text>
+      <text class="row-value">{{((practiceMode === 'fast') ? '快速(10题)' : ((practiceMode === 'normal') ? '正常(15题)' : (('自定义(' + total) + '题)')))}}</text>
+      <text class="row-arrow">›</text>
+    </view>
+  </view>
+  <view class="action-buttons">
+    <view bindtap="startBtn" class="btn btn-primary">开始练习</view>
+    <view class="btn-row">
+      <view bindtap="printQuestions" class="btn btn-secondary">导出题目</view>
+      <view bindtap="navigateToHistory" class="btn btn-secondary">历史记录</view>
+    </view>
+  </view>
+  <view class="ad-container">
+    <ad bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-de512ab619f3b443" />
+  </view>
+</view>
+<view class="nback-float {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <picker bindchange="nbackModeChange" range="{{nbackModes}}" value="{{nbackModeIndex}}">
+    <view class="nback-btn">
+      <text>{{nbackModes[nbackModeIndex]}}</text>
+    </view>
+  </picker>
+  <view bindtap="showDialog" class="info-btn">?</view>
+</view>
+<tui-fab bgColor="{{bgColor}}" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+<block wx:if="{{(modeMaskStatus === 'block')}}">
+  <view bindtap="radiotap" class="modal-overlay">
+    <view catchtap="preventBubble" class="modal-content {{((currentStyle === 'minimal') ? 'minimal' : '')}} {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+      <view class="modal-header">
+        <text class="modal-title">选择题量</text>
+        <view catchtap="radiotap" class="modal-close">×</view>
+      </view>
+      <radio-group bindchange="radioChange" class="radio-group">
+        <label class="radio-item {{((tempMode === 'fast') ? 'active' : '')}}">
+          <radio checked="{{(tempMode === 'fast')}}" value="0" />
+          <view class="radio-content">
+            <text class="radio-title">快速模式</text>
+            <text class="radio-desc">10题，适合碎片时间</text>
+          </view>
+        </label>
+        <label class="radio-item {{((tempMode === 'normal') ? 'active' : '')}}">
+          <radio checked="{{(tempMode === 'normal')}}" value="1" />
+          <view class="radio-content">
+            <text class="radio-title">正常模式</text>
+            <text class="radio-desc">15题，标准练习量</text>
+          </view>
+        </label>
+        <label class="radio-item {{((tempMode === 'custom') ? 'active' : '')}}">
+          <radio checked="{{(tempMode === 'custom')}}" value="2" />
+          <view class="radio-content">
+            <text class="radio-title">自定义模式</text>
+            <block wx:if="{{(tempMode !== 'custom')}}">
+              <text class="radio-desc">5-100题自由设置</text>
+            </block>
+          </view>
+        </label>
+      </radio-group>
+      <block wx:if="{{(tempMode === 'custom')}}">
+        <view class="custom-panel">
+          <view class="slider-header">
+            <text>题目数量</text>
+            <view class="input-wrapper">
+              <input bindinput="onCustomTotalInput" class="number-input" maxlength="3" type="number" value="{{customTotal}}" />
+              <text class="input-unit">题</text>
+            </view>
+          </view>
+          <slider activeColor="{{((currentStyle === 'minimal') ? '#666' : '#178526')}}" backgroundColor="#e0e0e0" bindchange="sliderChange" blockColor="{{((currentStyle === 'minimal') ? '#666' : '#178526')}}" blockSize="24" class="custom-slider" max="100" min="5" value="{{customTotal}}" />
+          <block wx:if="{{inputError}}">
+            <view class="error-hint">请输入5-100之间的数字</view>
+          </block>
+        </view>
+      </block>
+      <view class="modal-footer">
+        <view bindtap="confirmMode" class="btn btn-primary">确定</view>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{showCustomTypeModal}}">
+  <view class="half-screen-modal {{(showCustomTypeModal ? 'show' : '')}}">
+    <view bindtap="closeCustomTypeModal" class="half-mask" />
+    <view class="half-screen-content {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+      <view class="half-header">
+        <view class="tab-container">
+          <view bindtap="switchCustomTab" class="tab-item {{((customTab === 'standard') ? 'active' : '')}}" data-tab="standard">标准运算</view>
+          <view bindtap="switchCustomTab" class="tab-item {{((customTab === 'power') ? 'active' : '')}}" data-tab="power">幂运算</view>
+        </view>
+        <view bindtap="closeCustomTypeModal" class="half-close">×</view>
+      </view>
+      <scroll-view scrollY class="half-body">
+        <block wx:if="{{(customTab === 'standard')}}">
+          <view>
+            <view class="custom-section">
+              <view class="section-label">第一个数</view>
+              <view class="digit-selector">
+                <block wx:for="{{[1, 2, 3, 4]}}" wx:for-item="digit" wx:key="digit">
+                  <view catchtap="selectFirstDigits" class="digit-option {{((customType.firstDigits == digit) ? 'active' : '')}}" data-digits="{{digit}}">{{digit}}位数</view>
+                </block>
+              </view>
+            </view>
+            <view class="custom-section">
+              <view class="section-label">运算符号（可多选）</view>
+              <view class="operator-selector">
+                <block wx:for="{{['+', '-', '×', '÷']}}" wx:for-item="op" wx:key="op">
+                  <view catchtap="toggleOperator" class="operator-option {{(tools.contains(customType.operators, op) ? 'active' : '')}}" data-operator="{{op}}">{{op}}</view>
+                </block>
+              </view>
+            </view>
+            <view class="custom-section">
+              <view class="section-label">第二个数</view>
+              <view class="second-number-type">
+                <view catchtap="selectSecondType" class="type-option {{((customType.secondType === 'digits') ? 'active' : '')}}" data-type="digits">
+                  <text class="type-label">随机位数</text>
+                </view>
+                <view catchtap="selectSecondType" class="type-option {{((customType.secondType === 'fixed') ? 'active' : '')}}" data-type="fixed">
+                  <text class="type-label">固定数字</text>
+                </view>
+                <view catchtap="selectSecondType" class="type-option {{((customType.secondType === 'range') ? 'active' : '')}}" data-type="range">
+                  <text class="type-label">随机范围</text>
+                </view>
+              </view>
+              <block wx:if="{{(customType.secondType === 'digits')}}">
+                <view class="digit-selector">
+                  <block wx:for="{{[1, 2, 3, 4]}}" wx:for-item="digit" wx:key="digit">
+                    <view catchtap="selectSecondDigits" class="digit-option {{((customType.secondDigits == digit) ? 'active' : '')}}" data-digits="{{digit}}">{{digit}}位数</view>
+                  </block>
+                </view>
+              </block>
+              <block wx:if="{{(customType.secondType === 'fixed')}}">
+                <view class="fixed-number-input">
+                  <input bindinput="onSecondFixedInput" maxlength="3" placeholder="请输入1-999之间的数字" type="number" value="{{customType.secondFixed}}" />
+                  <block wx:if="{{fixedNumberError}}">
+                    <text class="error-hint">请输入1-999之间的数字</text>
+                  </block>
+                </view>
+              </block>
+              <block wx:if="{{(customType.secondType === 'range')}}">
+                <view class="range-input-container">
+                  <view class="range-input-wrapper">
+                    <input bindinput="onSecondRangeMinInput" maxlength="4" placeholder="最小值(≥2位)" type="number" value="{{customType.secondRangeMin}}" />
+                    <text class="range-separator">~</text>
+                    <input bindinput="onSecondRangeMaxInput" maxlength="4" placeholder="最大值(≤4位)" type="number" value="{{customType.secondRangeMax}}" />
+                  </view>
+                  <block wx:if="{{rangeError}}">
+                    <text class="error-hint">请输入2-4位数的有效范围</text>
+                  </block>
+                </view>
+              </block>
+            </view>
+            <block wx:if="{{(customTypeHistory.length &gt; 0)}}">
+              <view class="custom-section">
+                <view class="section-label">最近使用</view>
+                <view class="history-grid">
+                  <block wx:for="{{customTypeHistory}}" wx:for-item="historyItem" wx:for-index="historyIndex" wx:key="historyIndex">
+                    <view catchtap="selectFromHistory" class="history-card" data-index="{{historyIndex}}">
+                      <text class="history-text">{{historyItem.label}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </block>
+          </view>
+        </block>
+        <block wx:if="{{(customTab === 'power')}}">
+          <view>
+            <view class="custom-section">
+              <view class="section-label">底数设置方式</view>
+              <view class="second-number-type">
+                <view catchtap="selectPowerRangeType" class="type-option {{((powerType.rangeType === 'range') ? 'active' : '')}}" data-type="range">
+                  <text class="type-label">按范围</text>
+                </view>
+                <view catchtap="selectPowerRangeType" class="type-option {{((powerType.rangeType === 'digits') ? 'active' : '')}}" data-type="digits">
+                  <text class="type-label">按位数</text>
+                </view>
+              </view>
+            </view>
+            <block wx:if="{{(powerType.rangeType === 'digits')}}">
+              <view class="custom-section">
+                <view class="section-label">底数位数</view>
+                <view class="digit-selector">
+                  <block wx:for="{{[1, 2, 3]}}" wx:for-item="digit" wx:key="digit">
+                    <view catchtap="selectBaseDigits" class="digit-option {{((powerType.baseDigits == digit) ? 'active' : '')}}" data-digits="{{digit}}">{{digit}}位数</view>
+                  </block>
+                </view>
+              </view>
+            </block>
+            <block wx:if="{{(powerType.rangeType === 'range')}}">
+              <view class="custom-section">
+                <view class="section-label">数字范围限制</view>
+                <view class="range-input-container">
+                  <view class="range-input-wrapper">
+                    <input bindinput="onBaseMinInput" class="range-input" placeholder="最小值" type="number" value="{{powerType.baseMin}}" />
+                    <text class="range-separator">~</text>
+                    <input bindinput="onBaseMaxInput" class="range-input" placeholder="最大值" type="number" value="{{powerType.baseMax}}" />
+                  </view>
+                  <block wx:if="{{powerRangeError}}">
+                    <text class="error-hint">最小值不能大于最大值</text>
+                  </block>
+                </view>
+              </view>
+            </block>
+            <view class="custom-section">
+              <view class="section-label">运算类型（可多选）</view>
+              <view class="power-mode-selector">
+                <view catchtap="togglePowerMode" class="power-mode-option {{(tools.contains(powerType.powerModes, 'square') ? 'active' : '')}}" data-mode="square">平方</view>
+                <view catchtap="togglePowerMode" class="power-mode-option {{(tools.contains(powerType.powerModes, 'cube') ? 'active' : '')}}" data-mode="cube">立方</view>
+              </view>
+            </view>
+            <block wx:if="{{(powerTypeHistory.length &gt; 0)}}">
+              <view class="custom-section">
+                <view class="section-label">最近使用</view>
+                <view class="history-grid">
+                  <block wx:for="{{powerTypeHistory}}" wx:for-item="historyItem" wx:for-index="historyIndex" wx:key="historyIndex">
+                    <view catchtap="selectFromPowerHistory" class="history-card" data-index="{{historyIndex}}">
+                      <text class="history-text">{{historyItem.label}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </block>
+          </view>
+        </block>
+      </scroll-view>
+      <view class="half-footer">
+        <view class="btn-row-half">
+          <view bindtap="closeCustomTypeModal" class="btn btn-secondary-half">取消</view>
+          <view bindtap="confirmCustomSettings" class="btn btn-primary-half">确定</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{showDialog}}">
+  <view bindtap="hideDialog" class="dialog-overlay">
+    <view catchtap="preventBubble" class="dialog-box {{((currentStyle === 'minimal') ? 'minimal' : '')}} {{(isNightMode ? 'night-mode' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+      <view class="dialog-title">N-back 模式</view>
+      <view class="dialog-text">N-back是一种可以短时间内提高大脑工作记忆的训练方法。进行任务时需要集中注意力，快速判断当前刺激是否与之前某个特定位置的刺激相同，这对工作记忆和注意力控制提出了较高的要求。用在计算练习时，需要默记住前n个题的答案并延迟作答。</view>
+      <view bindtap="hideDialog" class="dialog-btn">知道了</view>
+    </view>
+  </view>
+</block>

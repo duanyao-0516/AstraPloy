@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="wrapper">
+    <view class="top1">从数字1开始从小到大依次点击</view>
+    <view class="top">
+      <text class="label my-score">用时：{{time}}</text>
+      <text class="label my-score">当前：{{score}}</text>
+    </view>
+    <block wx:for="{{mimeMap}}" wx:for-item="row" wx:for-index="i">
+      <view class="flex-container">
+        <block wx:for="{{row}}" wx:for-item="cell" wx:for-index="j">
+          <button bindtap="digGold" class="{{((((score + 1) == cell) || (score == cell)) ? 'flex-item open' : 'flex-item open2')}}" data-value="{{cell}}" data-x="{{j}}" data-y="{{i}}">{{cell}}</button>
+        </block>
+      </view>
+    </block>
+  </view>
+</view>

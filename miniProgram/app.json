@@ -1,0 +1,130 @@
+{
+  "useExtendedLib": {
+    "weui": true
+  },
+  "permission": {},
+  "requiredPrivateInfos": [
+    "getFuzzyLocation"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/home/home",
+    "pages/quantity/index",
+    "pages/quantity/permutation/index",
+    "pages/today/today",
+    "pages/learn/learn",
+    "pages/calc/calc",
+    "pages/calcnback/calc",
+    "pages/customcalc/customcalc",
+    "pages/wait/wait",
+    "pages/logs/logs",
+    "pages/choose/choose",
+    "pages/twentyfour/index",
+    "pages/twentyfour/success",
+    "pages/grid/grid",
+    "pages/usercenter/usercenter",
+    "pages/index/index",
+    "pages/game/game",
+    "pages/youxi/youxi",
+    "pages/youxi/memory/memory",
+    "pages/youxi/lightning/lightning",
+    "pages/youxi/stroop/stroop",
+    "pages/youxi/rotate/rotate",
+    "pages/youxi/memory/game/game",
+    "pages/youxi/immediate/immediate",
+    "pages/youxi/immediate/game/game",
+    "pages/shudu/shudu",
+    "pages/shudu/game/game",
+    "pages/guessnum/guessnum",
+    "pages/guessnum/game/game",
+    "pages/ziliao/ziliao",
+    "pages/chucun/chucun",
+    "pages/tabone/tabone",
+    "pages/suiji/suiji",
+    "pages/ziliao/history/history",
+    "pages/ziliao/calc",
+    "pages/ziliao/baihuafen",
+    "pages/ziliao/fenhuabai",
+    "pages/ziliao/fenshu/fenshu",
+    "pages/ziliao/bidaxiao/bidaxiao",
+    "pages/ziliao/zengliang",
+    "pages/ziliao/column",
+    "pages/ziliao/pingjunshu",
+    "pages/ziliao/xuanze/index/index",
+    "pages/ziliao/xuanze/problem/index",
+    "pages/ziliao/xuanze/result/index",
+    "pages/ziliao/xuanze/history/index",
+    "pages/ziliao/xuanze/history/detail/index",
+    "pages/calchistory/history",
+    "pages/tomato/index/index",
+    "pages/tomato/logs/logs",
+    "pages/tomato/setting/setmore/setmore",
+    "pages/tomato/todos/todos",
+    "pages/youxi/zhaocha/zhaocha",
+    "pages/youxi/zhaocha/zhaochaselect"
+  ],
+  "preloadRule": {
+    "pages/home/home": {
+      "network": "all",
+      "packages": [
+        "package-shutui"
+      ]
+    },
+    "pages/choose/choose": {
+      "network": "all",
+      "packages": [
+        "package-shutui"
+      ]
+    }
+  },
+  "usingComponents": {
+    "tui-fab": "./components/tui-fab/tui-fab",
+    "tui-table": "./components/thorui/tui-table/tui-table",
+    "tui-tr": "./components/thorui/tui-tr/tui-tr",
+    "tui-td": "./components/thorui/tui-td/tui-td",
+    "drawer": "/components/drawer/drawer"
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#c7edcc",
+    "navigationBarTitleText": "行测小助手",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3cc51f",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "iconPath": "images/edit-default.png",
+        "selectedIconPath": "images/edit-selected.png",
+        "text": "练习"
+      },
+      {
+        "pagePath": "pages/tomato/index/index",
+        "iconPath": "images/user-default.png",
+        "selectedIconPath": "images/user-selected.png",
+        "text": "专注"
+      }
+    ]
+  },
+  "subPackages": [
+    {
+      "root": "package-shutui/",
+      "pages": [
+        "pages/shutui/index",
+        "pages/shutui/ditui/ditui",
+        "pages/shutui/jichu/jichu",
+        "pages/shutui/mi/mi",
+        "pages/shutui/yinshu/yinshu",
+        "pages/shutui/duoji/duoji",
+        "pages/shutui/jixie/jixie",
+        "pages/shutui/fenshu/fenshu",
+        "pages/shutui/unified/unified"
+      ]
+    }
+  ]
+}

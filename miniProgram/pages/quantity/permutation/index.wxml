@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="header">
+    <text class="title">排列组合训练</text>
+  </view>
+  <view class="problem-container">
+    <view class="problem-card">
+      <view class="problem-number">第 {{(currentProblemIndex + 1)}} 题 / 共 {{totalProblems}} 题</view>
+      <view class="problem-content">{{currentProblem.content}}</view>
+      <view class="options-container">
+        <block wx:for="{{currentProblem.options}}" wx:key="index">
+          <view bindtap="selectOption" class="option-item {{((selectedOption === index) ? ((isCorrect !== null) ? (isCorrect ? 'correct' : 'wrong') : 'selected') : '')}}" data-index="{{index}}">
+            <text class="option-label">{{optionLabels[index]}}</text>
+            <text class="option-content">{{item}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="button-group">
+        <button bindtap="showHint" class="hint-btn">提示</button>
+        <button bindtap="checkAnswer" class="submit-btn" disabled="{{(selectedOption === null)}}">提交答案</button>
+      </view>
+    </view>
+    <block wx:if="{{showHintCard}}">
+      <view class="hint-card">
+        <view class="hint-header">
+          <text>解题提示</text>
+          <view bindtap="closeHint" class="close-btn">×</view>
+        </view>
+        <view class="hint-content">{{currentProblem.hint}}</view>
+      </view>
+    </block>
+    <block wx:if="{{showResult}}">
+      <view class="result-card">
+        <view class="result-header {{(isCorrect ? 'correct' : 'incorrect')}}">{{(isCorrect ? '回答正确！' : '回答错误')}}</view>
+        <block wx:if="{{(!isCorrect)}}">
+          <view class="correct-answer">正确答案：{{optionLabels[currentProblem.correctOption]}}. {{currentProblem.options[currentProblem.correctOption]}}</view>
+        </block>
+        <view class="explanation">
+          <view class="explanation-title">解析：</view>
+          <view class="explanation-content">{{currentProblem.explanation}}</view>
+        </view>
+        <button bindtap="nextProblem" class="next-btn">下一题</button>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,118 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#1f1f1f' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="{{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}}">
+  <view class="container {{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}}">
+    <view class="filter-bar">
+      <picker bindchange="onTixingChange" class="filter-picker" mode="selector" range="{{tixingOptions}}">
+        <view class="picker">{{selectedTixing}}</view>
+      </picker>
+      <button bindtap="clearHistory" class="clear-btn">清除记录</button>
+    </view>
+    <block wx:if="{{isLoading}}">
+      <view class="loading-container">
+        <view class="loading-spinner" />
+        <text class="loading-text">加载中...</text>
+      </view>
+    </block>
+    <block wx:elif="{{(filteredHistories.length === 0)}}">
+      <view class="no-data">
+        <text>暂无数据</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="correct-rate">
+        <text>总正确率：{{correctRate}}%</text>
+      </view>
+      <view class="pagination-bar">
+        <view class="pagination-left">
+          <text class="pagination-label">每页</text>
+          <picker bindchange="onPageSizeChange" class="page-size-picker" mode="selector" range="{{pageSizeOptions}}">
+            <view class="page-size-value">{{pageSize}}</view>
+          </picker>
+          <text class="pagination-label">条</text>
+        </view>
+        <view class="pagination-right">
+          <text class="page-range">显示 {{pageStart}}-{{pageEnd}} / {{totalFilteredCount}}</text>
+        </view>
+      </view>
+      <view class="history-list">
+        <block wx:for="{{pagedHistories}}" wx:key="index">
+          <view class="history-item">
+            <view bindtap="toggleItem" class="history-header" data-index="{{index}}">
+              <view class="divider" />
+              <view class="history-content">
+                <text space="ensp"><text style="font-weight:600;">{{((((currentPage - 1) * pageSize) + index) + 1)}}. </text>{{item.date}} {{item.tixing}} {{item.mode}}
+答对情况：{{item.duishu}}/{{item.tishu}} 用时：{{item.timeTaken}}秒 {{item.evaluation}}</text>
+                <view class="toggle-icon {{(item.isExpanded ? 'expanded' : '')}}">▼</view>
+              </view>
+            </view>
+            <view class="button-group {{(item.isExpanded ? 'expanded' : '')}}">
+              <button bindtap="showDetail" class="detail-btn" data-index="{{index}}">查看详情</button>
+              <button bindtap="generateImage" class="share-btn" data-index="{{index}}">保存分享</button>
+              <button bindtap="startPK" class="pk-btn" data-index="{{index}}" openType="{{(((item.mode === '1-back') || (item.mode === '2-back')) ? '' : 'share')}}">PK</button>
+            </view>
+            <block wx:if="{{(item.pkResults &amp;&amp; (item.pkResults.length &gt; 0))}}">
+              <view class="pk-results">
+                <view class="pk-result-title">PK记录</view>
+                <block wx:for="{{item.pkResults}}" wx:for-item="pkResult" wx:key="id">
+                  <view class="pk-result-item">
+                    <view class="pk-result-status {{pkResult.status}}">{{((pkResult.status === 'waiting') ? '等待对方完成' : ((pkResult.challenger.score &gt; pkResult.originalScore) ? '对方胜利' : ((pkResult.challenger.score &lt; pkResult.originalScore) ? '你胜利了' : '平局')))}}</view>
+                    <block wx:if="{{(pkResult.status === 'completed')}}">
+                      <view class="pk-result-scores">
+                        <view class="score-item">
+                          <text class="score-label">你的得分</text>
+                          <text class="score-value">{{pkResult.originalScore}}%</text>
+                          <text class="score-detail">答对{{pkResult.originalCorrect}}/{{pkResult.totalQuestions}}题</text>
+                        </view>
+                        <view class="score-divider" />
+                        <view class="score-item">
+                          <text class="score-label">对方得分</text>
+                          <text class="score-value">{{pkResult.challenger.score}}%</text>
+                          <text class="score-detail">答对{{pkResult.challenger.correctCount}}/{{pkResult.challenger.totalCount}}题</text>
+                        </view>
+                      </view>
+                    </block>
+                  </view>
+                </block>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+      <view class="page-nav">
+        <button bindtap="prevPage" class="page-btn" disabled="{{(currentPage &lt;= 1)}}">上一页</button>
+        <picker bindchange="onPageJumpChange" class="page-jump-picker" mode="selector" range="{{pageOptions}}">
+          <view class="page-info">第{{currentPage}}/{{totalPages}}页</view>
+        </picker>
+        <button bindtap="nextPage" class="page-btn" disabled="{{(currentPage &gt;= totalPages)}}">下一页</button>
+      </view>
+    </block>
+  </view>
+</view>
+<block wx:if="{{showDetailModal}}">
+  <view bindtap="hideDetail" class="detail-modal {{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}}">
+    <view catchtap="preventBubble" class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">答题详情</text>
+        <text bindtap="hideDetail" class="close-btn">×</text>
+      </view>
+      <scroll-view class="modal-body" scrollY="true">
+        <block wx:for="{{currentDetail.questions}}" wx:key="index">
+          <view class="question-item {{(item.isCorrect ? 'correct' : 'wrong')}}">
+            <text class="question-text">({{(index + 1)}}) {{item.question}} = ?</text>
+            <text class="answer-text">你的答案：{{item.userAnswer}}</text>
+            <text class="correct-answer">正确答案：{{item.correctAnswer}}</text>
+            <block wx:if="{{item.questionTime}}">
+              <text class="question-time">{{item.questionTime}}s</text>
+            </block>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{use2dCanvas}}">
+  <canvas class="share-canvas" id="shareCanvas" type="2d" />
+</block>
+<block wx:else>
+  <canvas canvasId="shareCanvas" class="share-canvas" id="shareCanvasLegacy" />
+</block>

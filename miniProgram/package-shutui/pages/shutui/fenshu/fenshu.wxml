@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="sequence-display">
+    <rich-text class="katex-display" nodes="{{nodes}}" />
+  </view>
+  <view class="options-area">
+    <block wx:for="{{optionsLatex}}" wx:key="index">
+      <view bindtap="onOptionSelect" class="option-item {{((selectedOption === index) ? 'selected' : '')}} {{(hasSubmitted ? ((options[index] === correctAnswer) ? 'correct' : ((selectedOption === index) ? 'wrong' : '')) : '')}}" data-index="{{index}}">
+        <view class="option-label">{{['A', 'B', 'C', 'D'][index]}}</view>
+        <rich-text class="option-content" nodes="{{item}}" />
+      </view>
+    </block>
+  </view>
+  <view class="button-group">
+    <block wx:if="{{xianshianniu}}">
+      <button bindtap="submitAnswer" class="submit-btn">确认</button>
+    </block>
+    <button bindtap="showHint" class="hint-btn">提示</button>
+    <block wx:if="{{xianshianniu}}">
+      <button bindtap="nextQuestion" class="next-btn">下一题</button>
+    </block>
+  </view>
+  <block wx:if="{{hasSubmitted}}">
+    <view class="analysis-area">
+      <view class="analysis-title">答案解析</view>
+      <view class="analysis-content">
+        <view class="correct-answer">正确答案：{{correctAnswerDisplay}}</view>
+        <view class="sequence-analysis">
+          <text class="analysis-subtitle">数列还原（未化简形式）：</text>
+          <text>{{originalSequenceDisplay}}</text>
+        </view>
+        <view class="pattern-analysis">
+          <text class="analysis-subtitle">规律分析：</text>
+          <text>{{formula}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+  <block wx:if="{{showFormulaFlag}}">
+    <view class="hint-area">
+      <text class="hint-text">规律提示：{{formula}}</text>
+    </view>
+  </block>
+</view>

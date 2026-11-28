@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "练习历史",
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true,
+  "usingComponents": {
+    "drawer": "/components/drawer/drawer",
+    "tui-fab": "/./components/tui-fab/tui-fab",
+    "tui-table": "/./components/thorui/tui-table/tui-table",
+    "tui-td": "/./components/thorui/tui-td/tui-td",
+    "tui-tr": "/./components/thorui/tui-tr/tui-tr"
+  },
+  "__warning__": "无效的 page.json [\"enableShareAppMessage\"]、page.json [\"enableShareTimeline\"]"
+}

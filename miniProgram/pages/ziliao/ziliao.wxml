@@ -1,0 +1,237 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<block wx:if="{{(currentStyle !== 'minimal')}}">
+  <view class="container {{responsiveClass}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+    <view class="keyboard-layout-switch">
+      <text class="switch-label">键盘布局</text>
+      <switch bindchange="switchKeyboardLayout" checked="{{isReversedKeyboard}}" class="switch-control" />
+      <text class="switch-value">{{(isReversedKeyboard ? '倒序' : '正序')}}</text>
+      <icon bindtap="showKeyboardLayoutInfo" class="info-icon" size="16" type="info" />
+      <text class="switch-label">触控笔模式</text>
+      <switch bindchange="togglePenMode" checked="{{isPenMode}}" class="switch-control" />
+      <text class="switch-value">{{(isPenMode ? '开启' : '关闭')}}</text>
+      <icon bindtap="showPenModeInfo" class="info-icon" size="16" type="info" />
+    </view>
+    <view class="content-area">
+      <view class="section">
+        <view class="section-title">综合</view>
+        <view class="btn">
+          <navigator url="/pages/suiji/suiji">
+            <button>一表通算</button>
+          </navigator>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">增长相关</view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/calc">
+            <button>估算前期量</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/zengliang">
+            <button>估算增长量</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/baihuafen">
+            <button>百化分计算</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/bidaxiao/bidaxiao?type=zengliang">
+            <button>增量比大小</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/bidaxiao/bidaxiao?type=jiqi">
+            <button>基期比大小</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/column">
+            <button>年均增长率</button>
+          </navigator>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">比重相关</view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/fenshu/fenshu?type=fenshu_lt">
+            <button>分数计算（分子＜分母）</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/fenshu/fenshu?type=fenshu_gt">
+            <button>分数计算（分子＞分母）</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/fenshu/fenshu?type=jiqibizhong">
+            <button>基期比重</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/bidaxiao/bidaxiao?type=fenshu">
+            <button>分数比大小</button>
+          </navigator>
+        </view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/pingjunshu">
+            <button>年平均量</button>
+          </navigator>
+        </view>
+      </view>
+      <view class="section-low">
+        <view class="section-title">记录查看</view>
+        <view class="btn">
+          <navigator url="/pages/ziliao/history/history">
+            <button>练习历史</button>
+          </navigator>
+        </view>
+      </view>
+    </view>
+    <block wx:if="{{showAd}}">
+      <view class="ad-container">
+        <ad bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-878d101227960691" />
+      </view>
+    </block>
+    <view class="bottom-bar">
+      <view class="quick-feedback-switch">
+        <text class="switch-label-small">快速反馈</text>
+        <switch bindchange="switchFeedbackMode" checked="{{isQuickFeedback}}" class="switch-control-small" />
+        <icon bindtap="showFeedbackInfo" class="info-icon" size="16" type="info" />
+      </view>
+      <view class="bottom-ad-area">
+        <block wx:if="{{(appPlatform != 'qq')}}">
+          <view class="bottom-ad" />
+        </block>
+        <tui-fab bgColor="{{bgColor}}" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{(currentStyle === 'minimal')}}">
+  <view class="container minimal-container {{responsiveClass}}">
+    <view class="minimal-top-switches">
+      <view bindtap="switchKeyboardLayout" class="minimal-switch-row" data-checked="{{(!isReversedKeyboard)}}">
+        <text class="minimal-switch-label">键盘布局</text>
+        <text class="minimal-switch-value">{{(isReversedKeyboard ? '倒序' : '正序')}}</text>
+        <icon bindtap="showKeyboardLayoutInfo" class="minimal-info-icon" size="14" type="info" />
+      </view>
+      <view bindtap="togglePenMode" class="minimal-switch-row" data-checked="{{(!isPenMode)}}">
+        <text class="minimal-switch-label">触控笔模式</text>
+        <text class="minimal-switch-value">{{(isPenMode ? '开启' : '关闭')}}</text>
+        <icon bindtap="showPenModeInfo" class="minimal-info-icon" size="14" type="info" />
+      </view>
+      <view bindtap="switchFeedbackMode" class="minimal-switch-row" data-checked="{{(!isQuickFeedback)}}">
+        <text class="minimal-switch-label">快速反馈</text>
+        <text class="minimal-switch-value">{{(isQuickFeedback ? '开启' : '关闭')}}</text>
+        <icon bindtap="showFeedbackInfo" class="minimal-info-icon" size="14" type="info" />
+      </view>
+    </view>
+    <view class="minimal-list">
+      <view class="minimal-category">
+        <text class="minimal-category-title">综合</text>
+        <navigator class="minimal-item" url="/pages/suiji/suiji">
+          <text class="minimal-text">一表通算</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+      </view>
+      <view class="minimal-category">
+        <text class="minimal-category-title">增长相关</text>
+        <navigator class="minimal-item" url="/pages/ziliao/calc">
+          <text class="minimal-text">估算前期量</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/zengliang">
+          <text class="minimal-text">估算增长量</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/baihuafen">
+          <text class="minimal-text">百化分计算</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/bidaxiao/bidaxiao?type=zengliang">
+          <text class="minimal-text">增量比大小</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/bidaxiao/bidaxiao?type=jiqi">
+          <text class="minimal-text">基期比大小</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/column">
+          <text class="minimal-text">年均增长率</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+      </view>
+      <view class="minimal-category">
+        <text class="minimal-category-title">比重相关</text>
+        <navigator class="minimal-item" url="/pages/ziliao/fenshu/fenshu?type=fenshu_lt">
+          <text class="minimal-text">分数计算（分子＜分母）</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/fenshu/fenshu?type=fenshu_gt">
+          <text class="minimal-text">分数计算（分子＞分母）</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/fenshu/fenshu?type=jiqibizhong">
+          <text class="minimal-text">基期比重</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/bidaxiao/bidaxiao?type=fenshu">
+          <text class="minimal-text">分数比大小</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+        <navigator class="minimal-item" url="/pages/ziliao/pingjunshu">
+          <text class="minimal-text">年平均量</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+      </view>
+      <view class="minimal-category">
+        <text class="minimal-category-title">记录查看</text>
+        <navigator class="minimal-item" url="/pages/ziliao/history/history">
+          <text class="minimal-text">练习历史</text>
+          <text class="minimal-arrow">&gt;</text>
+        </navigator>
+      </view>
+    </view>
+    <block wx:if="{{showAd}}">
+      <view class="ad-container">
+        <ad bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-878d101227960691" />
+      </view>
+    </block>
+  </view>
+</block>
+<block wx:if="{{(currentStyle === 'minimal')}}">
+  <tui-fab bgColor="#333" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+</block>
+<block wx:if="{{showKeyboardLayoutDialog}}">
+  <view class="dialog-container {{((currentStyle === 'night') ? 'night-dialog' : '')}}">
+    <view bindtap="hideKeyboardLayoutInfo" class="dialog-mask" />
+    <view class="dialog-content">
+      <text class="dialog-title">键盘布局</text>
+      <text class="dialog-text">正序：数字键盘按1-9顺序排列，符合常规习惯。倒序：数字键盘按9-1倒序排列，适合特定使用场景。</text>
+      <button bindtap="hideKeyboardLayoutInfo" class="dialog-btn">知道了</button>
+    </view>
+  </view>
+</block>
+<block wx:if="{{showPenModeDialog}}">
+  <view class="dialog-container {{((currentStyle === 'night') ? 'night-dialog' : '')}}">
+    <view bindtap="hidePenModeInfo" class="dialog-mask" />
+    <view class="dialog-content">
+      <text class="dialog-title">触控笔模式</text>
+      <text class="dialog-text">适合在平板上使用pencil的场景，避免出现二次点击问题。如果使用手指操作请关闭这个开关，否则可能会影响灵敏度。</text>
+      <button bindtap="hidePenModeInfo" class="dialog-btn">知道了</button>
+    </view>
+  </view>
+</block>
+<block wx:if="{{showFeedbackDialog}}">
+  <view class="dialog-container {{((currentStyle === 'night') ? 'night-dialog' : '')}}">
+    <view bindtap="hideFeedbackInfo" class="dialog-mask" />
+    <view class="dialog-content">
+      <text class="dialog-title">快速反馈模式</text>
+      <text class="dialog-text">开启快速反馈后，答题结果将以简单形式快速显示，而不是弹出对话框，可以提高答题速度。</text>
+      <button bindtap="hideFeedbackInfo" class="dialog-btn">知道了</button>
+    </view>
+  </view>
+</block>

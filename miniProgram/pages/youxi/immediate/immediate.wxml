@@ -1,0 +1,42 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{(currentStyle !== 'minimal')}}">
+    <view class="page-header">
+      <text class="page-title">瞬间记忆</text>
+    </view>
+    <view class="section">
+      <view class="section-title">规则说明</view>
+      <view class="rule-card">
+        <text class="rule-text">屏幕上会闪现一组数字，记住它们的位置和数值</text>
+        <text class="rule-text">数字消失后，按照从小到大的顺序点击对应位置</text>
+        <text class="rule-text">锻炼工作记忆和瞬间记忆能力</text>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">选择难度</view>
+      <view class="card-group" style="grid-template-columns:repeat({{gridColumns}}, 1fr);">
+        <block wx:for="{{items}}" wx:key="name">
+          <view bindtap="beginGame" class="difficulty-card {{((item.name == name) ? 'selected' : '')}}" data-value="{{item.name}}">
+            <text class="card-name">{{item.value}}</text>
+            <block wx:if="{{item.bestRecord}}">
+              <view class="record-badge">
+                <text class="record-text">最佳：{{item.bestRecord}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+  <block wx:if="{{(currentStyle === 'minimal')}}">
+    <view class="minimal-list">
+      <block wx:for="{{items}}" wx:key="name">
+        <view bindtap="beginGame" class="minimal-item {{((item.name == name) ? 'selected' : '')}}" data-value="{{item.name}}">
+          <text class="minimal-text">{{item.value}}</text>
+          <text class="minimal-arrow">&gt;</text>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>
+<view class="bottom-spacer" />

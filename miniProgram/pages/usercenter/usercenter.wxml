@@ -1,0 +1,57 @@
+<view style="white-space:pre-wrap;margin-left:30rpx;">红包只能分散到各个练习页面领取了，见谅 美团-首页 饿了么1-基础练习 饿了么2-选择题 高德打车-填空题 电影优惠-小游戏</view>
+<view class="coupon-row" style="margin-top:40rpx;">
+  <image class="coupon-icon" src="/images/coupon/didi.png" />
+  <view class="coupon-title-s">这里就只放一个</view>
+  <view class="coupon-title-s" />
+  <view class="clearfix" />
+  <view class="coupon-banner">
+    <view class="list">
+      <view bindtap="opendidi" class="coupon-banner-didi">滴滴打车</view>
+      <view bindtap="openKbts" class="coupon-banner-kb1" />
+    </view>
+  </view>
+</view>
+<view class="container">
+  <van-divider contentPosition="center" />
+  <block wx:if="{{showModal}}">
+    <view catchtouchmove="preventTouchMove" class="mask" />
+  </block>
+  <block wx:if="{{showModal}}">
+    <view class="modalDlg">
+      <image class="erweima" src="/images/blma.png" />
+      <text>截图保存扫码识别</text>
+      <button bindtap="go" class="guanbi">关闭对话框</button>
+    </view>
+  </block>
+  <block wx:if="{{showModalWB}}">
+    <view catchtouchmove="preventTouchMoveWB" class="mask" />
+  </block>
+  <block wx:if="{{showModalWB}}">
+    <view class="modalDlg">
+      <image class="erweima" src="/images/wbma.png" />
+      <text>id：网友红领巾</text>
+      <text>截图保存扫码识别</text>
+      <text style="font-size:24rpx;">（没办法，要求减少直接跳转链接）</text>
+      <button bindtap="go">关闭对话框</button>
+    </view>
+  </block>
+  <view class="bottom-bar" style="bottom:{{(isiPhoneX ? '10%' : '10%')}};">
+    <block wx:if="{{(appPlatform != 'qq')}}">
+      <view class="bottom-ad" style="margin-bottom:15rpx;">
+        <view bindtap="submitWB" class="{{(isiPad ? 'button-small-bg-css-ipad' : 'button-small-bg-css')}}" id="weibo" style="margin-left:{{(isiPad ? 20 : 12)}}rpx;">
+          <image class="{{(isiPad ? 'small-icon-ipad' : 'small-icon')}}" mode="scaleToFill" src="../../images/icon_wb.png" />
+          <text class="{{(isiPad ? 'icon-text-ipad' : 'icon-text')}}">微博</text>
+        </view>
+        <view bindtap="submit" class="{{(isiPad ? 'button-small-bg-css-ipad' : 'button-small-bg-css')}}" id="bili" style="margin-left:{{(isiPad ? 20 : 12)}}rpx;">
+          <image class="{{(isiPad ? 'small-icon-ipad' : 'small-icon')}}" mode="scaleToFill" src="../../images/icon_bili.png" />
+          <text class="{{(isiPad ? 'icon-text-ipad' : 'icon-text')}}">B站</text>
+        </view>
+        <view bindtap="onButtonTap" class="{{(isiPad ? 'button-small-bg-css-ipad' : 'button-small-bg-css')}}" id="lianxi" style="margin-left:{{(isiPad ? 20 : 12)}}rpx;">
+          <image class="{{(isiPad ? 'small-icon-ipad' : 'small-icon')}}" mode="scaleToFill" src="../../images/icon_lx.png" />
+          <text class="{{(isiPad ? 'icon-text-ipad' : 'icon-text')}}">练习</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+<add-icon class="false-tab-icon" />

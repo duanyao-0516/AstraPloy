@@ -1,0 +1,11 @@
+<view class="bgwin" style="height:100%;display:flex;">
+  <view class="failout animated infinite rotatePositive" />
+  <view class="failin  animated infinite rotateNegtive" />
+  <view class="scoreimgs">
+    <view class="scoredesc">本次24点您用时{{timecost}}秒。</view>
+  </view>
+  <view class="choicebtns">
+    <view bindtap="btnagain" class="btnagain">再来一次</view>
+    <view bindtap="btnHome" class="btnHome">返回首页</view>
+  </view>
+</view>

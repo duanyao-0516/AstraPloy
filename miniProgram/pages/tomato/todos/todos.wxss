@@ -1,0 +1,123 @@
+.header {
+  -webkit-align-items:center;
+  align-items:center;
+  background-color:#fff;
+  border:1rpx solid #e0e0e0;
+  border-radius:10rpx;
+  box-shadow:5px 5px 5px #e0e0e0;
+  display:-webkit-flex;
+  display:flex;
+  height:90rpx;
+  margin-bottom:30rpx;
+  margin-left:3%;
+  padding:20rpx;
+  text-align:center;
+  width:94%
+}
+.back_container {
+  background-color:#ededed;
+  height:100%
+}
+.todo_container {
+  background-color:#ededed;
+  height:80%
+}
+.header .plus {
+  height:50rpx;
+  margin-right:10rpx;
+  width:50rpx
+}
+.header .new-todo {
+  -webkit-flex:1;
+  flex:1;
+  font-size:28rpx;
+  margin-left:5%;
+  margin-right:5%
+}
+.todos {
+  border-radius:10rpx;
+  margin-left:3%;
+  margin-top:10rpx;
+  width:94%
+}
+.todos .item {
+  -webkit-align-items:center;
+  align-items:center;
+  background-color:#6f879f;
+  background-image:url("https://s3.ax1x.com/2021/03/17/6cxSER.jpg");
+  background-repeat:no-repeat;
+  background-size:110%;
+  border-bottom:1rpx solid #e0e0e0;
+  border-radius:10rpx;
+  display:-webkit-flex;
+  display:flex;
+  height:120rpx;
+  margin-bottom:10rpx;
+  padding:25rpx
+}
+.todos .item:last-child {
+  border-bottom:0
+}
+.todos .item .checkbox {
+  margin-right:20rpx
+}
+.todos .item .name {
+  color:#fff;
+  -webkit-flex:1;
+  flex:1;
+  font-size:30rpx
+}
+.todos .item.completed {
+  background-color:#d5d5d5;
+  background-image:none
+}
+.todos .item.completed .name {
+  color:#888;
+  text-decoration:line-through
+}
+.footer {
+  color:#576b95;
+  display:-webkit-flex;
+  display:flex;
+  font-size:30rpx;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin:10rpx 0 30rpx;
+  padding:0 5rpx
+}
+.footer .btn {
+  border-radius:10rpx;
+  color:#c4c4c4;
+  font-size:32rpx;
+  height:50rpx;
+  margin-left:20rpx;
+  margin-right:20rpx;
+  padding-left:20rpx;
+  padding-right:20rpx;
+  text-align:center;
+  width:90rpx
+}
+.footer .foottext {
+  color:#8a8a8a;
+  font-size:30rpx;
+  margin:0 3%
+}
+.empty {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  -webkit-justify-content:center;
+  justify-content:center
+}
+.empty .title {
+  color:#444;
+  font-size:60rpx;
+  margin:200rpx 50rpx 50rpx
+}
+.empty .content {
+  color:#c4c4c4;
+  text-align:center
+}

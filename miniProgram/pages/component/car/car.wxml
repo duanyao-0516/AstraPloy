@@ -1,0 +1,76 @@
+<view class="scroll-view">
+  <view class="list">
+    <view class="item-row2">
+      <label class="item-key-g1">现期A</label>
+      <input bindinput="setA" class="item-value-g1" placeholder="请输入A" />
+      <label class="item-key-g2">现期B</label>
+      <input bindinput="setB" class="item-value-g2" placeholder="请输入B" />
+    </view>
+    <view class="item-row2">
+      <label class="item-key-g1">增长率r1</label>
+      <input bindinput="seta" class="item-value-g1" placeholder="请输入r1">%</input>
+      <label class="item-key-g2">增长率r2</label>
+      <input bindinput="setb" class="item-value-g2" placeholder="请输入r2">%</input>
+    </view>
+  </view>
+  <view class="line" />
+  <view class="list">
+    <view class="item-row1">
+      <label class="item-key-g1">基期A'=A/(1+r1)</label>
+      <text class="item-value-g1">{{A1a}}</text>
+      <label class="item-key-g2">基期B'=B/(1+r2)</label>
+      <text class="item-value-g2">{{B1b}}</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-g1">增长量x1=A-A'</label>
+      <text class="item-value-g1">{{AA1a}}</text>
+      <label class="item-key-g2">增长量x2=B-B'</label>
+      <text class="item-value-g2">{{BB1b}}</text>
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row1">
+      <label class="item-key-h2">现期比重P=A/B</label>
+      <text class="item-value-h2">{{AB}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h2">基期比重P'=A'/B'</label>
+      <text class="item-value-h2">{{A1aB1b}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h2">两期比重差d=A/B * ((r1-r2)/(1+r1))</label>
+      <text class="item-value-h2">{{ABab1a}}个百分点</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h2">比值增长率k=((r1-r2)/(1+r2))</label>
+      <text class="item-value-h2">{{ABab1b}}%</text>
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row1">
+      <label class="item-key-h1">基期和S=A'+B'</label>
+      <text class="item-value-h1">{{AB1}}</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1">基期差D=B'-A'</label>
+      <text class="item-value-h1">{{BA1}}</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1">隔年增长率r=r1+r2+r1*r2</label>
+      <text class="item-value-h1">{{abab}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1">AB和增长率r3=(A+B)/(A'+B')-1</label>
+      <text class="item-value-h1">{{ABr3}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1">AB差增长率r4=(B-A)/(B'-A')-1</label>
+      <text class="item-value-h1">{{BAr4}}%</text>
+    </view>
+  </view>
+  <view class="list">
+    <view bindtap="reflashData" class="btn-view1">
+      <button class="btn-flash2">填写数据后提交</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,374 @@
+.container {
+  box-sizing:border-box;
+  height:100%;
+  padding:0
+}
+body {
+  background:#e9f7eb
+}
+.container,.userinfo {
+  -webkit-align-items:center;
+  align-items:center
+}
+.userinfo {
+  height:210rpx;
+  -webkit-justify-content:center;
+  justify-content:center
+}
+.userinfo-avatar {
+  background:#e9f7eb;
+  border-radius:50%;
+  height:128rpx;
+  margin:20rpx;
+  width:128rpx
+}
+.userinfo-nickname {
+  color:#aaa
+}
+wx-van-cell-group,wx-van-divider {
+  width:100%
+}
+.feedback {
+  height:430rpx;
+  width:430rpx
+}
+.preview {
+  height:740rpx;
+  width:540rpx
+}
+.top {
+  height:230rpx;
+  text-align:center;
+  width:230rpx
+}
+.image {
+  float:top;
+  height:300rpx;
+  margin:0rpx;
+  width:300rpx
+}
+.bottom-bar {
+  bottom:10%;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  position:absolute
+}
+.other-app {
+  height:114rpx;
+  width:375rpx
+}
+.other-app-ipad {
+  height:86rpx;
+  width:283rpx
+}
+.btn-score {
+  height:114rpx;
+  width:330rpx
+}
+.btn-score-ipad {
+  height:86rpx;
+  width:250rpx
+}
+.button-small-bg-css {
+  border-radius:45rpx;
+  height:90rpx;
+  -webkit-justify-content:flex-start;
+  justify-content:flex-start
+}
+.button-small-bg-css,.button-small-bg-css-ipad {
+  -webkit-align-items:center;
+  align-items:center;
+  background:#fff;
+  box-shadow:14rpx 14rpx 30rpx 0 rgba(50,105,147,.5),inset 0 -8rpx 0 0 #ddebf1;
+  box-sizing:border-box;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-direction:row;
+  flex-direction:row;
+  opacity:.9
+}
+.button-small-bg-css-ipad:active,.button-small-bg-css:active {
+  background:#e4e3e3
+}
+.button-small-bg-css-ipad {
+  border-radius:36rpx;
+  height:72rpx;
+  -webkit-justify-content:center;
+  justify-content:center
+}
+.small-icon {
+  height:76rpx;
+  width:76rpx
+}
+.small-icon,.small-icon-ipad {
+  margin-bottom:6rpx;
+  margin-left:8rpx
+}
+.small-icon-ipad {
+  height:58rpx;
+  width:58rpx
+}
+.small-icon-ipad:active {
+  height:65rpx;
+  width:65rpx
+}
+.icon-text {
+  font-size:32rpx
+}
+.icon-text,.icon-text-ipad {
+  color:#333;
+  font-family:PingFangSC-Semibold;
+  letter-spacing:-0.2rpx;
+  line-height:56rpx;
+  margin-left:8rpx;
+  margin-right:16rpx;
+  text-align:left
+}
+.icon-text-ipad {
+  font-size:28rpx
+}
+.bottom-ad {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:center;
+  justify-content:center;
+  width:100%
+}
+.container {
+  margin:0rpx
+}
+.coupon-row {
+  background-color:#fff;
+  border:1px solid #eee;
+  box-shadow:3rpx 3rpx 1rpx #eee;
+  float:left;
+  margin:1rpx 30rpx 0rpx
+}
+.coupon-icon {
+  float:left;
+  height:30rpx;
+  margin:10rpx;
+  width:30rpx
+}
+.coupon-title {
+  float:left;
+  font-size:30rpx;
+  margin-top:8rpx;
+  width:310rpx
+}
+.coupon-title-s {
+  float:left;
+  font-size:25rpx;
+  margin-top:8rpx;
+  width:200rpx
+}
+.coupon-label {
+  background:linear-gradient(90deg,#f9db8d,#f8d98a);
+  border-radius:6rpx;
+  color:#61300e;
+  float:right;
+  font-size:24rpx;
+  height:38rpx;
+  line-height:38rpx;
+  margin-top:5rpx;
+  text-align:center;
+  width:150rpx
+}
+.coupon-right {
+  float:right;
+  margin:10rpx;
+  width:140rpx
+}
+.coupon-button1 {
+  background-color:#ff8300;
+  height:38rpx;
+  line-height:38rpx
+}
+.coupon-button1,.coupon-button2 {
+  border-radius:5rpx;
+  color:#fff;
+  font-size:24rpx;
+  margin-bottom:10rpx;
+  text-align:center;
+  width:140rpx
+}
+.coupon-button2 {
+  background-color:#2baeec;
+  height:48rpx;
+  line-height:48rpx
+}
+.clearfix {
+  clear:both
+}
+.coupon-banner {
+  margin:0 10rpx;
+  width:660rpx
+}
+.coupon-banner-img {
+  border-radius:10rpx;
+  height:110rpx;
+  width:330rpx
+}
+.coupon-banner-elm1 {
+  background-color:#5aa5f8
+}
+.coupon-banner-elm1,.coupon-banner-elm2 {
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:330rpx
+}
+.coupon-banner-elm2 {
+  background-color:#02b700
+}
+.coupon-banner-elm3 {
+  background-color:#60cc5f
+}
+.coupon-banner-elm3,.coupon-banner-elm4 {
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:330rpx
+}
+.coupon-banner-elm4 {
+  background-color:#5aa5f8
+}
+.coupon-banner-mt1 {
+  background-color:#fec200
+}
+.coupon-banner-mt1,.coupon-banner-mt2 {
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:330rpx
+}
+.coupon-banner-mt2 {
+  background-color:#e23e32
+}
+.coupon-banner-hua {
+  background-color:#990ee4
+}
+.coupon-banner-gao,.coupon-banner-hua {
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:330rpx
+}
+.coupon-banner-gao {
+  background-color:#207dee
+}
+.coupon-banner-didi {
+  background-color:#ff8144;
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:660rpx
+}
+.coupon-banner-dp {
+  background-color:#fec200
+}
+.coupon-banner-dp,.coupon-banner-dy {
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:330rpx
+}
+.coupon-banner-dy {
+  background-color:#2e3b3f
+}
+.coupon-banner-kb {
+  background-color:#ea460e
+}
+.coupon-banner-kb,.coupon-banner-tc {
+  border-radius:10rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:100rpx;
+  line-height:100rpx;
+  text-align:center;
+  width:330rpx
+}
+.coupon-banner-tc {
+  background-color:#5c05ae
+}
+.coupon-banner-img1 {
+  border-radius:20rpx;
+  height:120rpx;
+  width:660rpx
+}
+.list {
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-wrap:wrap;
+  flex-wrap:wrap;
+  -webkit-justify-content:space-between;
+  justify-content:space-between
+}
+.example {
+  position:relative
+}
+.examplep {
+  bottom:50rpx;
+  color:#000;
+  font-weight:300rpx;
+  left:10rpx;
+  position:absolute;
+  top:0
+}
+.exampleimg {
+  width:100%
+}
+.mask {
+  background:#000;
+  height:100%;
+  opacity:.7;
+  top:0;
+  width:100%;
+  z-index:9000
+}
+.mask,.modalDlg {
+  left:0;
+  position:fixed
+}
+.modalDlg {
+  -webkit-align-items:center;
+  align-items:center;
+  background-color:#fff;
+  border-radius:36rpx;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  height:620rpx;
+  margin:-370rpx 85rpx;
+  top:50%;
+  width:580rpx;
+  z-index:9999
+}
+.erweima {
+  height:500rpx;
+  width:500rpx
+}
+.guanbi {
+  background:#e9f7eb
+}

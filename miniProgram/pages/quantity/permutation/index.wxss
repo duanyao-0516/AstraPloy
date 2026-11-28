@@ -1,0 +1,220 @@
+.container {
+  background-color:#f5f5f5;
+  min-height:100vh;
+  padding:30rpx
+}
+.header {
+  margin-bottom:30rpx
+}
+.title {
+  color:#333;
+  display:block;
+  font-size:40rpx;
+  font-weight:700;
+  margin-bottom:20rpx;
+  text-align:center
+}
+.difficulty-selector,.type-selector {
+  background-color:#fff;
+  border-radius:10rpx;
+  box-shadow:0 2rpx 6rpx rgba(0,0,0,.05);
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:center;
+  justify-content:center;
+  margin-bottom:20rpx;
+  padding:10rpx
+}
+.difficulty-item,.type-item {
+  border-radius:8rpx;
+  color:#666;
+  font-size:28rpx;
+  margin:0 10rpx;
+  padding:12rpx 24rpx
+}
+.difficulty-item.active,.type-item.active {
+  background-color:#4285f4;
+  color:#fff
+}
+.problem-container {
+  margin-top:20rpx
+}
+.problem-card {
+  background-color:#fff;
+  border-radius:12rpx;
+  box-shadow:0 2rpx 10rpx rgba(0,0,0,.05);
+  margin-bottom:20rpx;
+  padding:30rpx
+}
+.problem-number {
+  color:#999;
+  font-size:26rpx;
+  margin-bottom:20rpx
+}
+.problem-content {
+  color:#333;
+  font-size:32rpx;
+  line-height:1.6;
+  margin-bottom:30rpx
+}
+.options-container {
+  margin-top:30rpx
+}
+.option-item {
+  border:1rpx solid #ddd;
+  border-radius:8rpx;
+  display:-webkit-flex;
+  display:flex;
+  margin-bottom:16rpx;
+  padding:20rpx;
+  transition:all .3s
+}
+.option-item.selected {
+  background-color:#e8f0fe;
+  border-color:#4285f4
+}
+.option-item.correct {
+  background-color:#e6f4ea;
+  border-color:#137333
+}
+.option-item.wrong {
+  background-color:#fce8e6;
+  border-color:#c5221f
+}
+.option-label {
+  color:#666;
+  font-weight:700;
+  width:60rpx
+}
+.option-content {
+  color:#333;
+  -webkit-flex:1;
+  flex:1
+}
+.button-group {
+  display:-webkit-flex;
+  display:flex;
+  gap:20rpx;
+  margin-top:30rpx
+}
+.hint-btn {
+  background-color:#f8f9fa;
+  color:#555;
+  -webkit-flex:1;
+  flex:1
+}
+.hint-btn,.submit-btn {
+  -webkit-align-items:center;
+  align-items:center;
+  border-radius:8rpx;
+  display:-webkit-flex;
+  display:flex;
+  font-size:32rpx;
+  height:80rpx;
+  -webkit-justify-content:center;
+  justify-content:center
+}
+.submit-btn {
+  background-color:#4285f4;
+  color:#fff;
+  -webkit-flex:2;
+  flex:2
+}
+.submit-btn[disabled] {
+  background-color:#ccc;
+  color:#999
+}
+.hint-card {
+  background-color:#fff;
+  border-left:8rpx solid #fbbc04;
+  border-radius:12rpx;
+  box-shadow:0 2rpx 10rpx rgba(0,0,0,.05);
+  margin-bottom:20rpx;
+  padding:24rpx;
+  position:relative
+}
+.hint-header {
+  color:#333;
+  font-size:30rpx;
+  font-weight:700;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin-bottom:16rpx
+}
+.close-btn,.hint-header {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex
+}
+.close-btn {
+  color:#999;
+  font-size:36rpx;
+  height:48rpx;
+  -webkit-justify-content:center;
+  justify-content:center;
+  width:48rpx
+}
+.hint-content {
+  color:#666;
+  font-size:28rpx;
+  line-height:1.6
+}
+.result-card {
+  background-color:#fff;
+  border-radius:12rpx;
+  box-shadow:0 2rpx 10rpx rgba(0,0,0,.05);
+  padding:30rpx
+}
+.result-header {
+  border-radius:8rpx;
+  font-size:36rpx;
+  font-weight:700;
+  margin-bottom:20rpx;
+  padding:20rpx 0;
+  text-align:center
+}
+.result-header.correct {
+  background-color:#e6f4ea;
+  color:#137333
+}
+.result-header.incorrect {
+  background-color:#fce8e6;
+  color:#c5221f
+}
+.correct-answer {
+  color:#c5221f;
+  font-size:30rpx;
+  margin-bottom:20rpx
+}
+.explanation {
+  background-color:#f8f9fa;
+  border-radius:8rpx;
+  margin-bottom:30rpx;
+  padding:20rpx
+}
+.explanation-title {
+  color:#333;
+  font-size:28rpx;
+  font-weight:700;
+  margin-bottom:10rpx
+}
+.explanation-content {
+  color:#666;
+  font-size:28rpx;
+  line-height:1.6
+}
+.next-btn {
+  -webkit-align-items:center;
+  align-items:center;
+  background-color:#4285f4;
+  border-radius:8rpx;
+  color:#fff;
+  display:-webkit-flex;
+  display:flex;
+  font-size:32rpx;
+  height:80rpx;
+  -webkit-justify-content:center;
+  justify-content:center;
+  width:100%
+}

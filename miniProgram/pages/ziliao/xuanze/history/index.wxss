@@ -1,0 +1,219 @@
+.title {
+  font-size:30rpx;
+  margin:10rpx;
+  padding:0rpx 0
+}
+body {
+  background:#e9f7eb
+}
+.button1 {
+  margin:20rpx
+}
+.history-item {
+  font-size:30rpx;
+  margin:20rpx 0
+}
+.divider {
+  background-color:green;
+  height:1px;
+  margin:0
+}
+.item-content {
+  padding:20rpx
+}
+.item-header {
+  margin-bottom:15rpx
+}
+.index {
+  margin-right:10rpx
+}
+.item-info {
+  font-size:28rpx
+}
+.btn-detail {
+  border-radius:24rpx;
+  font-size:24rpx;
+  height:48rpx;
+  line-height:48rpx;
+  min-width:80rpx;
+  padding:0 20rpx
+}
+.button-group {
+  gap:20rpx;
+  margin-top:20rpx
+}
+.btn-review {
+  background-color:#2196f3;
+  color:#fff
+}
+.history-container {
+  background:#e9f7eb;
+  min-height:100vh;
+  padding:clamp(15rpx,3vw,25rpx)
+}
+.title {
+  font-size:clamp(28rpx,5vw,36rpx);
+  margin:clamp(8rpx,2vh,15rpx);
+  padding:0;
+  text-align:center
+}
+.filter-bar {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin-bottom:20rpx
+}
+.filter-picker {
+  -webkit-flex:1;
+  flex:1;
+  margin-right:20rpx
+}
+.picker {
+  background:#fff;
+  border-radius:8rpx;
+  color:#333;
+  font-size:clamp(26rpx,4.5vw,32rpx);
+  padding:clamp(10rpx,2vw,15rpx) clamp(20rpx,4vw,30rpx);
+  text-align:center
+}
+.clear-btn {
+  background:#4caf50;
+  border-radius:8rpx;
+  color:#fff;
+  font-size:clamp(24rpx,4vw,30rpx);
+  height:clamp(56rpx,10vw,70rpx);
+  line-height:clamp(56rpx,10vw,70rpx);
+  padding:0 clamp(20rpx,4vw,30rpx)
+}
+.history-canvas {
+  height:clamp(200rpx,32vw,300rpx);
+  margin-bottom:20rpx;
+  width:100%
+}
+.history-item {
+  background:#fff;
+  border-radius:clamp(10rpx,2vw,16rpx);
+  font-size:clamp(26rpx,4.5vw,34rpx);
+  margin:clamp(15rpx,3vw,25rpx) 0
+}
+.history-item,.item-content {
+  padding:clamp(15rpx,3vw,25rpx)
+}
+.item-header {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  margin-bottom:clamp(10rpx,2vh,20rpx)
+}
+.index {
+  font-size:clamp(26rpx,4.5vw,34rpx);
+  font-weight:600;
+  margin-right:clamp(8rpx,2vw,15rpx)
+}
+.item-info {
+  color:#666;
+  font-size:clamp(24rpx,4vw,32rpx)
+}
+.btn-detail {
+  background-color:#4caf50;
+  border-radius:clamp(20rpx,4vw,28rpx);
+  color:#fff;
+  font-size:clamp(22rpx,4vw,28rpx);
+  height:clamp(44rpx,10vw,56rpx);
+  line-height:clamp(44rpx,10vw,56rpx);
+  margin:0 0 0 auto;
+  min-width:clamp(70rpx,15vw,90rpx);
+  padding:0 clamp(15rpx,3vw,25rpx)
+}
+.button1 {
+  background-color:green;
+  border:none;
+  border-radius:0;
+  color:#fff;
+  font-size:clamp(24rpx,4vw,30rpx);
+  height:60rpx;
+  line-height:36rpx;
+  padding:12rpx 20rpx
+}
+.button-group {
+  display:-webkit-flex;
+  display:flex;
+  gap:clamp(15rpx,3vw,25rpx);
+  -webkit-justify-content:flex-end;
+  justify-content:flex-end;
+  margin-top:clamp(15rpx,3vh,25rpx)
+}
+.history-container.minimal-mode {
+  background:#fff!important
+}
+.minimal-mode .history-item {
+  background:#fff;
+  border:2rpx solid #e0e0e0
+}
+.minimal-mode .divider {
+  background-color:#ccc
+}
+.minimal-mode .btn-detail {
+  background:#fff;
+  border:2rpx solid #333;
+  color:#333
+}
+.minimal-mode .button1 {
+  background-color:#fff!important;
+  border:none;
+  border-bottom:1rpx solid #e0e0e0;
+  color:#333!important
+}
+.minimal-mode .picker {
+  background:#fff;
+  border:2rpx solid #e0e0e0;
+  color:#333
+}
+.minimal-mode .clear-btn {
+  background:#333;
+  border:2rpx solid #333
+}
+.history-container.night-mode {
+  background:#1f1f1f!important
+}
+.night-mode .history-item {
+  background:#2d2d2d;
+  color:#e0e0e0
+}
+.night-mode .index,.night-mode .item-header {
+  color:#e0e0e0
+}
+.night-mode .item-info {
+  color:#b0b0b0
+}
+.night-mode .btn-detail {
+  background:#3d3d3d;
+  border:2rpx solid #4d4d4d;
+  color:#e0e0e0
+}
+.night-mode .divider {
+  background-color:#4a6fa5
+}
+.night-mode .button1 {
+  background-color:#2d2d2d!important;
+  border:none;
+  border-bottom:1rpx solid #4d4d4d;
+  color:#e0e0e0!important
+}
+.night-mode .picker {
+  background:#2d2d2d;
+  border:2rpx solid #4d4d4d;
+  color:#e0e0e0
+}
+.night-mode .clear-btn {
+  background:#3d3d3d;
+  border:2rpx solid #5d5d5d;
+  color:#e0e0e0
+}
+.night-mode .title {
+  color:#e0e0e0
+}

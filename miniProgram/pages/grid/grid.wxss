@@ -1,0 +1,101 @@
+.container,body {
+  height:100%
+}
+.container {
+  background:#e9f7eb;
+  overflow-y:hidden;
+  padding-top:30px;
+  width:100%
+}
+.wrapper {
+  padding:8px
+}
+.flex-container {
+  -webkit-align-items:center;
+  align-items:center;
+  border-radius:40rpx;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-flow:row;
+  flex-flow:row;
+  -webkit-justify-content:center;
+  justify-content:center;
+  line-height:1em;
+  list-style:none;
+  margin:auto;
+  padding-top:11rpx;
+  width:99%
+}
+.flex-item {
+  background:gray;
+  color:#fff;
+  -webkit-flex:1 0 auto;
+  flex:1 0 auto;
+  font-family:Lucida Console,Monaco,monospace;
+  font-size:20px;
+  font-weight:700;
+  height:60px;
+  margin:1px;
+  text-align:center
+}
+.open,.open2 {
+  background-color:#d5dbe0;
+  background-image:-moz-radial-gradient(center bottom,circle,#c5c7ca 0,hsla(216,5%,78%,0) 100px),-moz-linear-gradient(#c5c7ca,#92989c);
+  background-image:-webkit-gradient(radial,50% 100%,0,50% 100%,100,from(#c5c7ca),to(hsla(216,5%,78%,0))),-webkit-gradient(linear,0 0,0 100%,from(#c5c7ca),to(#92989c));
+  box-shadow:0 5px 0 #096e3f
+}
+.open,.open2,.open:hover {
+  -webkit-align-items:center;
+  align-items:center;
+  border-radius:15rpx;
+  color:#0f4b6d!important;
+  display:-webkit-flex;
+  display:flex;
+  font-size:65rpx;
+  font-weight:bolder;
+  font:65rpx Calibri,Arial,sans-serif;
+  height:120rpx;
+  -webkit-justify-content:center;
+  justify-content:center;
+  text-align:center;
+  text-decoration:none!important;
+  text-shadow:1px 1px 0 hsla(0,0%,100%,.4);
+  width:140rpx
+}
+.open:hover {
+  background-color:#63c7fe;
+  background-image:-moz-radial-gradient(center bottom,circle,#6dd9fa 0,rgba(109,217,250,0) 100px),-moz-linear-gradient(#63c7fe,#58bef7);
+  background-image:-webkit-gradient(radial,50% 100%,0,50% 100%,100,from(#6dd9fa),to(rgba(109,217,250,0))),-webkit-gradient(linear,0 0,0 100%,from(#63c7fe),to(#58bef7));
+  box-shadow:0 5px 0 #d87fde
+}
+.open:active {
+  background-position:0 0;
+  background-position:0 0,100% 100%,0 0,0 0;
+  bottom:-3px
+}
+.gold {
+  background:#fdff37;
+  color:#333
+}
+.flex-item:before {
+  content:"";
+  display:block;
+  float:left;
+  padding-top:100%
+}
+.top {
+  font-size:20px
+}
+.top,.top1 {
+  display:-webkit-flex;
+  display:flex;
+  line-height:2.5em;
+  text-align:center
+}
+.top1 {
+  font-size:15px
+}
+.top .label {
+  -webkit-flex:1;
+  flex:1
+}

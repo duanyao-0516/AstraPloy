@@ -1,0 +1,13 @@
+<view class="container">
+  <text style="display:block;">请做好准备，倒计时{{second}}秒，进入计算页面</text>
+  <block wx:if="{{(tihao == 6)}}">
+    <view style="margin-top:40rpx;text-align:center;font-size:15px;color:gray;">
+      <text>只计算首位,无需四舍五入,如 328÷17,答案为 1</text>
+    </view>
+  </block>
+  <block wx:if="{{(tihao == 7)}}">
+    <view style="margin-top:40rpx;text-align:center;font-size:15px;color:gray;">
+      <text>只计算前两位位,无需四舍五入,如 328÷171,答案为 18</text>
+    </view>
+  </block>
+</view>

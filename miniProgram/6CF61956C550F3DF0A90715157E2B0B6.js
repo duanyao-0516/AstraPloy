@@ -1,0 +1,2 @@
+"use strict";
+module.exports = ["#FF9292", "#F2AAC7", "#E8ABEE", "#C5A5F4", "#F29797", "#89D368", "#A4A1F5", "#A396ED", "#96A2DF", "#93BBE3", "#78CAE9", "#7DC1EC", "#59C6CB", "#64D0B6", "#6FD08F", "#80CA50", "#9CCD7C", "#A6C64C", "#C6CD48", "#C8BE44", "#7CB0E6", "#E2B861", "#EDB080", "#E2A164", "#DB896A", "#E28585", "#FA8B77", "#D66ECE", "#B688F6", "#B47DFF", "#7C98E6", "#E0AF72", "#74CF72", "#8A8DFF", "#C685D6", "#FACA52", "#FE9F76", "#DE85E7", "#82A6FF", "#EBA08C"];

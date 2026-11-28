@@ -1,0 +1,87 @@
+<view class="training-container">
+  <view class="status-bar">
+    <view class="timer">
+      <text class="label">训练用时</text>
+      <text class="value">{{time}}</text>
+    </view>
+    <view class="progress">
+      <text class="label">当前进度</text>
+      <text class="value">{{currentNumber}}/{{(level * level)}}</text>
+    </view>
+  </view>
+  <block wx:if="{{(!isStart)}}">
+    <view class="training-area">
+      <view class="countdown">
+        <text class="count-text">训练即将开始</text>
+        <text class="count-number">{{count}}</text>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="training-area">
+      <view class="grid-container">
+        <block wx:for="{{schulteGrid}}" wx:for-item="row" wx:for-index="i" wx:key="i">
+          <view class="grid-row">
+            <block wx:for="{{row}}" wx:for-item="cell" wx:for-index="j" wx:key="j">
+              <view bindtap="onButtonTap" class="grid-cell {{((currentNumber == cell) ? 'current' : '')}}" data-number="{{cell}}" id="item" style="width:{{gridSize}};height:{{gridSize}};font-size:{{fontSize}};">
+                <text>{{cell}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+  <view class="control-panel">
+    <view class="best-records">
+      <view class="record-item">
+        <text class="label">历史最佳</text>
+        <text class="value">{{score.best}}s</text>
+      </view>
+      <view class="record-item">
+        <text class="label">今日最佳</text>
+        <text class="value">{{score.bestToday}}s</text>
+      </view>
+    </view>
+    <view class="action-buttons">
+      <view bindtap="onButtonTap" class="btn help" id="btnHelp">
+        <text>训练说明</text>
+      </view>
+      <view bindtap="{{(isStart ? 'onButtonTap' : '')}}" class="btn restart {{((!isStart) ? 'disabled' : '')}}" id="btnOk">
+        <text>重新训练</text>
+      </view>
+      <view bindtap="onButtonTap" class="btn exit" id="btnBack">
+        <text>结束训练</text>
+      </view>
+    </view>
+  </view>
+</view>
+<block wx:if="{{endGame}}">
+  <view class="completion-modal">
+    <view class="modal-content">
+      <text class="modal-title">训练完成</text>
+      <view class="completion-stats">
+        <view class="stat-item">
+          <text class="label">本次用时</text>
+          <text class="value">{{time}}s</text>
+        </view>
+        <view class="stat-item">
+          <text class="label">历史最佳</text>
+          <text class="value">{{score.best}}s</text>
+        </view>
+        <view class="stat-item">
+          <text class="label">今日最佳</text>
+          <text class="value">{{score.bestToday}}s</text>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <view bindtap="onButtonTap" class="btn again" id="btnOk">
+          <text>再次训练</text>
+        </view>
+        <view bindtap="onButtonTap" class="btn finish" id="btnBack">
+          <text>完成训练</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</block>

@@ -1,0 +1,155 @@
+body {
+  background:#f5f9f6
+}
+.container {
+  -webkit-align-items:center;
+  align-items:center;
+  box-sizing:border-box;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  -webkit-justify-content:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:20rpx
+}
+.game-board {
+  background:#fff;
+  border:3rpx solid #1a3d2e;
+  border-radius:8rpx;
+  box-shadow:0 4rpx 12rpx rgba(0,0,0,.08);
+  box-sizing:border-box;
+  margin-top:20rpx
+}
+.row {
+  display:-webkit-flex;
+  display:flex
+}
+.cell {
+  border:1rpx solid #e0e0e0;
+  color:#1a3d2e;
+  -webkit-flex:1;
+  flex:1;
+  font-size:32rpx;
+  padding:4rpx;
+  text-align:center;
+  transition:all .2s ease
+}
+.cell:active {
+  background-color:#f0f7f2
+}
+.hint-text {
+  color:#ff4c4c;
+  font-weight:700
+}
+.buttons {
+  -webkit-align-items:center;
+  align-items:center;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  margin-top:30rpx;
+  width:100%
+}
+.button-container,.buttons {
+  display:-webkit-flex;
+  display:flex
+}
+.button-container {
+  gap:30rpx;
+  -webkit-justify-content:center;
+  justify-content:center
+}
+.button {
+  background:#1a3d2e;
+  border-radius:12rpx;
+  color:#fff;
+  font-size:30rpx;
+  height:80rpx;
+  line-height:80rpx;
+  text-align:center;
+  transition:all .2s ease;
+  width:200rpx
+}
+.button,.button::after {
+  border:none
+}
+.button:active {
+  background:#2d5a42;
+  -webkit-transform:translateY(2rpx);
+  transform:translateY(2rpx)
+}
+.button.hint {
+  background:#3cc51f
+}
+.button.hint:active {
+  background:#2d5a42
+}
+.result {
+  margin-top:20rpx;
+  text-align:center
+}
+.success-text {
+  color:#3cc51f
+}
+.fail-text,.success-text {
+  font-size:32rpx;
+  font-weight:600
+}
+.fail-text {
+  color:#ff4c4c
+}
+@media (max-width:375px) {
+  .container {
+    padding:10rpx
+  }
+  .button {
+    font-size:28rpx;
+    height:70rpx;
+    line-height:70rpx;
+    width:180rpx
+  }
+}
+@media (min-width:1024px) {
+  .container {
+    padding:40rpx
+  }
+  .game-board {
+    border-width:4rpx
+  }
+  .button {
+    font-size:32rpx;
+    height:90rpx;
+    line-height:90rpx;
+    width:240rpx
+  }
+}
+.landscape .container {
+  -webkit-align-items:flex-start;
+  align-items:flex-start;
+  -webkit-flex-direction:row;
+  flex-direction:row;
+  -webkit-justify-content:space-around;
+  justify-content:space-around;
+  padding-top:40rpx
+}
+.landscape .buttons {
+  margin-top:0;
+  width:auto
+}
+.landscape .button-container {
+  -webkit-flex-direction:column;
+  flex-direction:column
+}
+.harmony-os .game-board {
+  box-shadow:0 6rpx 20rpx rgba(0,0,0,.1)
+}
+.harmony-os .button {
+  box-shadow:0 4rpx 12rpx rgba(26,61,46,.15)
+}
+.ipad .game-board {
+  border-width:4rpx
+}
+.ipad .cell {
+  border-color:rgba(60,197,31,.15)
+}

@@ -1,0 +1,225 @@
+body {
+  bottom:0;
+  height:100%;
+  left:0;
+  overflow:hidden;
+  position:fixed;
+  right:0;
+  top:0;
+  width:100%
+}
+.training-container {
+  background:#e9f7eb;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  height:100vh;
+  padding:0rpx
+}
+.status-bar,.training-container {
+  display:-webkit-flex;
+  display:flex
+}
+.status-bar {
+  background:hsla(0,0%,100%,.9);
+  border-radius:12rpx;
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.1);
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin-bottom:30rpx;
+  padding:20rpx
+}
+.progress,.timer {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-direction:column;
+  flex-direction:column
+}
+.label {
+  color:#34495e;
+  font-size:24rpx;
+  margin-bottom:4rpx
+}
+.value {
+  color:#2c3e50;
+  font-size:36rpx;
+  font-weight:500
+}
+.training-area {
+  -webkit-align-items:center;
+  align-items:center;
+  background:hsla(0,0%,100%,.9);
+  border-radius:12rpx;
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.1);
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex:1;
+  flex:1;
+  -webkit-justify-content:center;
+  justify-content:center;
+  margin-bottom:10rpx
+}
+.countdown {
+  text-align:center
+}
+.count-text {
+  color:#34495e;
+  display:block;
+  font-size:32rpx;
+  margin-bottom:20rpx
+}
+.count-number {
+  color:#2c3e50;
+  font-size:80rpx;
+  font-weight:600
+}
+.grid-container {
+  padding:20rpx;
+  width:100%
+}
+.grid-row {
+  margin-bottom:10rpx
+}
+.grid-cell,.grid-row {
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:center;
+  justify-content:center
+}
+.grid-cell {
+  -webkit-align-items:center;
+  align-items:center;
+  background:hsla(0,0%,100%,.95);
+  border-radius:8rpx;
+  box-shadow:0 2rpx 4rpx rgba(0,0,0,.05);
+  margin:4rpx;
+  transition:all .3s ease
+}
+.grid-cell.current {
+  background:#27ae60;
+  color:#fff
+}
+.grid-cell:active {
+  -webkit-transform:scale(.95);
+  transform:scale(.95)
+}
+.control-panel {
+  background:hsla(0,0%,100%,.9);
+  border-radius:12rpx;
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.1);
+  padding:20rpx
+}
+.best-records {
+  border-bottom:2rpx solid rgba(44,62,80,.1);
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:space-around;
+  justify-content:space-around;
+  margin-bottom:20rpx;
+  padding-bottom:20rpx
+}
+.record-item {
+  text-align:center
+}
+.action-buttons {
+  display:-webkit-flex;
+  display:flex;
+  gap:20rpx;
+  -webkit-justify-content:space-between;
+  justify-content:space-between
+}
+.btn {
+  border-radius:8rpx;
+  box-shadow:0 2rpx 4rpx rgba(0,0,0,.1);
+  -webkit-flex:1;
+  flex:1;
+  font-size:28rpx;
+  padding:20rpx;
+  text-align:center
+}
+.btn.help {
+  background:hsla(0,0%,100%,.95);
+  color:#2c3e50
+}
+.btn.restart {
+  background:#27ae60;
+  color:#fff
+}
+.btn.restart.disabled {
+  opacity:.5;
+  pointer-events:none
+}
+.btn.exit {
+  background:#e74c3c;
+  color:#fff
+}
+.completion-modal {
+  -webkit-align-items:center;
+  align-items:center;
+  background:rgba(0,0,0,.5);
+  bottom:0;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:center;
+  justify-content:center;
+  left:0;
+  position:fixed;
+  right:0;
+  top:0;
+  z-index:1000
+}
+.modal-content {
+  background:#fff;
+  border-radius:16rpx;
+  box-shadow:0 4rpx 12rpx rgba(0,0,0,.15);
+  padding:40rpx;
+  width:80%
+}
+.modal-title {
+  color:#2c3e50;
+  font-size:36rpx;
+  font-weight:600;
+  margin-bottom:30rpx;
+  text-align:center
+}
+.completion-stats {
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  gap:20rpx;
+  margin-bottom:30rpx
+}
+.completion-stats,.stat-item {
+  display:-webkit-flex;
+  display:flex
+}
+.stat-item {
+  -webkit-align-items:center;
+  align-items:center;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  padding:10rpx 0
+}
+.value.new-record {
+  color:#27ae60;
+  font-weight:700
+}
+.record-tag {
+  color:#27ae60;
+  font-size:24rpx;
+  margin-left:10rpx
+}
+.modal-actions {
+  display:-webkit-flex;
+  display:flex;
+  gap:20rpx
+}
+.btn.again {
+  background:#27ae60;
+  color:#fff
+}
+.btn.finish {
+  background:hsla(0,0%,100%,.95);
+  border:2rpx solid #2c3e50;
+  color:#2c3e50
+}

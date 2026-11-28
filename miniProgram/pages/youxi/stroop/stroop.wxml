@@ -1,0 +1,384 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{((!gameStarted) &amp;&amp; (!showInstructions))}}">
+    <view class="difficulty-page">
+      <block wx:if="{{(currentStyle !== 'minimal')}}">
+        <view class="page-header">
+          <text class="page-title">斯特鲁普测试</text>
+        </view>
+        <view class="section">
+          <view class="section-title">规则说明</view>
+          <view class="rule-card">
+            <text class="rule-text">屏幕上会显示带有颜色的文字</text>
+            <text class="rule-text">需要忽略文字含义，根据文字颜色做出判断</text>
+            <text class="rule-text">锻炼抑制干扰信息的能力和注意力控制</text>
+          </view>
+        </view>
+        <view class="section">
+          <view class="section-title">选择难度</view>
+          <view class="difficulty-grid">
+            <view bindtap="startGame" class="diff-btn" data-level="1">
+              <view class="btn-content">
+                <view class="btn-title">难度1</view>
+                <view class="btn-desc">颜色一致性判断</view>
+                <block wx:if="{{(bestRecords[0] &amp;&amp; (bestRecords[0].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[0].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="2">
+              <view class="btn-content">
+                <view class="btn-title">难度2</view>
+                <view class="btn-desc">颜色与含义判断</view>
+                <block wx:if="{{(bestRecords[1] &amp;&amp; (bestRecords[1].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[1].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="3">
+              <view class="btn-content">
+                <view class="btn-title">难度3</view>
+                <view class="btn-desc">双文字关系判断</view>
+                <block wx:if="{{(bestRecords[2] &amp;&amp; (bestRecords[2].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[2].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="4">
+              <view class="btn-content">
+                <view class="btn-title">难度4</view>
+                <view class="btn-desc">三重关系判断</view>
+                <block wx:if="{{(bestRecords[3] &amp;&amp; (bestRecords[3].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[3].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="5">
+              <view class="btn-content">
+                <view class="btn-title">难度5</view>
+                <view class="btn-desc">带框颜色选择</view>
+                <block wx:if="{{(bestRecords[4] &amp;&amp; (bestRecords[4].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[4].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="6">
+              <view class="btn-content">
+                <view class="btn-title">难度6</view>
+                <view class="btn-desc">带框双文字判断</view>
+                <block wx:if="{{(bestRecords[5] &amp;&amp; (bestRecords[5].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[5].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="7">
+              <view class="btn-content">
+                <view class="btn-title">难度7</view>
+                <view class="btn-desc">九宫格颜色匹配</view>
+                <block wx:if="{{(bestRecords[6] &amp;&amp; (bestRecords[6].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[6].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="8">
+              <view class="btn-content">
+                <view class="btn-title">难度8</view>
+                <view class="btn-desc">配对消除</view>
+                <block wx:if="{{(bestRecords[7] &amp;&amp; (bestRecords[7].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[7].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view bindtap="startGame" class="diff-btn" data-level="9">
+              <view class="btn-content">
+                <view class="btn-title">难度9</view>
+                <view class="btn-desc">记忆匹配</view>
+                <block wx:if="{{(bestRecords[8] &amp;&amp; (bestRecords[8].accuracy === 100))}}">
+                  <view class="best-record">记录:{{(bestRecords[8].time / 1000)}}秒</view>
+                </block>
+              </view>
+            </view>
+            <view class="diff-btn empty" />
+            <view class="diff-btn empty" />
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="minimal-list">
+          <view bindtap="startGame" class="minimal-item" data-level="1">
+            <text class="minimal-text">难度1</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="2">
+            <text class="minimal-text">难度2</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="3">
+            <text class="minimal-text">难度3</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="4">
+            <text class="minimal-text">难度4</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="5">
+            <text class="minimal-text">难度5</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="6">
+            <text class="minimal-text">难度6</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="7">
+            <text class="minimal-text">难度7</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="8">
+            <text class="minimal-text">难度8</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="9">
+            <text class="minimal-text">难度9</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:if="{{showInstructions}}">
+    <view class="instruction-page">
+      <view class="instruction-title">记忆连锁判断 - 训练说明</view>
+      <view class="instruction-content">
+        <view class="instruction-section">
+          <view class="section-title">训练流程：</view>
+          <view class="section-item">1. 屏幕将依次显示5个彩色文字，每个显示2秒</view>
+          <view class="section-item">2. 请记住每个文字的颜色和含义</view>
+          <view class="section-item">3. 之后将出现5道判断题</view>
+          <view class="section-item">4. 判断题将随机考察文字之间的颜色和含义关系</view>
+        </view>
+        <view class="instruction-section">
+          <view class="section-title">判断类型：</view>
+          <view class="section-item">• 某个文字的颜色是否与另一个文字的含义一致</view>
+          <view class="section-item">• 某个文字的含义是否与另一个文字的颜色一致</view>
+        </view>
+        <view class="instruction-section">
+          <view class="section-title">评分标准：</view>
+          <view class="section-item">• 需要全部答对才能创造最佳记录</view>
+          <view class="section-item">• 答题速度越快分数越高</view>
+        </view>
+      </view>
+      <button bindtap="startMemoryTest" class="start-btn">开始测试</button>
+    </view>
+  </block>
+  <block wx:if="{{(gameStarted &amp;&amp; (!showResult))}}">
+    <view class="game-page">
+      <view class="score-board">
+        <block wx:if="{{(level !== 8)}}">
+          <text>得分: {{score}}/{{totalQuestions}}</text>
+          <text>连续正确: {{currentStreak}}</text>
+        </block>
+        <block wx:else>
+          <text>已消除: {{score}}对</text>
+        </block>
+      </view>
+      <block wx:if="{{(level === 1)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <text style="color:{{currentQuestion.color}};">{{currentQuestion.text}}</text>
+            <view class="question-type">文字的颜色与含义是否一致？</view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="true">一致</button>
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="false">不一致</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 2)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <text style="color:{{currentQuestion.color}};">{{currentQuestion.text}}</text>
+            <view class="question-type">{{((currentQuestion.questionType === 'color') ? '这个文字的颜色是什么？' : '这个文字的含义是什么？')}}</view>
+          </view>
+        </view>
+        <view class="answer-area-grid">
+          <block wx:for="{{currentQuestion.options}}" wx:key="index">
+            <button bindtap="checkAnswer" class="option-btn" data-answer="{{item}}">{{item}}</button>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{(level === 3)}}">
+        <view class="question-area">
+          <view class="question-content dual-text">
+            <view class="word-container">
+              <text class="word-text" style="color:{{currentQuestion.leftColor}};">{{currentQuestion.leftText}}</text>
+              <text class="word-text" style="color:{{currentQuestion.rightColor}};">{{currentQuestion.rightText}}</text>
+            </view>
+            <view class="question-type">{{((currentQuestion.compareType === 'colorToMeaning') ? '左边文字的颜色是否与右边文字的含义一致？' : '左边文字的含义是否与右边文字的颜色一致？')}}</view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="true">一致</button>
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="false">不一致</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 4)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <view class="framed-text45" style="border-color:{{currentQuestion.frameColor}};">
+              <text style="color:{{currentQuestion.textColor}};">{{currentQuestion.text}}</text>
+            </view>
+            <view class="question-type">
+              <block wx:if="{{(currentQuestion.compareType === 'frameToColor')}}">外框颜色是否与文字颜色一致？</block>
+              <block wx:elif="{{(currentQuestion.compareType === 'frameToMeaning')}}">外框颜色是否与文字含义一致？</block>
+              <block wx:else>文字颜色是否与文字含义一致？</block>
+            </view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="true">一致</button>
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="false">不一致</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 5)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <view class="framed-text45" style="border-color:{{currentQuestion.frameColor}};">
+              <text style="color:{{currentQuestion.textColor}};">{{currentQuestion.text}}</text>
+            </view>
+            <view class="question-type">
+              <block wx:if="{{(currentQuestion.questionType === 'textColor')}}">这个文字的颜色是什么？</block>
+              <block wx:elif="{{(currentQuestion.questionType === 'frameColor')}}">外框的颜色是什么？</block>
+              <block wx:else>这个文字的含义是什么？</block>
+            </view>
+          </view>
+        </view>
+        <view class="answer-area-grid">
+          <block wx:for="{{currentQuestion.options}}" wx:key="index">
+            <button bindtap="checkAnswer" class="option-btn" data-answer="{{item}}">{{item}}</button>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{(level === 6)}}">
+        <view class="question-area">
+          <view class="question-content dual-text">
+            <view class="word-container">
+              <view class="framed-text" style="border-color:{{currentQuestion.leftFrameColor}};">
+                <text style="color:{{currentQuestion.leftColor}};">{{currentQuestion.leftText}}</text>
+              </view>
+              <view class="framed-text" style="border-color:{{currentQuestion.rightFrameColor}};">
+                <text style="color:{{currentQuestion.rightColor}};">{{currentQuestion.rightText}}</text>
+              </view>
+            </view>
+            <view class="question-type">
+              <block wx:if="{{(currentQuestion.compareType === 'leftFrameToRightMeaning')}}">左边外框的颜色是否与右边文字的含义一致？</block>
+              <block wx:elif="{{(currentQuestion.compareType === 'leftColorToRightMeaning')}}">左边文字的颜色是否与右边文字的含义一致？</block>
+              <block wx:elif="{{(currentQuestion.compareType === 'leftMeaningToRightFrame')}}">左边文字的含义是否与右边外框的颜色一致？</block>
+              <block wx:else>左边文字的含义是否与右边文字的颜色一致？</block>
+            </view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="true">一致</button>
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="false">不一致</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 7)}}">
+        <view class="question-type">找出唯一一个文字颜色与含义相匹配的选项</view>
+        <view class="grid-container">
+          <block wx:for="{{currentQuestion.grid}}" wx:key="index">
+            <view bindtap="checkAnswer" class="grid-item" data-index="{{index}}" style="color:{{item.color}}">{{item.text}}</view>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{(level === 8)}}">
+        <view class="question-type">点击两个格子进行配对消除：文字颜色与文字含义相同即可消除</view>
+        <view class="match-grid">
+          <block wx:for="{{currentQuestion.grid}}" wx:key="index">
+            <view bindtap="selectGridItem" class="match-grid-item {{(item.selected ? 'selected' : '')}} {{(item.eliminated ? 'eliminated' : '')}}" data-index="{{index}}" style="color:{{(item.eliminated ? 'transparent' : item.color)}}">{{(item.eliminated ? '' : item.text)}}</view>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{(level === 9)}}">
+        <block wx:if="{{showingWords}}">
+          <view class="memory-phase">
+            <view class="memory-counter">第 {{(currentWordIndex + 1)}}/5 个词</view>
+            <view class="memory-word" style="color:{{currentWord.color}}">{{currentWord.text}}</view>
+            <view class="memory-progress">
+              <view class="progress-bar" style="width:{{progressWidth}}%" />
+            </view>
+          </view>
+        </block>
+        <block wx:if="{{(!showingWords)}}">
+          <view class="judge-phase">
+            <view class="question-counter">第 {{(currentQuestionIndex + 1)}}/5 题</view>
+            <view class="memory-question {{(isFlipping ? 'flipping' : '')}}">
+              <text class="question-text">{{currentQuestion.questionText}}</text>
+            </view>
+            <view class="memory-hint">
+              <text class="hint-text">提示：回忆之前显示的词语颜色和含义</text>
+            </view>
+            <view class="answer-area">
+              <button bindtap="checkMemoryAnswer" class="answer-btn" data-answer="true" disabled="{{isChecking}}">正确</button>
+              <button bindtap="checkMemoryAnswer" class="answer-btn" data-answer="false" disabled="{{isChecking}}">错误</button>
+            </view>
+            <view class="score-display">
+              <text>当前得分: {{memoryScore}}/5</text>
+            </view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </block>
+  <block wx:if="{{showResult}}">
+    <view class="result-page">
+      <view class="result-title">训练结果</view>
+      <view class="result-content">
+        <block wx:if="{{(level === 9)}}">
+          <view class="final-score">
+            <view>正确率: {{accuracyText}}%</view>
+            <view>用时: {{usedTimeText}}秒</view>
+          </view>
+          <view class="memory-review">
+            <view class="review-section">
+              <view class="section-header">记忆内容：</view>
+              <view class="word-list">
+                <block wx:for="{{memoryWords}}" wx:key="index">
+                  <view class="memory-word-item">
+                    <text>第{{(index + 1)}}个词：</text>
+                    <text style="color:{{item.color}}">{{item.text}}</text>
+                    <text>（颜色：{{item.colorName}}）</text>
+                  </view>
+                </block>
+              </view>
+            </view>
+            <view class="review-section">
+              <view class="section-header">判断题目：</view>
+              <view class="question-list">
+                <block wx:for="{{memoryQuestions}}" wx:key="index">
+                  <view class="question-item {{((memoryQuestions[index].correctAnswer === userAnswers[index]) ? 'correct' : 'wrong')}}">
+                    <text class="question-index">第{{(index + 1)}}题：</text>
+                    <text class="question-content">{{item.questionText}}</text>
+                    <view class="answer-info">
+                      <text>正确答案：{{(item.correctAnswer ? '一致' : '不一致')}}</text>
+                      <text>你的答案：{{(userAnswers[index] ? '一致' : '不一致')}}</text>
+                    </view>
+                  </view>
+                </block>
+              </view>
+            </view>
+          </view>
+        </block>
+        <block wx:elif="{{(level !== 8)}}">
+          <view>正确率: {{accuracyText}}%</view>
+          <view>用时: {{usedTimeText}}秒</view>
+          <view>最大连续正确: {{bestStreak}}</view>
+        </block>
+        <block wx:else>
+          <view>配对数: {{score}}对</view>
+          <view>用时: {{usedTimeText}}秒</view>
+        </block>
+      </view>
+      <button bindtap="backToLevels" class="back-btn">返回选择难度</button>
+    </view>
+  </block>
+</view>

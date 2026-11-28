@@ -1,0 +1,454 @@
+<view class="result">
+  <text class="tip-text" hidden="{{(currentTab != 0)}}">点击前面的标签可显示计算公式，允许误差±5%</text>
+  <view bindtap="canvasswitch">
+    <block wx:if="{{isPenMode}}">
+      <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+    </block>
+    <block wx:else>
+      <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+    </block>
+  </view>
+</view>
+<view class="scroll-view" hidden="{{(currentTab != 0)}}">
+  <view class="list">
+    <view class="item-row2">
+      <view class="half-container">
+        <label class="item-key-g1">现期A</label>
+        <text class="item-value-g1" style="font-weight:900">{{A}}</text>
+      </view>
+      <view class="half-container">
+        <label class="item-key-g2">现期B</label>
+        <text class="item-value-g2" style="font-weight:900">{{B}}</text>
+      </view>
+    </view>
+    <view class="item-row2">
+      <view class="half-container">
+        <label class="item-key-g1">增长率r1</label>
+        <text class="item-value-g1" style="font-weight:900">{{aPer}}%</text>
+      </view>
+      <view class="half-container">
+        <label class="item-key-g2">增长率r2</label>
+        <text class="item-value-g2" style="font-weight:900">{{bPer}}%</text>
+      </view>
+    </view>
+  </view>
+  <view class="line" />
+  <view class="list">
+    <view class="item-row1">
+      <view class="half-container">
+        <label bindtap="handleLabelClick" catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-g1" data-formula="A'=A/(1+r1)">基期A'</label>
+        <block wx:if="{{(!showAnswer)}}">
+          <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{(isChecking ? 'checking' : '')}} {{((currentTarget === 'userA1a') ? 'active-input' : '')}}" data-target="userA1a">{{(userA1a || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}</view>
+        </block>
+        <block wx:else>
+          <view class="answer-container">
+            <text class="answer-text">{{A1a}}</text>
+            <block wx:if="{{userA1a}}">
+              <text class="answer-text {{(answerResults['A1a'] ? 'correct-text' : 'wrong-text')}}">你：{{userA1a}}</text>
+            </block>
+            <block wx:else>
+              <text class="answer-text">未作答</text>
+            </block>
+          </view>
+        </block>
+      </view>
+      <view class="half-container">
+        <label bindtap="handleLabelClick" catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-g2" data-formula="B'=B/(1+r2)">基期B'</label>
+        <block wx:if="{{(!showAnswer)}}">
+          <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{(isChecking ? 'checking' : '')}} {{((currentTarget === 'userB1b') ? 'active-input' : '')}}" data-target="userB1b">{{(userB1b || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}</view>
+        </block>
+        <block wx:else>
+          <view class="answer-container">
+            <text class="answer-text">{{B1b}}</text>
+            <block wx:if="{{userB1b}}">
+              <text class="answer-text {{(answerResults['B1b'] ? 'correct-text' : 'wrong-text')}}">你：{{userB1b}}</text>
+            </block>
+            <block wx:else>
+              <text class="answer-text">未作答</text>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="item-row1">
+      <view class="half-container">
+        <label bindtap="handleLabelClick" catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-g1" data-formula="x1=A-A'">增长量x1</label>
+        <block wx:if="{{(!showAnswer)}}">
+          <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userAA1a') ? 'active-input' : '')}}" data-target="userAA1a">{{(userAA1a || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}</view>
+        </block>
+        <block wx:else>
+          <view class="answer-container">
+            <text class="answer-text">{{AA1a}}</text>
+            <block wx:if="{{userAA1a}}">
+              <text class="answer-text {{(answerResults['AA1a'] ? 'correct-text' : 'wrong-text')}}">你：{{userAA1a}}</text>
+            </block>
+            <block wx:else>
+              <text class="answer-text">未作答</text>
+            </block>
+          </view>
+        </block>
+      </view>
+      <view class="half-container">
+        <label bindtap="handleLabelClick" catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-g2" data-formula="x2=B-B'">增长量x2</label>
+        <block wx:if="{{(!showAnswer)}}">
+          <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userBB1b') ? 'active-input' : '')}}" data-target="userBB1b">{{(userBB1b || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}</view>
+        </block>
+        <block wx:else>
+          <view class="answer-container">
+            <text class="answer-text">{{BB1b}}</text>
+            <block wx:if="{{userBB1b}}">
+              <text class="answer-text {{(answerResults['BB1b'] ? 'correct-text' : 'wrong-text')}}">你：{{userBB1b}}</text>
+            </block>
+            <block wx:else>
+              <text class="answer-text">未作答</text>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h2" data-formula="P=A/B">现期比重P</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userAB') ? 'active-input' : '')}}" data-target="userAB" style="position:relative;">{{(userAB || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">%</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{AB}}%</text>
+          <block wx:if="{{userAB}}">
+            <text class="answer-text {{(answerResults['AB'] ? 'correct-text' : 'wrong-text')}}">你：{{userAB}}%</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h2" data-formula="P'=A'/B'">基期比重P'</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userA1aB1b') ? 'active-input' : '')}}" data-target="userA1aB1b" style="position:relative;">{{(userA1aB1b || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">%</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{A1aB1b}}%</text>
+          <block wx:if="{{userA1aB1b}}">
+            <text class="answer-text {{(answerResults['A1aB1b'] ? 'correct-text' : 'wrong-text')}}">你：{{userA1aB1b}}%</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h2" data-formula="d=A/B * ((r1-r2)/(1+r1))">两期比重差d</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userABab1a') ? 'active-input' : '')}}" data-target="userABab1a" style="position:relative;">{{(userABab1a || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">个百分点</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{ABab1a}}个百分点</text>
+          <block wx:if="{{userABab1a}}">
+            <text class="answer-text {{(answerResults['ABab1a'] ? 'correct-text' : 'wrong-text')}}">你：{{userABab1a}}个百分点</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h2" data-formula="k=((r1-r2)/(1+r2))">比值增长率k</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userABab1b') ? 'active-input' : '')}}" data-target="userABab1b" style="position:relative;">{{(userABab1b || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">%</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{ABab1b}}%</text>
+          <block wx:if="{{userABab1b}}">
+            <text class="answer-text {{(answerResults['ABab1b'] ? 'correct-text' : 'wrong-text')}}">你：{{userABab1b}}%</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h1" data-formula="S=A'+B'">基期和S</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userAB1') ? 'active-input' : '')}}" data-target="userAB1">{{(userAB1 || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}</view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{AB1}}</text>
+          <block wx:if="{{userAB1}}">
+            <text class="answer-text {{(answerResults['AB1'] ? 'correct-text' : 'wrong-text')}}">你：{{userAB1}}</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h1" data-formula="D=B'-A'">基期差D</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userBA1') ? 'active-input' : '')}}" data-target="userBA1">{{(userBA1 || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}</view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{BA1}}</text>
+          <block wx:if="{{userBA1}}">
+            <text class="answer-text {{(answerResults['BA1'] ? 'correct-text' : 'wrong-text')}}">你：{{userBA1}}</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h1" data-formula="r=r1+r2+r1*r2">隔年增长率r</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userAbab') ? 'active-input' : '')}}" data-target="userAbab" style="position:relative;">{{(userAbab || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">%</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{abab}}%</text>
+          <block wx:if="{{userAbab}}">
+            <text class="answer-text {{(answerResults['abab'] ? 'correct-text' : 'wrong-text')}}">你：{{userAbab}}%</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h1" data-formula="r3=(A+B)/(A'+B')-1">AB和增长率r3</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userABr3') ? 'active-input' : '')}}" data-target="userABr3" style="position:relative;">{{(userABr3 || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">%</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{ABr3}}%</text>
+          <block wx:if="{{userABr3}}">
+            <text class="answer-text {{(answerResults['ABr3'] ? 'correct-text' : 'wrong-text')}}">你：{{userABr3}}%</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="item-row1">
+      <label catch:longpress="handleLabelLongPress" catch:touchend="handleLabelTouchEnd" catch:touchstart="handleLabelTouchStart" class="item-key-h1" data-formula="r4=(B-A)/(B'-A')-1">AB差增长率r4</label>
+      <block wx:if="{{(!showAnswer)}}">
+        <view bindtap="{{(isDataRefreshed ? 'showKeyboard' : '')}}" class="input-value {{((currentTarget === 'userBAr4') ? 'active-input' : '')}}" data-target="userBAr4" style="position:relative;">{{(userBAr4 || (isDataRefreshed ? '请点击输入答案' : '请先刷新数据'))}}<text style="position:absolute;right:0;">%</text></view>
+      </block>
+      <block wx:else>
+        <view class="answer-container">
+          <text class="answer-text">{{BAr4}}%</text>
+          <block wx:if="{{userBAr4}}">
+            <text class="answer-text {{(answerResults['BAr4'] ? 'correct-text' : 'wrong-text')}}">你：{{userBAr4}}%</text>
+          </block>
+          <block wx:else>
+            <text class="answer-text">未作答</text>
+          </block>
+        </view>
+      </block>
+    </view>
+  </view>
+  <view class="list" style="margin-bottom:20rpx;">
+    <view>
+      <view bindtap="reflashData" class="btn-view1">
+        <button class="btn-flash1">刷新数据</button>
+      </view>
+      <view bindtap="showAnswer" class="btn-view2">
+        <button class="btn-flash2">提交答案</button>
+      </view>
+    </view>
+  </view>
+  <block wx:if="{{showAnswer}}">
+    <view class="score-view">
+      <text class="score-text">得分：{{correctCount}}/{{totalCount}}</text>
+    </view>
+  </block>
+</view>
+<view class="scroll-view" hidden="{{(currentTab != 1)}}">
+  <view class="result">
+    <view bindtap="canvasswitch">
+      <image class="caogao-icon" src="/images/caogao.png" />
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row2 custom">
+      <view class="half-container">
+        <label class="item-key-g1 custom">现期A</label>
+        <view bindtap="showKeyboard" class="item-value-g1 custom input-value {{((currentTarget === 'customA') ? 'active-input' : '')}}" data-target="customA">{{(customA || '请输入A')}}</view>
+      </view>
+      <view class="half-container">
+        <label class="item-key-g2 custom">现期B</label>
+        <view bindtap="showKeyboard" class="item-value-g2 custom input-value {{((currentTarget === 'customB') ? 'active-input' : '')}}" data-target="customB">{{(customB || '请输入B')}}</view>
+      </view>
+    </view>
+    <view class="item-row2 custom">
+      <view class="half-container">
+        <label class="item-key-g1 custom">增长率r1</label>
+        <view bindtap="showKeyboard" class="item-value-g1 custom input-value {{((currentTarget === 'customR1') ? 'active-input' : '')}}" data-target="customR1">{{(customR1 || '请输入r1')}}%</view>
+      </view>
+      <view class="half-container">
+        <label class="item-key-g2 custom">增长率r2</label>
+        <view bindtap="showKeyboard" class="item-value-g2 custom input-value {{((currentTarget === 'customR2') ? 'active-input' : '')}}" data-target="customR2">{{(customR2 || '请输入r2')}}%</view>
+      </view>
+    </view>
+  </view>
+  <view class="line" />
+  <view class="list">
+    <view class="item-row1 custom">
+      <label class="item-key-g1 custom">基期A'=A/(1+r1)</label>
+      <text class="item-value-g1 custom">{{customA1a}}</text>
+      <label class="item-key-g2 custom">基期B'=B/(1+r2)</label>
+      <text class="item-value-g2 custom">{{customB1b}}</text>
+    </view>
+    <view class="item-row1 custom">
+      <label class="item-key-g1 custom">增长量x1=A-A'</label>
+      <text class="item-value-g1 custom">{{customAA1a}}</text>
+      <label class="item-key-g2 custom">增长量x2=B-B'</label>
+      <text class="item-value-g2 custom">{{customBB1b}}</text>
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row1">
+      <label class="item-key-h2 custom">现期比重P=A/B</label>
+      <text class="item-value-h2 custom">{{customAB}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h2 custom">基期比重P'=A'/B'</label>
+      <text class="item-value-h2 custom">{{customA1aB1b}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h2 custom">两期比重差d=A/B * ((r1-r2)/(1+r1))</label>
+      <text class="item-value-h2 custom">{{customABab1a}}个百分点</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h2 custom">比值增长率k=((r1-r2)/(1+r2))</label>
+      <text class="item-value-h2 custom">{{customABab1b}}%</text>
+    </view>
+  </view>
+  <view class="list">
+    <view class="item-row1">
+      <label class="item-key-h1 custom">基期和S=A'+B'</label>
+      <text class="item-value-h1 custom">{{customAB1}}</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1 custom">基期差D=B'-A'</label>
+      <text class="item-value-h1 custom">{{customBA1}}</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1 custom">隔年增长率r=r1+r2+r1*r2</label>
+      <text class="item-value-h1 custom">{{customAbab}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1 custom">AB和增长率r3=(A+B)/(A'+B')-1</label>
+      <text class="item-value-h1 custom">{{customABr3}}%</text>
+    </view>
+    <view class="item-row1">
+      <label class="item-key-h1 custom">AB差增长率r4=(B-A)/(B'-A')-1</label>
+      <text class="item-value-h1 custom">{{customBAr4}}%</text>
+    </view>
+  </view>
+  <view class="list" style="margin-bottom:20rpx;">
+    <view>
+      <view bindtap="clearCustomData" class="btn-view1">
+        <button class="btn-flash1">清空数据</button>
+      </view>
+      <view bindtap="reflashData" class="btn-view2">
+        <button class="btn-flash2">填写数据后提交</button>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="tab-bar {{(isTabBarCollapsed ? 'collapsed' : '')}}">
+  <block wx:for="{{items}}" wx:for-index="idx" wx:key="prototype">
+    <view bindtap="swichNav" class="tab-item {{((currentTab == idx) ? 'active' : '')}}" data-current="{{idx}}">
+      <view bindtap="swichNav" class="tab-icon" data-current="{{idx}}">{{((idx === 0) ? '🎲' : '⚙️')}}</view>
+      <text bindtap="swichNav" class="tab-text" data-current="{{idx}}">{{item.text}}</text>
+    </view>
+  </block>
+</view>
+<view bindtap="toggleTabBar" class="tabbar-collapse-btn">
+  <text class="collapse-icon">{{(isTabBarCollapsed ? '▲' : '▼')}}</text>
+</view>
+<view class="tuya" hidden="{{(canvasshow == 0)}}">
+  <view class="canvasbg" />
+  <view class="canvas_area">
+    <canvas bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" canvasId="myCanvas" class="myCanvas" disableScroll="true" />
+  </view>
+  <view class="canvas_tools">
+    <button bindtap="colorMenu" class="color menu" style="background-color:{{obvious}};" />
+    <view class="firstLine" hidden="{{isColorSelect}}">
+      <view bindtap="hidecolor" class="color red" data-param="red" />
+      <view bindtap="hidecolor" class="color green" data-param="green" />
+      <view bindtap="hidecolor" class="color yellow" data-param="yellow" />
+      <view bindtap="hidecolor" class="color pink" data-param="pink" />
+      <view bindtap="hidecolor" class="color cyan" data-param="cyan" />
+      <view bindtap="hidecolor" class="color gray" data-param="gray" />
+      <view bindtap="hidecolor" class="color orange" data-param="orange" />
+      <view bindtap="hidecolor" class="color purple" data-param="purple" />
+      <view bindtap="hidecolor" class="color blackish" data-param="#808000" />
+      <view bindtap="hidecolor" class="color brown" data-param="brown" />
+      <view bindtap="hidecolor" class="color blue" data-param="blue" />
+      <view bindtap="hidecolor" class="color black" data-param="black" />
+    </view>
+    <image bindtap="clearAll" class="delete" src="../../images/delete.png" style="width:100rpx;height:100rpx;" />
+    <image bindtap="delCanvas" class="fanhui" src="../../images/fanhui.png" style="width:100rpx;height:100rpx;" />
+  </view>
+</view>
+<view class="content-bottom-padding" />
+<block wx:if="{{showFormula}}">
+  <view bindtap="handleMaskClick" class="formula-mask" />
+</block>
+<block wx:if="{{showFormula}}">
+  <view catchtap="stopPropagation" class="formula-tooltip">{{currentFormula}}</view>
+</block>
+<block wx:if="{{showCustomKeyboard}}">
+  <view class="custom-keyboard {{(showCustomKeyboard ? 'show' : '')}}">
+    <view class="keyboard-input">
+      <text>{{currentInput}}</text>
+    </view>
+    <view class="keyboard-grid">
+      <view class="keyboard-row">
+        <view bindtap="handleKeyPress" class="key" data-key="7">7</view>
+        <view bindtap="handleKeyPress" class="key" data-key="8">8</view>
+        <view bindtap="handleKeyPress" class="key" data-key="9">9</view>
+        <view bindtap="handleKeyPress" class="key function" data-key="delete">退格</view>
+      </view>
+      <view class="keyboard-row">
+        <view bindtap="handleKeyPress" class="key" data-key="4">4</view>
+        <view bindtap="handleKeyPress" class="key" data-key="5">5</view>
+        <view bindtap="handleKeyPress" class="key" data-key="6">6</view>
+        <view bindtap="handleKeyPress" class="key function" data-key="clear">清空</view>
+      </view>
+      <view class="keyboard-row">
+        <view bindtap="handleKeyPress" class="key" data-key="1">1</view>
+        <view bindtap="handleKeyPress" class="key" data-key="2">2</view>
+        <view bindtap="handleKeyPress" class="key" data-key="3">3</view>
+        <view bindtap="handleKeyPress" class="key function" data-key="minus">±</view>
+      </view>
+      <view class="keyboard-row">
+        <view bindtap="handleKeyPress" class="key" data-key="0">0</view>
+        <view bindtap="handleKeyPress" class="key" data-key="dot">.</view>
+        <view bindtap="handleKeyPress" class="key confirm" data-key="confirm" style="flex:2">确定</view>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{showCustomKeyboard}}">
+  <view bindtap="hideKeyboard" class="keyboard-mask" />
+</block>

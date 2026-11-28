@@ -1,0 +1,4 @@
+.tui-table__box {
+  box-sizing:border-box;
+  font-size:0
+}

@@ -1,0 +1,44 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="shudu main {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}" style="{{((currentStyle !== 'minimal') ? (('padding: ' + containerPadding) + 'rpx;') : '')}}">
+  <block wx:if="{{(currentStyle !== 'minimal')}}">
+    <view class="game_gz">
+      <view class="tit" style="text-align:center;">规则介绍：</view>
+      <view class="rule-text">数独是源自18世纪瑞士的一种数学游戏，</view>
+      <view class="rule-text">玩家需要根据9×9盘面上的已知数字，推理出所有剩余空格的数字，</view>
+      <view class="rule-text">让每行、每列以及每宫填入数字1-9且不能重复。</view>
+      <view class="rule-text highlight">数独类题目在行测"判断推理"模块真题中曾直接出现。</view>
+    </view>
+    <view class="game_sz">
+      <view class="tit" style="text-align:center;">选择难度：</view>
+      <view class="gli">
+        <view class="name" />
+        <radio-group bindchange="radioChange" class="radio-group">
+          <block wx:for="{{items}}" wx:key="{{key}}">
+            <label class="radio {{(deviceInfo.isTablet ? 'radio-tablet' : '')}}">
+              <radio checked="{{item.checked}}" color="#666666" value="{{item.name}}" />
+              <text class="radio-text">{{item.value}}</text>
+            </label>
+          </block>
+        </radio-group>
+      </view>
+    </view>
+    <view bindtap="beginGame" class="btn_begin {{(deviceInfo.isTablet ? 'btn-tablet' : '')}}" style="background:{{color}};width:{{btnWidth}}rpx;height:{{btnHeight}}rpx;line-height:{{btnHeight}}rpx;">马上开始</view>
+  </block>
+  <block wx:if="{{(currentStyle === 'minimal')}}">
+    <view class="minimal-list">
+      <view bindtap="beginGame" class="minimal-item" data-level="1">
+        <text class="minimal-text">初级</text>
+        <text class="minimal-arrow">&gt;</text>
+      </view>
+      <view bindtap="beginGame" class="minimal-item" data-level="2">
+        <text class="minimal-text">中级</text>
+        <text class="minimal-arrow">&gt;</text>
+      </view>
+      <view bindtap="beginGame" class="minimal-item" data-level="3">
+        <text class="minimal-text">高级</text>
+        <text class="minimal-arrow">&gt;</text>
+      </view>
+    </view>
+  </block>
+</view>
+<view style="height:20rpx;width:100%;" />

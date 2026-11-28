@@ -1,0 +1,51 @@
+<view class="fab-container">
+  <button bindtap="goToPage2" class="fab-btn" hoverClass="none">
+    <image class="fab-icon" src="" />
+    <text class="fab-text">记录</text>
+  </button>
+  <button bindtap="goToPage3" class="fab-btn" hoverClass="none">
+    <image class="fab-icon" src="" />
+    <text class="fab-text">设置</text>
+  </button>
+</view>
+<view class="fab-container-left" />
+<view class="container timer {{(isRuning ? 'timer--runing' : '')}}">
+  <view class="weui-cells weui-cells_after-title">
+    <view class="weui-cell weui-cell_select">
+      <view class="weui-cell__hd">
+        <image src="../../../images/fores.png" style="margin:0 16px;vertical-align:middle;width:20px;height:20px;" />
+      </view>
+      <view class="weui-cell__bd">白噪声</view>
+      <view class="weui-cell__bd" style="margin-left:150rpx;">
+        <picker bindchange="changemusic" range="{{music}}" value="{{musicIndex}}">
+          <view class="weui-select weui-select_in-select-after" style="padding-left:100rpx;">{{music[musicIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+  <view class="timer_main">
+    <view class="timer_time-wrap">
+      <view class="timer_progress_mask" />
+      <view class="timer_progress timer_left">
+        <view class="timer_circle timer_circle--left" style="transform:rotate({{leftDeg}}deg);" />
+      </view>
+      <view class="timer_progress timer_right">
+        <view class="timer_circle timer_circle--right" style="transform:rotate({{rightDeg}}deg);" />
+      </view>
+      <block wx:if="{{(!completed)}}">
+        <text class="timer_time">{{remainTimeText}}</text>
+      </block>
+      <block wx:if="{{isRuning}}">
+        <text animation="{{nameAnimation}}" class="timer_taskName">{{taskName}}{{(completed ? '已完成！' : '中')}}</text>
+      </block>
+      <block wx:if="{{completed}}">
+        <image class="timer_done" src="../../image/complete.png" />
+      </block>
+    </view>
+    <input bindinput="changeLogName" class="timer_inputname" placeholder="自定义任务名" placeholderStyle="color:#bfbfbf" type="text" />
+  </view>
+  <view class="timer_footer">
+    <view bindtap="startTimer" class="timer_ctrl {{((isRuning &amp;&amp; (timerType == 'rest')) ? 'hide' : '')}}" data-type="work">{{(isRuning ? '退出' : '学习')}}</view>
+    <view bindtap="startTimer" class="timer_ctrl_2 {{((isRuning &amp;&amp; (timerType == 'work')) ? 'hide' : '')}}" data-type="rest">{{(isRuning ? '退出' : '休息 ')}}</view>
+  </view>
+</view>

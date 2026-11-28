@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="weui-cells__title">时长设置（分钟）</view>
+  <view class="section panel">
+    <text class="section_title">学习</text>
+    <view class="section_body">
+      <slider bindchange="changeWorkTime" leftIcon="cancel" max="60" min="1" rightIcon="success_no_circle" showValue="true" value="{{workTime}}" />
+    </view>
+    <text class="section_title">休息</text>
+    <view class="section_body">
+      <slider bindchange="changeRestTime" leftIcon="cancel" max="30" min="1" rightIcon="success_no_circle" showValue="true" value="{{restTime}}" />
+    </view>
+  </view>
+  <view class="weui-cells__title">通用</view>
+  <view class="weui-cells weui-cells_after-title">
+    <view class="weui-cell weui-cell_switch">
+      <view class="weui-cell__bd">振动</view>
+      <view class="weui-cell__ft">
+        <switch bindchange="changevib" checked="{{vibison}}" type="switch" />
+      </view>
+    </view>
+    <view class="weui-cell weui-cell_switch">
+      <view class="weui-cell__bd">音效</view>
+      <view class="weui-cell__ft">
+        <switch bindchange="switchSound" checked="{{soundison}}" type="switch" />
+      </view>
+    </view>
+    <view class="weui-cell weui-cell_switch">
+      <view class="weui-cell__bd">屏幕常亮</view>
+      <view class="weui-cell__ft">
+        <switch bindchange="changeSCon" checked="{{keepSCon}}" type="switch" />
+      </view>
+    </view>
+  </view>
+</view>
+<block wx:if="{{topTips}}">
+  <view class="weui-toptips weui-toptips_warn fadeIn {{(tophide ? 'fadeOut' : '')}}">专注计时完成后，将会振动提醒</view>
+</block>

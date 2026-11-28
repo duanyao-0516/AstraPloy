@@ -1,0 +1,133 @@
+.scroll-view {
+  height:100%;
+  width:100%
+}
+body {
+  background:#e9f7eb
+}
+.line {
+  background:#c7edcc;
+  height:2rpx;
+  width:100%
+}
+.item-row1,.item-row2 {
+  background-color:#e9f7eb;
+  border-bottom:2rpx solid #eee;
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  padding-left:2%;
+  padding-right:2%;
+  width:100%
+}
+.item-row2 {
+  height:60rpx
+}
+.item-key-g1 {
+  background-color:#61b055
+}
+.item-key-g1,.item-key-g2 {
+  -webkit-align-items:center;
+  align-items:center;
+  color:#fff;
+  display:-webkit-flex;
+  display:flex;
+  font-size:31rpx;
+  width:25%
+}
+.item-key-g2 {
+  background-color:#bb915a
+}
+.item-key {
+  -webkit-align-items:center;
+  align-items:center;
+  background-color:#44afe9;
+  color:#fff;
+  display:-webkit-flex;
+  display:flex;
+  font-size:31rpx;
+  width:50%
+}
+.item-key-h1 {
+  background-color:#825b94
+}
+.item-key-h1,.item-key-h2 {
+  -webkit-align-items:center;
+  align-items:center;
+  color:#fff;
+  display:-webkit-flex;
+  display:flex;
+  font-size:31rpx;
+  width:65%
+}
+.item-key-h2 {
+  background-color:#45a6c7
+}
+.item-key wx-text {
+  color:#666;
+  font-size:31rpx
+}
+.item-value {
+  background:#c0d8f7;
+  width:50%
+}
+.item-value,.item-value-h1 {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  font-size:31rpx;
+  padding-left:10rpx;
+  position:relative
+}
+.item-value-h1 {
+  background:#d6c3df;
+  width:35%
+}
+.item-value-h2 {
+  background:#a6ccd9;
+  padding-left:10rpx;
+  position:relative;
+  width:35%
+}
+.item-value-g1,.item-value-h2 {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex;
+  font-size:31rpx
+}
+.item-value-g1 {
+  background:#97c072;
+  width:25%
+}
+.item-value-g2 {
+  -webkit-align-items:center;
+  align-items:center;
+  background:#ddc7a9;
+  display:-webkit-flex;
+  display:flex;
+  font-size:31rpx;
+  width:25%
+}
+.item-value wx-text {
+  color:#333;
+  font-size:31rpx
+}
+.btn-flash1 {
+  background-color:#c7edcc;
+  color:#000
+}
+.btn-flash2 {
+  background-color:#e593ba;
+  color:#000
+}
+.btn-flash1:active {
+  background-color:#4ee762;
+  color:#fff
+}
+.btn-flash2:active {
+  background-color:#eb4f7e;
+  color:#fff
+}

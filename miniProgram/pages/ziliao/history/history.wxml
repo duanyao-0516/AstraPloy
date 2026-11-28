@@ -1,0 +1,62 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000' : ((currentStyle === 'minimal') ? '#fff' : '#e9f7eb'))}}" />
+<view class="container {{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}}">
+  <view class="filter-bar">
+    <picker bindchange="onTixingChange" class="filter-picker" mode="selector" range="{{tixingOptions}}">
+      <view class="picker">{{selectedTixing}}</view>
+    </picker>
+    <button bindtap="clearHistory" class="clear-btn">清除记录</button>
+  </view>
+  <block wx:if="{{isLoading}}">
+    <view class="loading-container">
+      <view class="loading-spinner" />
+      <text class="loading-text">加载中...</text>
+    </view>
+  </block>
+  <block wx:elif="{{(filteredHistories.length === 0)}}">
+    <view class="no-data">
+      <text>暂无数据</text>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="correct-rate">
+      <text>总正确率：{{correctRate}}%</text>
+    </view>
+    <view class="history-list">
+      <block wx:for="{{filteredHistories}}" wx:key="index">
+        <view class="history-item">
+          <view bindtap="toggleItem" class="history-header" data-index="{{index}}">
+            <view class="divider" />
+            <view class="history-content">
+              <text space="ensp"><text style="font-weight:600;">{{(index + 1)}}. </text>{{item.date}} {{item.tixing}}
+答对情况：{{item.duishu}}/{{item.tishu}} 用时：{{item.timeTaken}}秒 </text>
+              <view class="toggle-icon {{(item.isExpanded ? 'expanded' : '')}}">▼</view>
+            </view>
+          </view>
+          <view class="button-group {{(item.isExpanded ? 'expanded' : '')}}">
+            <button bindtap="showDetail" class="detail-btn" data-index="{{index}}">查看详情</button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>
+<block wx:if="{{showDetailModal}}">
+  <view class="detail-modal {{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">答题详情</text>
+        <text bindtap="hideDetail" class="close-btn">×</text>
+      </view>
+      <scroll-view class="modal-body" scrollY="true">
+        <block wx:for="{{currentDetail.questions}}" wx:key="index">
+          <view class="question-item {{(item.isCorrect ? 'correct' : 'wrong')}}">
+            <text class="question-text">({{(index + 1)}}) {{item.question}}</text>
+            <text class="answer-text">你的答案：{{item.userAnswer}}</text>
+            <text class="correct-answer">正确答案：{{item.correctAnswer}}</text>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+</block>
+<canvas class="share-canvas" id="shareCanvas" type="2d" />

@@ -1,0 +1,27 @@
+<view class="game main {{responsiveClass}}">
+  <view class="top">
+    <view class="value center">{{value}}</view>
+    <view bindtap="resetData" class="btn_begin">重开一局</view>
+    <view bindtap="seeData" class="btn_begin see">任性看答案</view>
+  </view>
+  <block wx:if="{{isanswer}}">
+    <view class="answer center">
+      <text>{{guess}}</text>
+    </view>
+  </block>
+  <view class="gbox">
+    <block wx:for="{{list}}" wx:key="{{key}}">
+      <view class="li center" style="width:{{guessBoxSize}}rpx;height:{{guessBoxSize}}rpx;">
+        <view class="rel">{{item.rel}}</view>
+        <view class="num">{{item.num}}</view>
+      </view>
+    </block>
+  </view>
+  <view class="szbox ul_data">
+    <block wx:for="{{nums}}" wx:key="{{key}}">
+      <view bindtap="selNum" class="li center" data-num="{{item}}" style="height:{{keyHeight}}rpx;line-height:{{keyHeight}}rpx;">{{item}}</view>
+    </block>
+    <view bindtap="guessNum" class="li center guess-btn" style="height:{{keyHeight}}rpx;line-height:{{keyHeight}}rpx;">猜一次</view>
+    <view bindtap="clearNum" class="li center clear-btn" style="height:{{keyHeight}}rpx;line-height:{{keyHeight}}rpx;">清空</view>
+  </view>
+</view>

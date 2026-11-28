@@ -1,0 +1,55 @@
+<view class="game main {{responsiveClass}}">
+  <block wx:if="{{(!showResult)}}">
+    <view class="error">剩余乱猜机会：{{currdata.error}}</view>
+    <block wx:if="{{(curr &lt; answer.length)}}">
+      <view class="title center">数字 {{answer[curr]}}</view>
+    </block>
+    <block wx:else>
+      <view class="title center">挑战成功！</view>
+    </block>
+    <view class="box mode-{{currdata.size}}">
+      <block wx:for="{{showdata}}" wx:key="{{key}}">
+        <view bindtap="clickNum" class="li center {{className}}" data-index="{{index}}" data-num="{{initdata[index]}}">{{((item == 0) ? '' : item)}}</view>
+      </block>
+    </view>
+    <view class="foot">
+      <view class="time">时间消耗：{{time}}</view>
+      <view bindtap="resetData" class="reset center">重置</view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="result-header">
+      <text class="result-title {{(resultSuccess ? 'success' : 'fail')}}">{{resultTitle}}</text>
+    </view>
+    <view class="result-box mode-{{currdata.size}}">
+      <block wx:for="{{resultNumbers}}" wx:key="index">
+        <view class="result-cell {{item.status}}">
+          <text class="cell-num">{{item.num}}</text>
+          <block wx:if="{{(item.order &gt; 0)}}">
+            <text class="cell-order">{{item.order}}</text>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="result-info">
+      <view class="info-item">
+        <text class="info-label">用时</text>
+        <text class="info-value">{{time}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">完成</text>
+        <text class="info-value">{{curr}}/{{answer.length}}</text>
+      </view>
+      <block wx:if="{{(!resultSuccess)}}">
+        <view class="info-item">
+          <text class="info-label">剩余机会</text>
+          <text class="info-value">{{currdata.error}}</text>
+        </view>
+      </block>
+    </view>
+    <view class="result-actions">
+      <view bindtap="resetData" class="result-btn primary">再来一次</view>
+      <view bindtap="backToLevel" class="result-btn secondary">返回选关</view>
+    </view>
+  </block>
+</view>

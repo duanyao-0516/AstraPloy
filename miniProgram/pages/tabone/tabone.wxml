@@ -1,0 +1,65 @@
+<scroll-view class="scroll-view">
+  <view class="item-row">
+    <label class="item-key">输入 A</label>
+    <input bindinput="setA" class="item-value" placeholder="请输入现期A" />
+  </view>
+  <view class="item-row">
+    <label class="item-key">输入 a%</label>
+    <input bindinput="seta" class="item-value" placeholder="请输入增长率a" />
+  </view>
+  <view class="item-row">
+    <label class="item-key">输入 B</label>
+    <input bindinput="setB" class="item-value" placeholder="请输入现期B" />
+  </view>
+  <view class="item-row">
+    <label class="item-key">输入 b%</label>
+    <input bindinput="setb" class="item-value" placeholder="请输入增长率b" />
+  </view>
+  <view class="item-row">
+    <label class="item-key">基期A/(1+a)</label>
+    <text class="item-value">{{A1a}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">增长量A-A/(1+a)</label>
+    <text class="item-value">{{AA1a}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">基期B/(1+b)</label>
+    <text class="item-value">{{B1b}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">增长量B-B/(1+b)</label>
+    <text class="item-value">{{BB1b}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">比重A/B</label>
+    <text class="item-value">{{AB}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">基期比重(A/(1+a))/(B/(1+b))</label>
+    <text class="item-value">{{A1aB1b}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">比重差A/B * ((a-b)/(1+a))</label>
+    <text class="item-value">{{ABab1a}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">平均数差 A/B * ((a-b)/(1+b))</label>
+    <text class="item-value">{{ABab1b}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">隔期增长率 a+b+ab</label>
+    <text class="item-value">{{abab}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">加法 A+B</label>
+    <text class="item-value">{{AB1}}</text>
+  </view>
+  <view class="item-row">
+    <label class="item-key">减法 B-A</label>
+    <text class="item-value">{{BA1}}</text>
+  </view>
+  <view bindtap="reflashData" class="btn-view">
+    <button class="btn-flash">提交</button>
+  </view>
+</scroll-view>

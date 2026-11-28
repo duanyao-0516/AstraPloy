@@ -1,0 +1,107 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{(currentStyle !== 'minimal')}}">
+    <view class="page-header">
+      <text class="page-title">思维能力训练</text>
+    </view>
+    <view class="section">
+      <view class="section-title">找数能力</view>
+      <view class="card-group">
+        <navigator class="game-card" url="/pages/index/index">
+          <text class="card-name">舒尔特方格</text>
+        </navigator>
+        <navigator class="game-card" url="/pages/youxi/memory/memory">
+          <text class="card-name">滚动舒尔特</text>
+        </navigator>
+        <navigator class="game-card" url="/pages/youxi/zhaocha/zhaochaselect">
+          <text class="card-name">文字找茬</text>
+        </navigator>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">推理能力</view>
+      <view class="card-group">
+        <navigator class="game-card" url="/pages/shudu/shudu">
+          <text class="card-name">数独</text>
+        </navigator>
+        <navigator class="game-card" url="/pages/guessnum/guessnum">
+          <text class="card-name">猜数字</text>
+        </navigator>
+        <navigator class="game-card" url="/pages/twentyfour/index">
+          <text class="card-name">24点</text>
+        </navigator>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">工作记忆</view>
+      <view class="card-group">
+        <navigator class="game-card" url="/pages/youxi/immediate/immediate">
+          <text class="card-name">瞬间记忆</text>
+        </navigator>
+        <navigator class="game-card" url="/pages/youxi/lightning/lightning">
+          <text class="card-name">闪电心算</text>
+        </navigator>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">注意力</view>
+      <view class="card-group">
+        <navigator class="game-card" url="/pages/youxi/stroop/stroop">
+          <text class="card-name">斯特鲁普</text>
+        </navigator>
+        <navigator class="game-card" url="/pages/youxi/rotate/rotate">
+          <text class="card-name">图形旋转</text>
+        </navigator>
+      </view>
+    </view>
+    <view class="bottom-spacer" />
+  </block>
+  <block wx:if="{{(currentStyle === 'minimal')}}">
+    <view class="minimal-list">
+      <navigator class="minimal-item" url="/pages/index/index">
+        <text class="minimal-text">舒尔特方格</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/youxi/memory/memory">
+        <text class="minimal-text">滚动舒尔特</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/youxi/zhaocha/zhaochaselect">
+        <text class="minimal-text">文字找茬</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/shudu/shudu">
+        <text class="minimal-text">数独</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/guessnum/guessnum">
+        <text class="minimal-text">猜数字</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/twentyfour/index">
+        <text class="minimal-text">24点</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/youxi/immediate/immediate">
+        <text class="minimal-text">瞬间记忆</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/youxi/lightning/lightning">
+        <text class="minimal-text">闪电心算</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/youxi/stroop/stroop">
+        <text class="minimal-text">斯特鲁普</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/pages/youxi/rotate/rotate">
+        <text class="minimal-text">图形旋转</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+    </view>
+  </block>
+  <view class="bottom-bar" style="bottom:{{(deviceInfo.isIPhone ? 'calc(2% + env(safe-area-inset-bottom))' : '2%')}};">
+    <tui-fab bgColor="{{bgColor}}" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+  </view>
+</view>
+<ad-custom bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-fbea998fb9d2efe1" />

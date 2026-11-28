@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "tui-fab": "/components/thorui/tui-fab/tui-fab",
+    "drawer": "/components/drawer/drawer",
+    "tui-table": "/./components/thorui/tui-table/tui-table",
+    "tui-td": "/./components/thorui/tui-td/tui-td",
+    "tui-tr": "/./components/thorui/tui-tr/tui-tr"
+  },
+  "navigationBarTitleText": "自定义题型"
+}

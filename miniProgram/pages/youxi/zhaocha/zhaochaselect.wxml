@@ -1,0 +1,42 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{(currentStyle !== 'minimal')}}">
+    <view class="page-header">
+      <text class="page-title">文字找茬</text>
+    </view>
+    <view class="section">
+      <view class="section-title">规则说明</view>
+      <view class="rule-card">
+        <text class="rule-text">屏幕上会显示两组相似的汉字</text>
+        <text class="rule-text">需要在限定时间内找出所有不同的字</text>
+        <text class="rule-text">锻炼观察力和注意力集中能力</text>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">选择难度</view>
+      <view class="card-group" style="grid-template-columns:repeat({{gridColumns}}, 1fr);">
+        <block wx:for="{{levels}}" wx:key="difficulty">
+          <view bindtap="navigateToGame" class="difficulty-card" data-difficulty="{{item.difficulty}}">
+            <text class="card-name">{{item.name}}</text>
+            <block wx:if="{{item.bestRecord}}">
+              <view class="record-badge">
+                <text class="record-text">{{item.bestRecord}}秒</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="minimal-list">
+      <block wx:for="{{levels}}" wx:key="difficulty">
+        <view bindtap="navigateToGame" class="minimal-item" data-difficulty="{{item.difficulty}}">
+          <text class="minimal-text">{{item.name}}</text>
+          <text class="minimal-arrow">&gt;</text>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>
+<view class="bottom-spacer" />

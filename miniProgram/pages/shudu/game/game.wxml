@@ -1,0 +1,51 @@
+<view class="game main {{responsiveClass}}">
+  <block wx:if="{{showchess}}">
+    <view class="ul_data" style="border-color:#1a3d2e;">
+      <block wx:for="{{showchess}}" wx:for-index="idx" wx:key="idx">
+        <view class="li center {{(((((idx + 1) % 3) == 0) &amp;&amp; (((idx + 1) % 9) != 0)) ? 'right' : '')}}  {{((((idx &gt; 17) &amp;&amp; (idx &lt; 27)) || ((idx &gt; 44) &amp;&amp; (idx &lt; 54))) ? 'bottom' : '')}}" style="height:{{cellSize}}rpx;">
+          <block wx:if="{{(initchess[idx] != 0)}}">
+            <text>{{item}}</text>
+          </block>
+          <block wx:else>
+            <view bindtap="selInput" class="input center {{((point == idx) ? 'sel' : '')}}" data-index="{{idx}}">{{((item != 0) ? item : '')}}</view>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="box center">
+      <view bindtap="seeData" class="btn_begin see">查看答案</view>
+      <view bindtap="subData" class="btn_begin sub">完成</view>
+      <view bindtap="resetData" class="btn_begin re">重置本局</view>
+      <view bindtap="resetPage" class="btn_begin change">换一组</view>
+    </view>
+    <view class="time">{{time}}</view>
+    <view class="keybox">
+      <view class="ul_data">
+        <block wx:for="{{keys}}" wx:key="*this">
+          <view bindtap="selNam" class="li center" data-item="{{item}}" style="height:{{keyHeight}}rpx;">{{item}}</view>
+        </block>
+        <view bindtap="selNam" class="li center" data-item="" style="height:{{keyHeight}}rpx;">清空</view>
+      </view>
+    </view>
+    <block wx:if="{{((show == 2) || (show == 3))}}">
+      <view class="layer_ts">
+        <block wx:if="{{(show == 2)}}">
+          <image mode="widthFix" src="/images/icon_success.png" />
+        </block>
+        <block wx:else>
+          <image mode="widthFix" src="/images/icon_fail.png" />
+        </block>
+        <block wx:if="{{(show == 2)}}">
+          <view class="ts">回答正确!</view>
+        </block>
+        <block wx:if="{{(show == 3)}}">
+          <view class="ts">错了错了</view>
+        </block>
+        <view class="btnbox">
+          <view bindtap="againTap" class="btn_begin">继续挑战</view>
+          <view bindtap="retrunTap" class="btn_begin return">返回</view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

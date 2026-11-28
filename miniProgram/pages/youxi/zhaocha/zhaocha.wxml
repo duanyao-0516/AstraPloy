@@ -1,0 +1,29 @@
+<view class="container {{responsiveClass}}">
+  <view class="game-board" style="width:{{boardWidth}}rpx;">
+    <block wx:for="{{board}}" wx:for-item="row" wx:for-index="rowIndex">
+      <view class="row">
+        <block wx:for="{{row}}" wx:for-item="col" wx:for-index="colIndex" wx:key="index">
+          <view bindtap="cellTapped" class="cell" data-col="{{colIndex}}" data-row="{{rowIndex}}" style="font-size:{{cellSize}}rpx;padding:{{(cellSize / 8)}}rpx;">
+            <rich-text nodes="{{col}}" />
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+  <view class="buttons">
+    <view class="button-container">
+      <button bindtap="restartGame" class="button">重来</button>
+      <button bindtap="showHint" class="button hint">提示</button>
+    </view>
+    <block wx:if="{{gameOver}}">
+      <view class="result">
+        <block wx:if="{{found}}">
+          <text class="success-text">找到了！用时 {{time}} 秒</text>
+        </block>
+        <block wx:else>
+          <text class="fail-text">点错一次就失败了，用时 {{time}} 秒</text>
+        </block>
+      </view>
+    </block>
+  </view>
+</view>

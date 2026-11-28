@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="sequence-display">
+    <block wx:for="{{sequence}}" wx:key="index">
+      <text style="font-size:32rpx;">{{item}}<block wx:if="{{(index &lt; (sequence.length - 1))}}"><text>, </text></block></text>
+    </block>
+    <text style="font-size:32rpx;">, ?</text>
+  </view>
+  <view class="options-area">
+    <view class="options-grid">
+      <block wx:for="{{options}}" wx:key="index">
+        <view bindtap="selectOption" class="option-item {{((selectedOption === index) ? 'selected' : '')}}" data-index="{{index}}">{{item}}</view>
+      </block>
+    </view>
+  </view>
+  <view class="button-group">
+    <block wx:if="{{(!showAnswer)}}">
+      <button bindtap="checkAnswer" class="submit-btn">确认</button>
+    </block>
+    <button bindtap="showHint" class="hint-btn">提示</button>
+    <button bindtap="nextQuestion" class="next-btn">下一题</button>
+  </view>
+  <block wx:if="{{showFormulaFlag}}">
+    <view class="hint-area">
+      <view class="hint-title">提示：</view>
+      <view class="hint-content">
+        <text style="font-size:13px;">{{formula}}</text>
+        <block wx:if="{{showAnswer}}">
+          <text class="answer-text">正确答案：{{nextNumber}}</text>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

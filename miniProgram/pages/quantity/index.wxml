@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="header">
+    <text class="title">数量关系专项训练</text>
+    <text class="subtitle">选择题型开始练习</text>
+  </view>
+  <view class="topic-list">
+    <view bindtap="navigateToTopic" class="topic-item" data-type="permutation">
+      <view class="topic-content">
+        <view class="topic-title">排列组合</view>
+        <view class="topic-desc">排列数、组合数、排列组合的综合应用</view>
+      </view>
+      <image class="arrow-icon" src="../../images/arrow.svg" />
+    </view>
+    <view bindtap="navigateToTopic" class="topic-item" data-type="journey">
+      <view class="topic-content">
+        <view class="topic-title">行程问题</view>
+        <view class="topic-desc">速度、时间、距离关系的应用</view>
+      </view>
+      <image class="arrow-icon" src="../../images/arrow.svg" />
+    </view>
+    <view bindtap="navigateToTopic" class="topic-item" data-type="work">
+      <view class="topic-content">
+        <view class="topic-title">工程问题</view>
+        <view class="topic-desc">工作效率与完成时间的关系</view>
+      </view>
+      <image class="arrow-icon" src="../../images/arrow.svg" />
+    </view>
+    <view bindtap="navigateToTopic" class="topic-item" data-type="inclusion">
+      <view class="topic-content">
+        <view class="topic-title">容斥问题</view>
+        <view class="topic-desc">集合的交并关系应用</view>
+      </view>
+      <image class="arrow-icon" src="../../images/arrow.svg" />
+    </view>
+    <view bindtap="navigateToTopic" class="topic-item" data-type="ratio">
+      <view class="topic-content">
+        <view class="topic-title">和差倍比</view>
+        <view class="topic-desc">基于比例关系的应用题</view>
+      </view>
+      <image class="arrow-icon" src="../../images/arrow.svg" />
+    </view>
+  </view>
+</view>

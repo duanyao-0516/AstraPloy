@@ -1,0 +1,37 @@
+<view class="todo_container">
+  <view class="header">
+    <input bindconfirm="addTodoHandle" bindinput="inputChangeHandle" class="new-todo" confirmType="done" placeholder="添加任务" value="{{input}}" />
+    <block wx:if="{{input}}">
+      <image bindtap="addTodoHandle" class="plus" src="../../../images/yes.png" />
+    </block>
+  </view>
+  <block wx:if="{{todos.length}}">
+    <view class="footer">
+      <image bindtap="toggleAllHandle" class="btn" src="../../../images/allselect.png" />
+      <block wx:if="{{leftCount}}">
+        <text class="foottext">剩 {{leftCount}} {{((leftCount === 1) ? '个' : '个')}}任务待完成</text>
+      </block>
+      <block wx:if="{{(todos.length &gt; leftCount)}}">
+        <image bindtap="clearCompletedHandle" class="btn" src="../../image/delete.png" />
+      </block>
+    </view>
+    <view class="todos">
+      <block wx:for="{{todos}}" wx:key="{{index}}">
+        <view bindtap="toggleTodoHandle" class="item{{(item.completed ? ' completed' : '')}}" data-index="{{index}}">
+          <icon class="checkbox" type="{{(item.completed ? 'success' : 'circle')}}" />
+          <text class="name">{{item.name}}</text>
+          <icon catchtap="removeTodoHandle" class="remove" data-index="{{index}}" size="16" type="clear" />
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="nodata">
+      <image class="nodata_img" src="../../../images/nodata.png" />
+      <text class="nodata_text">今天的任务都完成了！</text>
+    </view>
+    <mp-icon color="black" icon="add" size="{{25}}" type="field" />
+    <mp-icon color="black" icon="add" size="{{25}}" />
+  </block>
+</view>
+<toast bindchange="hideToast" hidden="{{toastHidden}}">已清除</toast>

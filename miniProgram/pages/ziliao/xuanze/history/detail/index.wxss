@@ -1,0 +1,378 @@
+body {
+  background:#e9f7eb
+}
+.night-mode,.night-mode body {
+  background:#1f1f1f!important
+}
+.minimal-mode,.minimal-mode body {
+  background:#fff!important
+}
+.container {
+  min-height:100vh;
+  padding:30rpx
+}
+.header {
+  background:#fff;
+  border-radius:10rpx;
+  margin-bottom:30rpx;
+  padding:30rpx
+}
+.summary {
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  gap:10rpx
+}
+.date {
+  color:#666;
+  font-size:28rpx
+}
+.type {
+  color:#333;
+  font-size:32rpx;
+  font-weight:700
+}
+.stats {
+  color:#666;
+  display:-webkit-flex;
+  display:flex;
+  font-size:28rpx;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin-top:20rpx
+}
+.question-list {
+  margin-bottom:100rpx
+}
+.question-item {
+  background:#fff;
+  border-radius:10rpx;
+  margin-bottom:20rpx;
+  padding:30rpx
+}
+.question-header {
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin-bottom:20rpx
+}
+.header-right,.question-header {
+  -webkit-align-items:center;
+  align-items:center;
+  display:-webkit-flex;
+  display:flex
+}
+.header-right {
+  gap:20rpx
+}
+.question-index {
+  color:#333;
+  font-size:32rpx;
+  font-weight:700
+}
+.question-result {
+  border-radius:30rpx;
+  font-size:26rpx;
+  padding:6rpx 20rpx
+}
+.correct {
+  background:#e8f5e9;
+  color:#4caf50
+}
+.wrong {
+  background:#ffebee;
+  color:#f44336
+}
+.question-content {
+  font-size:28rpx
+}
+.question-title {
+  font-weight:700;
+  margin-bottom:10rpx
+}
+.question-text {
+  color:#333;
+  margin-bottom:10rpx
+}
+.question-desc {
+  color:#666;
+  margin-bottom:20rpx
+}
+.options {
+  margin:20rpx 0
+}
+.option {
+  display:-webkit-flex;
+  display:flex;
+  margin-bottom:10rpx
+}
+.option-label {
+  color:#666;
+  width:60rpx
+}
+.option-text {
+  -webkit-flex:1;
+  flex:1
+}
+.answer-info {
+  border-top:1px solid #eee;
+  color:#666;
+  -webkit-flex-direction:column;
+  flex-direction:column;
+  gap:10rpx;
+  padding-top:20rpx
+}
+.answer-info,.button-group {
+  display:-webkit-flex;
+  display:flex
+}
+.button-group {
+  background:#fff;
+  bottom:0;
+  box-shadow:0 -2rpx 10rpx rgba(0,0,0,.1);
+  -webkit-justify-content:center;
+  justify-content:center;
+  left:0;
+  padding:20rpx;
+  position:fixed;
+  right:0
+}
+.btn-back {
+  background:#4caf50;
+  color:#fff;
+  font-size:28rpx;
+  width:90%
+}
+.formula-display,.formula-image {
+  margin:20rpx 0;
+  width:100%
+}
+.formula-display {
+  font-size:32rpx;
+  text-align:center
+}
+.question-timu {
+  word-break:break-all
+}
+.question-timu,.question-wenti {
+  color:#333;
+  font-size:28rpx;
+  line-height:1.6;
+  margin:20rpx 0
+}
+.question-wenti {
+  font-weight:700
+}
+.night-mode .question-timu,.night-mode .question-wenti {
+  color:#e0e0e0
+}
+.minimal-mode .question-timu,.minimal-mode .question-wenti {
+  color:#333
+}
+.caogao-icon {
+  float:center;
+  height:50rpx;
+  margin:0rpx;
+  padding:5rpx;
+  width:50rpx
+}
+.tuya {
+  position:fixed;
+  z-index:999
+}
+.canvasbg,.tuya {
+  height:100%;
+  left:0;
+  top:0;
+  width:100%
+}
+.canvasbg {
+  background:#979797;
+  opacity:.45;
+  position:absolute
+}
+.canvas_area {
+  height:85%;
+  position:relative;
+  width:100%;
+  z-index:1000
+}
+.myCanvas {
+  background:transparent;
+  height:100%;
+  width:100%
+}
+.canvas_tools {
+  -webkit-align-items:center;
+  align-items:center;
+  -webkit-flex-direction:row;
+  flex-direction:row;
+  height:15%;
+  -webkit-justify-content:space-around;
+  justify-content:space-around;
+  position:relative;
+  width:100%;
+  z-index:2
+}
+.color {
+  border-radius:50%;
+  display:inline-block;
+  height:100rpx;
+  margin-right:5rpx;
+  width:100rpx
+}
+.firstLine {
+  left:115rpx;
+  top:-100rpx
+}
+.firstLine,.menu {
+  position:relative
+}
+.menu {
+  left:10rpx;
+  top:10rpx
+}
+.red {
+  background-color:red
+}
+.blue {
+  background-color:blue
+}
+.green {
+  background-color:green
+}
+.purple {
+  background-color:purple
+}
+.orange {
+  background-color:orange
+}
+.black {
+  background-color:#000
+}
+.delete {
+  left:220rpx
+}
+.delete,.fanhui {
+  position:relative;
+  top:10rpx
+}
+.fanhui {
+  left:430rpx
+}
+.clearall {
+  height:80rpx;
+  position:absolute;
+  right:0rpx;
+  top:0rpx;
+  width:80rpx
+}
+.share {
+  height:100rpx;
+  width:100rpx
+}
+.cancel {
+  background-size:100% 100%;
+  border:0rpx
+}
+.blackish {
+  background-color:olive
+}
+.brown {
+  background-color:brown
+}
+.cyan {
+  background-color:cyan
+}
+.gray {
+  background-color:gray
+}
+.pink {
+  background-color:pink
+}
+.secondLine {
+  left:15rpx;
+  position:relative;
+  top:-100rpx
+}
+.container.minimal-mode {
+  background:#fff!important
+}
+.minimal-mode .header,.minimal-mode .question-item {
+  background:#fff!important;
+  border:2rpx solid #e0e0e0
+}
+.minimal-mode .question-index,.minimal-mode .question-text,.minimal-mode .type {
+  color:#333
+}
+.minimal-mode .answer-info,.minimal-mode .date,.minimal-mode .question-desc,.minimal-mode .stats {
+  color:#666
+}
+.minimal-mode .button-group {
+  background:#fff!important;
+  border-top:2rpx solid #e0e0e0
+}
+.minimal-mode .btn-back {
+  background:#333;
+  border:2rpx solid #333
+}
+.container.night-mode {
+  background:#1f1f1f!important
+}
+.night-mode .header,.night-mode .question-item {
+  background:#2d2d2d!important;
+  border:2rpx solid #4d4d4d;
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.3)
+}
+.night-mode .question-index,.night-mode .question-text,.night-mode .question-title,.night-mode .type {
+  color:#e0e0e0
+}
+.night-mode .answer-info,.night-mode .date,.night-mode .option-label,.night-mode .option-text,.night-mode .question-desc,.night-mode .stats {
+  color:#b0b0b0
+}
+.night-mode .question-result {
+  border:1rpx solid #4d4d4d
+}
+.night-mode .question-result.correct {
+  background:#2d4a30;
+  color:#81c784
+}
+.night-mode .question-result.wrong {
+  background:#4a2d2d;
+  color:#e57373
+}
+.night-mode .answer-info {
+  border-top:1px solid #4d4d4d
+}
+.night-mode .katex,.night-mode .katex .mathdefault,.night-mode .katex .mbin,.night-mode .katex .mclose,.night-mode .katex .mfrac,.night-mode .katex .minner,.night-mode .katex .mop,.night-mode .katex .mopen,.night-mode .katex .mord,.night-mode .katex .mpunct,.night-mode .katex .mrel,.night-mode .katex .mspace,.night-mode .katex .msqrt,.night-mode .katex .mtext,.night-mode .katex .pstrut,.night-mode .katex .surd,.night-mode .katex .vlist-r,.night-mode .katex .vlist-t {
+  color:#e0e0e0!important
+}
+.night-mode .katex .sqrt > .root,.night-mode .katex .sqrt > .vlist-t,.night-mode .katex .sqrt > .vlist-t > .vlist-r,.night-mode .katex .surd {
+  fill:#e0e0e0!important;
+  stroke:#e0e0e0!important;
+  color:#e0e0e0!important
+}
+.night-mode .katex .svg-align {
+  color:#e0e0e0!important
+}
+.night-mode .katex wx-svg {
+  fill:#e0e0e0!important;
+  stroke:#e0e0e0!important
+}
+.night-mode .katex .sqrt,.night-mode .katex .sqrt wx-span,.night-mode .katex .surd,.night-mode .katex wx-span {
+  color:#e0e0e0!important
+}
+.night-mode .formula-image {
+  -webkit-filter:invert(1) hue-rotate(180deg);
+  filter:invert(1) hue-rotate(180deg)
+}
+.night-mode .button-group {
+  background:#2d2d2d!important;
+  border-top:2rpx solid #4d4d4d;
+  box-shadow:0 -2rpx 8rpx rgba(0,0,0,.3)
+}
+.night-mode .btn-back {
+  background:#3d3d3d!important;
+  border:2rpx solid #5d5d5d;
+  color:#e0e0e0
+}

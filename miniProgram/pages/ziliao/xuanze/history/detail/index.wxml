@@ -1,0 +1,86 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#1f1f1f' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="{{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}} container">
+  <view class="header">
+    <view class="summary">
+      <text class="date">{{date}}</text>
+      <text class="type">{{leixing}}练习 ({{nandu}}难度)</text>
+      <view class="stats">
+        <text>答对：{{correct}}/{{total}}</text>
+        <text>用时：{{time}}秒</text>
+      </view>
+    </view>
+  </view>
+  <view class="question-list">
+    <block wx:for="{{showList}}" wx:key="index">
+      <view class="question-item">
+        <view class="question-header">
+          <text class="question-index">第{{(index + 1)}}题</text>
+          <view class="header-right">
+            <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+            <text class="question-result {{(item.isCorrect ? 'correct' : 'wrong')}}">
+                        {{(item.isCorrect ? '正确' : '错误')}}
+                    </text>
+          </view>
+        </view>
+        <view class="question-content">
+          <block wx:if="{{(tishow == 1)}}">
+            <block wx:if="{{item.formulaNodes}}">
+              <rich-text class="formula-display" nodes="{{item.formulaNodes}}" />
+            </block>
+            <block wx:elif="{{(item.formulaLatex || item.timu)}}">
+              <view class="question-timu">{{(item.formulaLatex || item.timu)}}</view>
+            </block>
+          </block>
+          <block wx:else>
+            <block wx:if="{{item.timu}}">
+              <view class="question-timu">{{item.timu}}</view>
+            </block>
+            <block wx:if="{{item.wenti}}">
+              <view class="question-wenti">问：{{item.wenti}}</view>
+            </block>
+          </block>
+          <view class="options">
+            <block wx:for="{{item.selectData}}" wx:for-item="option" wx:key="index">
+              <view class="option">
+                <text class="option-text">{{option}}</text>
+              </view>
+            </block>
+          </view>
+          <view class="answer-info">
+            <text>正确答案：{{['A', 'B', 'C', 'D', 'E'][item.answerIndex]}}</text>
+            <text>你的选择：{{['A', 'B', 'C', 'D', 'E'][item.chooseAnswerIndex]}}</text>
+            <text>用时：{{item.time}}秒</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view style="margin:200rpx 0;height:1px;background-color:green;" />
+    <ad-custom bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-137e1f2b3e314c44" />
+  </view>
+  <block wx:if="{{(canvasshow == 1)}}">
+    <view class="tuya">
+      <view class="canvasbg" />
+      <view class="canvas_area">
+        <canvas bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" canvasId="myCanvas" class="myCanvas" disableScroll="true" />
+      </view>
+      <view class="canvas_tools">
+        <button bindtap="colorMenu" class="color menu" style="background-color:{{obvious}};" />
+        <view hidden="{{isColorSelect}}">
+          <view class="firstLine">
+            <button bindtap="hidecolor" class="color red" data-param="red" />
+            <button bindtap="hidecolor" class="color blue" data-param="blue" />
+            <button bindtap="hidecolor" class="color green" data-param="green" />
+            <button bindtap="hidecolor" class="color purple" data-param="purple" />
+            <button bindtap="hidecolor" class="color orange" data-param="orange" />
+            <button bindtap="hidecolor" class="color black" data-param="black" />
+          </view>
+        </view>
+        <image bindtap="clearAll" class="delete" src="/images/delete.png" style="width:100rpx;height:100rpx;" />
+        <image bindtap="delCanvas" class="fanhui" src="/images/fanhui.png" style="width:100rpx;height:100rpx;" />
+      </view>
+    </view>
+  </block>
+  <view class="button-group">
+    <button bindtap="goBack" class="btn-back">返回</button>
+  </view>
+</view>

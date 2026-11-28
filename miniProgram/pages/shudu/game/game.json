@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "行测小助手",
+  "usingComponents": {
+    "drawer": "/components/drawer/drawer",
+    "tui-fab": "/./components/tui-fab/tui-fab",
+    "tui-table": "/./components/thorui/tui-table/tui-table",
+    "tui-td": "/./components/thorui/tui-td/tui-td",
+    "tui-tr": "/./components/thorui/tui-tr/tui-tr"
+  }
+}

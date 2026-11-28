@@ -1,0 +1,205 @@
+body {
+  background:#f5f9f6
+}
+.container {
+  height:100%;
+  margin:0 auto;
+  max-width:1200rpx;
+  width:100%
+}
+.device-desktop .container,.device-tablet .container {
+  padding:20rpx 40rpx
+}
+.result-item {
+  color:#1a3d2e;
+  font-weight:500;
+  padding:10px
+}
+.result .right {
+  float:right
+}
+.progress {
+  display:-webkit-flex;
+  display:flex;
+  padding:10px 10px 10px 22%;
+  width:100%
+}
+.proitem1 {
+  background-color:#3cc51f
+}
+.proitem,.proitem1 {
+  background-repeat:no-repeat;
+  background-size:90% 80%;
+  border-radius:5px;
+  height:10px;
+  margin:2px;
+  width:10%
+}
+.proitem {
+  background-color:#c7edcc
+}
+.numbers {
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-wrap:wrap;
+  flex-wrap:wrap;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin:0 3%
+}
+.numbers .btn {
+  background-color:#fff;
+  border-radius:16rpx;
+  box-shadow:0 4rpx 12rpx rgba(0,0,0,.08);
+  color:#1a3d2e;
+  font-weight:600;
+  margin-top:20rpx;
+  text-align:center;
+  transition:all .2s ease;
+  width:49%
+}
+.numbers .btn:active {
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.06);
+  -webkit-transform:translateY(2rpx);
+  transform:translateY(2rpx)
+}
+.numbers .selected {
+  background-color:#1a3d2e;
+  border-radius:16rpx;
+  box-shadow:0 4rpx 12rpx rgba(26,61,46,.2);
+  color:#fff;
+  font-weight:600;
+  margin-top:20rpx;
+  text-align:center;
+  width:49%
+}
+.btnGroup {
+  display:-webkit-flex;
+  display:flex;
+  -webkit-flex-wrap:wrap;
+  flex-wrap:wrap;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin:30rpx 3% 0
+}
+.btnGroup .btn {
+  margin-top:10px;
+  width:49%
+}
+.btndaan {
+  background-color:#c7edcc;
+  border-radius:10px;
+  color:#fff;
+  height:15%
+}
+.btndaan,.btnmode {
+  line-height:35px;
+  text-align:center;
+  width:30%
+}
+.btnmode {
+  background-color:#fff;
+  border-radius:16rpx;
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.06);
+  color:#1a3d2e;
+  font-weight:500;
+  transition:all .2s ease
+}
+.btnmode:active {
+  background-color:#f0f7f2;
+  -webkit-transform:translateY(2rpx);
+  transform:translateY(2rpx)
+}
+.operators {
+  display:-webkit-flex;
+  display:flex;
+  -webkit-justify-content:space-between;
+  justify-content:space-between;
+  margin:0 3%
+}
+.operators .btn {
+  margin-top:60rpx;
+  width:20%
+}
+.operators .btn:nth-child(1),.operators .btn:nth-child(2),.operators .btn:nth-child(3),.operators .btn:nth-child(4) {
+  background-color:#fff;
+  background-repeat:no-repeat;
+  background-size:contain;
+  border-radius:16rpx;
+  box-shadow:0 4rpx 12rpx rgba(0,0,0,.08);
+  color:#1a3d2e;
+  font-size:83rpx;
+  margin-top:50rpx;
+  text-align:center;
+  transition:all .2s ease;
+  width:20%
+}
+.operators .btn:nth-child(1):active,.operators .btn:nth-child(2):active,.operators .btn:nth-child(3):active,.operators .btn:nth-child(4):active {
+  box-shadow:0 2rpx 8rpx rgba(0,0,0,.06);
+  -webkit-transform:translateY(2rpx);
+  transform:translateY(2rpx)
+}
+.operators .btn:nth-child(1).selected,.operators .btn:nth-child(2).selected,.operators .btn:nth-child(3).selected,.operators .btn:nth-child(4).selected {
+  background-color:#1a3d2e;
+  background-repeat:no-repeat;
+  background-size:contain;
+  border-radius:16rpx;
+  box-shadow:0 4rpx 12rpx rgba(26,61,46,.2);
+  color:#fff;
+  font-size:83rpx;
+  margin-top:50rpx;
+  text-align:center;
+  width:20%
+}
+.mask-nouse {
+  opacity:.9
+}
+.mask-nouse,.videomask {
+  background:#fff;
+  height:100%;
+  position:fixed;
+  top:0;
+  width:100%
+}
+.videomask wx-video {
+  height:100%;
+  width:100%
+}
+wx-button::after {
+  border:none
+}
+@media (max-width:375px) {
+  .numbers .btn,.numbers .selected {
+    border-radius:12rpx
+  }
+  .operators .btn:nth-child(1),.operators .btn:nth-child(2),.operators .btn:nth-child(3),.operators .btn:nth-child(4) {
+    border-radius:12rpx;
+    font-size:70rpx
+  }
+  .btnmode {
+    border-radius:12rpx
+  }
+}
+@media (min-width:1024px) {
+  .container {
+    max-width:900rpx
+  }
+  .numbers,.operators {
+    margin:0 5%
+  }
+  .btnGroup {
+    margin:40rpx 5% 0
+  }
+}
+.landscape .numbers,.landscape .operators {
+  margin:0 10%
+}
+.landscape .btnGroup {
+  margin:30rpx 10% 0
+}
+.harmony-os .numbers .btn,.harmony-os .operators .btn {
+  box-shadow:0 6rpx 16rpx rgba(0,0,0,.1)
+}
+.ipad .btnmode,.ipad .numbers .btn,.ipad .operators .btn {
+  border:1rpx solid rgba(60,197,31,.08)
+}

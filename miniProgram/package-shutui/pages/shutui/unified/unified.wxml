@@ -1,0 +1,154 @@
+<view class="container">
+  <view class="header">
+    <view class="type-badge">{{currentType}}</view>
+    <view class="stats">
+      <text class="stats-text">{{correctCount}}/{{totalCount}}</text>
+      <text class="stats-label">正确率{{accuracyRate}}</text>
+    </view>
+  </view>
+  <view class="sequence-area">
+    <view class="sequence-label">请找出数列规律，求 ? 处的值</view>
+    <block wx:if="{{graphicData}}">
+      <view class="graphic-container">
+        <block wx:if="{{((((graphicData.type === 'circle') || (graphicData.type === 'triangle')) || (graphicData.type === 'triangleNoCenter')) || (graphicData.type === 'grid4'))}}">
+          <block wx:for="{{graphicData.items}}" wx:for-index="gIndex" wx:key="index">
+            <view class="graphic-item">
+              <view class="graphic-index">{{(gIndex + 1)}}</view>
+              <block wx:if="{{(graphicData.type === 'circle')}}">
+                <view class="graphic-circle">
+                  <view class="circle-wrapper">
+                    <view class="circle-top">{{item.top}}</view>
+                    <view class="circle-middle">
+                      <view class="circle-left">{{item.left}}</view>
+                      <view class="circle-center {{((questionPositions[0] === gIndex) ? 'question-mark' : '')}}">{{((questionPositions[0] === gIndex) ? '?' : item.center)}}</view>
+                      <view class="circle-right">{{item.right}}</view>
+                    </view>
+                    <view class="circle-bottom">{{item.bottom}}</view>
+                  </view>
+                </view>
+              </block>
+              <block wx:if="{{(graphicData.type === 'triangle')}}">
+                <view class="graphic-triangle">
+                  <view class="triangle-wrapper">
+                    <view class="triangle-vertex top-vertex">{{item.v1}}</view>
+                    <view class="triangle-body">
+                      <view class="triangle-svg" />
+                      <view class="triangle-center-value {{((questionPositions[0] === gIndex) ? 'question-mark' : '')}}">{{((questionPositions[0] === gIndex) ? '?' : item.center)}}</view>
+                    </view>
+                    <view class="triangle-bottom-vertices">
+                      <view class="triangle-vertex bottom-vertex">{{item.v2}}</view>
+                      <view class="triangle-vertex bottom-vertex">{{item.v3}}</view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+              <block wx:if="{{(graphicData.type === 'triangleNoCenter')}}">
+                <view class="graphic-triangle no-center">
+                  <view class="triangle-wrapper">
+                    <view class="triangle-vertex top-vertex">{{item.v1}}</view>
+                    <view class="triangle-body no-center-body">
+                      <view class="triangle-svg" />
+                    </view>
+                    <view class="triangle-bottom-vertices">
+                      <view class="triangle-vertex bottom-vertex">{{item.v2}}</view>
+                      <view class="triangle-vertex bottom-vertex {{((questionPositions[0] === gIndex) ? 'question-mark' : '')}}">{{((questionPositions[0] === gIndex) ? '?' : item.v3)}}</view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+              <block wx:if="{{(graphicData.type === 'grid4')}}">
+                <view class="graphic-grid4">
+                  <view class="grid4-wrapper">
+                    <view class="grid4-row">
+                      <view class="grid4-cell">{{item.grid[0][0]}}</view>
+                      <view class="grid4-cell">{{item.grid[0][1]}}</view>
+                    </view>
+                    <view class="grid4-row">
+                      <view class="grid4-cell">{{item.grid[1][0]}}</view>
+                      <view class="grid4-cell {{((questionPositions[0] === gIndex) ? 'question-mark' : '')}}">{{((questionPositions[0] === gIndex) ? '?' : item.grid[1][1])}}</view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+            </view>
+          </block>
+        </block>
+        <block wx:if="{{((graphicData.type === 'grid16') || (graphicData.type === 'grid9'))}}">
+          <view class="single-grid-container">
+            <view class="grid-wrapper grid-{{graphicData.items[0].size}}x{{graphicData.items[0].size}}">
+              <block wx:for="{{graphicData.items[0].grid}}" wx:for-item="row" wx:for-index="rowIdx" wx:key="rowIdx">
+                <view class="grid-row">
+                  <block wx:for="{{row}}" wx:for-item="cell" wx:for-index="colIdx" wx:key="colIdx">
+                    <view class="grid-cell size-{{graphicData.items[0].size}} {{(((questionPositions[0] &amp;&amp; (questionPositions[0].r === rowIdx)) &amp;&amp; (questionPositions[0].c === colIdx)) ? 'question-mark' : '')}} {{((((questionPositions.length &gt; 1) &amp;&amp; (questionPositions[1].r === rowIdx)) &amp;&amp; (questionPositions[1].c === colIdx)) ? 'question-mark' : '')}}">
+                      <block wx:if="{{(((questionPositions[0] &amp;&amp; (questionPositions[0].r === rowIdx)) &amp;&amp; (questionPositions[0].c === colIdx)) || (((questionPositions.length &gt; 1) &amp;&amp; (questionPositions[1].r === rowIdx)) &amp;&amp; (questionPositions[1].c === colIdx)))}}">
+                        <text>?</text>
+                      </block>
+                      <block wx:else>
+                        <text>{{cell}}</text>
+                      </block>
+                    </view>
+                  </block>
+                </view>
+              </block>
+            </view>
+          </view>
+        </block>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="sequence-container">
+        <block wx:for="{{sequence}}" wx:key="index">
+          <text class="sequence-item {{((item === '?') ? 'question-mark' : '')}}">
+        {{item}}{{((index &lt; (sequence.length - 1)) ? '，' : '')}}
+      </text>
+        </block>
+      </view>
+    </block>
+  </view>
+  <view class="options-area">
+    <block wx:for="{{options}}" wx:key="index">
+      <view bindtap="selectOption" class="option-item {{((selectedOption === index) ? 'selected' : '')}} {{(hasSubmitted ? ((item == correctAnswer) ? 'correct' : ((selectedOption === index) ? 'wrong' : '')) : '')}}" data-index="{{index}}">
+        <view class="option-label">{{['A', 'B', 'C', 'D'][index]}}</view>
+        <view class="option-content">{{item}}</view>
+        <block wx:if="{{(hasSubmitted &amp;&amp; (item == correctAnswer))}}">
+          <view class="option-status">✓</view>
+        </block>
+        <block wx:if="{{((hasSubmitted &amp;&amp; (selectedOption === index)) &amp;&amp; (item != correctAnswer))}}">
+          <view class="option-status wrong">✗</view>
+        </block>
+      </view>
+    </block>
+  </view>
+  <view class="button-area">
+    <button bindtap="submitAnswer" class="btn btn-submit {{((hasSubmitted || (selectedOption === (-1))) ? 'disabled' : '')}}" disabled="{{(hasSubmitted || (selectedOption === (-1)))}}">确认答案</button>
+    <button bindtap="toggleHint" class="btn btn-hint">{{(showHint ? '隐藏解析' : '查看解析')}}</button>
+    <button bindtap="nextQuestion" class="btn btn-next">下一题</button>
+  </view>
+  <block wx:if="{{(showHint || hasSubmitted)}}">
+    <view class="hint-area">
+      <view class="hint-title">
+        <block wx:if="{{hasSubmitted}}">
+          <text>📖 答案解析</text>
+        </block>
+        <block wx:else>
+          <text>💡 解题提示</text>
+        </block>
+      </view>
+      <view class="hint-content">
+        <block wx:if="{{hasSubmitted}}">
+          <view class="correct-answer">
+            <text class="label">正确答案：</text>
+            <text class="value">{{correctAnswer}}</text>
+          </view>
+        </block>
+        <view class="formula">
+          <text class="label">规律说明：</text>
+          <text class="value">{{formula}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view class="footer">
+    <button bindtap="resetStats" class="btn-reset">重置统计</button>
+  </view>
+</view>

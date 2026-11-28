@@ -1,0 +1,89 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#1f1f1f' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="{{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}} viewpage">
+  <view class="selection-container">
+    <view class="section-title">选择题型</view>
+    <view bindtap="showTypeDrawer" class="type-selector">
+      <view class="selected-type">
+        <text>当前题型：{{months[tixing]}}</text>
+        <text class="arrow-down">▼</text>
+      </view>
+    </view>
+    <view class="section-title">选择难度</view>
+    <view class="difficulty-cards">
+      <block wx:for="{{years}}" wx:key="index">
+        <view bindtap="bindNanduChange" class="diff-card {{((nandu === index) ? 'selected' : '')}}" data-index="{{index}}">
+          <text>{{item}}</text>
+        </view>
+      </block>
+    </view>
+    <view class="section-title">选择题量</view>
+    <view class="amount-selector">
+      <block wx:for="{{days}}" wx:key="index">
+        <block wx:if="{{(item !== 30)}}">
+          <view bindtap="bindTiliangChange" class="amount-btn {{((tiliang === index) ? 'selected' : '')}}" data-index="{{index}}">{{item}}题</view>
+        </block>
+      </block>
+      <view bindtap="showCustomInput" class="amount-btn custom {{((tiliang === (-1)) ? 'selected' : '')}}">自定义</view>
+    </view>
+    <block wx:if="{{showCustomInput}}">
+      <view bindtap="hideCustomInput" class="custom-input-mask">
+        <view catchtap="preventBubble" class="custom-input-container">
+          <view class="custom-input-title">自定义题量</view>
+          <input bindinput="onCustomAmountInput" class="custom-input" placeholder="请输入3-100之间的数字" type="number" value="{{customAmount}}" />
+          <block wx:if="{{inputError}}">
+            <view class="custom-input-error">请输入3-100之间的数字</view>
+          </block>
+          <view class="custom-input-btns">
+            <view bindtap="hideCustomInput" class="custom-input-btn cancel">取消</view>
+            <view bindtap="confirmCustomAmount" class="custom-input-btn confirm">确定</view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="section-title">题目呈现方式</view>
+    <view class="display-cards">
+      <view bindtap="change" class="display-card {{((val === '1') ? 'selected' : '')}}" data-value="1">
+        <text>生成文字图表</text>
+      </view>
+      <view bindtap="change" class="display-card {{((val === '2') ? 'selected' : '')}}" data-value="2">
+        <text>直接显示公式</text>
+      </view>
+    </view>
+    <block wx:if="{{(!showDrawer)}}">
+      <view class="button-group">
+        <button bindtouchend="click" class="button" type="primary">开始答题</button>
+        <button bindtap="clickHistory" class="button1">练习历史</button>
+      </view>
+    </block>
+  </view>
+  <view bindtap="hideTypeDrawer" class="drawer-mask {{(showDrawer ? 'show' : '')}}" />
+  <view class="type-drawer {{(showDrawer ? 'show' : '')}}">
+    <view class="drawer-header">
+      <text>选择题型</text>
+      <view bindtap="hideTypeDrawer" class="close-btn">×</view>
+    </view>
+    <scroll-view scrollY class="type-list">
+      <block wx:for="{{months}}" wx:key="index">
+        <view bindtap="selectType" class="type-item {{((tixing === index) ? 'selected' : '')}}" data-index="{{index}}">
+          <view class="type-info">
+            <text class="type-name">{{item}}</text>
+          </view>
+          <block wx:if="{{(tixing === index)}}">
+            <icon class="selected-icon" color="#1890ff" size="16" type="success" />
+          </block>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+  <block wx:if="{{showAd}}">
+    <view class="ad-container">
+      <ad bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-de512ab619f3b443" />
+    </view>
+  </block>
+  <view class="bottom-bar bottom-bar-{{(isiPhoneX ? 'iphonex' : 'default')}}">
+    <block wx:if="{{(appPlatform != 'qq')}}">
+      <view class="bottom-ad" />
+    </block>
+    <tui-fab bgColor="{{bgColor}}" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+  </view>
+</view>

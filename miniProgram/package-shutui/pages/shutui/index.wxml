@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="settings-bar">
+    <view class="setting-item">
+      <text class="setting-label">键盘布局</text>
+      <switch bindchange="switchKeyboardLayout" checked="{{isReversedKeyboard}}" class="setting-switch" />
+      <text class="setting-value">{{(isReversedKeyboard ? '倒序' : '正序')}}</text>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">触控笔模式</text>
+      <switch bindchange="togglePenMode" checked="{{isPenMode}}" class="setting-switch" />
+      <text class="setting-value">{{(isPenMode ? '开启' : '关闭')}}</text>
+      <icon bindtap="showPenModeInfo" class="info-icon" size="14" type="info" />
+    </view>
+  </view>
+  <block wx:if="{{showPenModeDialog}}">
+    <view class="dialog-container">
+      <view bindtap="hidePenModeInfo" class="dialog-mask" />
+      <view class="dialog-content">
+        <view class="dialog-title">触控笔模式说明</view>
+        <view class="dialog-text">适合在平板上使用pencil的场景，避免出现二次点击问题。如果使用手指操作请关闭这个开关，否则可能会影响灵敏度。</view>
+        <button bindtap="hidePenModeInfo" class="dialog-btn">知道了</button>
+      </view>
+    </view>
+  </block>
+  <view class="main-content">
+    <view class="header-section">
+      <view class="main-title">数字推理训练</view>
+      <view class="subtitle">选择题型，开始练习</view>
+    </view>
+    <view class="action-section">
+      <button bindtap="{{((!isPenMode) ? 'startAllTypes' : '')}}" bindtouchend="{{(isPenMode ? 'startAllTypes' : '')}}" class="primary-button {{((selectedCount === 0) ? 'disabled' : '')}}" disabled="{{(selectedCount === 0)}}">
+        <text class="button-icon">▶</text>
+        <text class="button-text">开始练习</text>
+        <block wx:if="{{(selectedCount &gt; 0)}}">
+          <text class="button-badge">{{selectedCount}}</text>
+        </block>
+      </button>
+    </view>
+    <view class="types-section">
+      <view class="section-header">
+        <text class="section-title">选择题型</text>
+        <view class="section-actions">
+          <text bindtap="selectAllTypes" class="action-btn">全选</text>
+          <text class="action-divider">·</text>
+          <text bindtap="deselectAllTypes" class="action-btn">取消</text>
+        </view>
+      </view>
+      <view class="types-grid">
+        <block wx:for="{{typeList}}" wx:key="id">
+          <view bindtap="{{((!isPenMode) ? 'toggleType' : '')}}" bindtouchend="{{(isPenMode ? 'toggleType' : '')}}" class="type-card {{(item.selected ? 'selected' : '')}}" data-id="{{item.id}}">
+            <view class="type-card-content">
+              <view class="type-icon-wrapper">
+                <view class="type-icon">{{item.icon}}</view>
+              </view>
+              <view class="type-details">
+                <text class="type-title">{{item.name}}</text>
+              </view>
+              <view class="type-check">
+                <view class="check-circle {{(item.selected ? 'checked' : '')}}">
+                  <block wx:if="{{item.selected}}">
+                    <text class="check-mark">✓</text>
+                  </block>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="bottom-bar">
+  <block wx:if="{{(appPlatform != 'qq')}}">
+    <view class="bottom-ad" />
+  </block>
+  <tui-fab bgColor="{{bgColor}}" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+</view>
+<ad-custom bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-d9286dd3697a7097" />

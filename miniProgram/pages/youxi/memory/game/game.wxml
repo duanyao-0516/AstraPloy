@@ -1,0 +1,16 @@
+<view class="game main {{responsiveClass}}">
+  <view class="head">
+    <view class="span">当前得分：<view class="txt">{{(min - 1)}}</view>分</view>
+    <view class="span">已用时：<view class="txt">{{time}}</view>秒</view>
+  </view>
+  <view class="box">
+    <block wx:for="{{list}}" wx:key="{{key}}">
+      <view bindtap="selNum" class="li center" data-index="{{index}}" data-num="{{item}}" style="background:{{colors[index]}};width:{{cellSize}}rpx;height:{{cellSize}}rpx;font-size:{{fontSize}}rpx;">{{item}}</view>
+    </block>
+  </view>
+  <block wx:if="{{(record != '')}}">
+    <view class="record">
+      <text>最高记录：{{record}}分</text>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,28 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{(currentStyle !== 'minimal')}}">
+    <view class="page-header">
+      <text class="page-title">滚动舒尔特</text>
+    </view>
+    <view class="section">
+      <view class="section-title">规则说明</view>
+      <view class="rule-card">
+        <text class="rule-text">以4×4舒尔特方格训练为基础，从小到大点击数字方格</text>
+        <text class="rule-text">点击后的方格会自动刷新数字，在有限时间内尽可能点击更多数字</text>
+        <text class="rule-text">与舒尔特方格一样，能够锻炼和提高注意力</text>
+      </view>
+    </view>
+    <view class="action-section">
+      <view bindtap="beginGame" class="btn-begin" style="background:{{color}};width:{{btnWidth}}rpx;height:{{btnHeight}}rpx;line-height:{{btnHeight}}rpx;">开始训练</view>
+    </view>
+  </block>
+  <block wx:if="{{(currentStyle === 'minimal')}}">
+    <view class="minimal-list">
+      <view bindtap="beginGame" class="minimal-item">
+        <text class="minimal-text">开始训练</text>
+        <text class="minimal-arrow">&gt;</text>
+      </view>
+    </view>
+  </block>
+</view>
+<view class="bottom-spacer" />

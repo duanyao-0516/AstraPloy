@@ -1,0 +1,71 @@
+<page-container bindclickoverlay="onClickOverlay" class="page-container" closeOnSlideDown="{{false}}" duration="0" overlay="{{false}}" position="right" round="{{false}}" show="{{showContainer}}">
+  <block wx:if="{{(num &lt; abcde)}}">
+    <view class="container">
+      <view class="result">
+        <text class="result-item left">{{num}}/{{(isNBackMode ? (abcde - 1) : total)}}</text>
+        <text class="result-item right">{{time}}</text>
+      </view>
+      <view class="question">
+        <text class="question-item">{{canshu1}}</text>
+        <text class="question-item">{{operator}}</text>
+        <text class="question-item">{{canshu2}}</text>
+        <text class="question-item">=</text>
+        <text class="question-item">？</text>
+      </view>
+      <block wx:if="{{(isNBackMode &amp;&amp; (currentAnswerQuestion &gt; 0))}}">
+        <view class="nback-answer-tip">
+          <text>当前回答上{{nback}}题</text>
+        </view>
+      </block>
+      <block wx:if="{{(isNBackMode &amp;&amp; hideKeyboard)}}">
+        <view class="nback-display-tip">
+          <text>前{{nback}}题仅展示，请记忆答案</text>
+        </view>
+      </block>
+      <block wx:if="{{tixing}}">
+        <view class="tips">
+          <text>自定义题型：{{tixing}}</text>
+        </view>
+      </block>
+      <block wx:if="{{(!hideKeyboard)}}">
+        <view class="answer-input">
+          <input bindinput="inputAnswer" class="answer-input-item" placeholder="点击这里输入答案" type="digit" value="{{answer}}" />
+        </view>
+      </block>
+      <view bindtap="click" class="btn_Suspension">{{(hideKeyboard ? '下一题' : '确定')}}</view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="container">
+      <view class="result">
+        <view class="title-container">
+          <text class="title-text">{{tixing}}{{(isNBackMode ? (('(' + mode) + ')') : '')}}</text>
+        </view>
+      </view>
+      <view class="practice-time">
+        <text>本次练习用时{{haoshi}}{{pingjia}}</text>
+      </view>
+      <scroll-view scrollY class="scroll-container">
+        <view class="daan">
+          <view class="record-header">
+            <text class="question-col">题目</text>
+            <text class="equal-col" />
+            <text class="answer-col">正确答案</text>
+            <text class="user-answer-col">你的答案</text>
+          </view>
+          <block wx:for="{{list}}" wx:key="index">
+            <view class="record-row">
+              <text class="question-col"><text class="question-number">{{(index + 1)}}</text>{{item.a}}{{item.f}}{{item.b}}</text>
+              <text class="equal-col">=</text>
+              <text class="answer-col">{{item.d}}</text>
+              <text class="user-answer-col" style="color:{{((item.p == 1) ? '#096e3f' : 'red')}}">{{(item.c ? item.c : '未作答')}}{{((item.p == 1) ? '✓' : '✗')}}</text>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+      <view class="btnGroup">
+        <view bindtap="navigateBack" class="btn btnmode">返回</view>
+      </view>
+    </view>
+  </block>
+</page-container>

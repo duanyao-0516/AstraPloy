@@ -1,0 +1,274 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{(!gameStarted)}}">
+    <view class="difficulty-page">
+      <block wx:if="{{(currentStyle !== 'minimal')}}">
+        <view class="page-header">
+          <text class="page-title">闪电心算</text>
+        </view>
+        <view class="section">
+          <view class="section-title">规则说明</view>
+          <view class="rule-card">
+            <text class="rule-text">屏幕上会快速闪现数字，需要快速进行心算</text>
+            <text class="rule-text">根据题目要求选择正确的答案</text>
+            <text class="rule-text">锻炼快速计算能力和反应速度</text>
+          </view>
+        </view>
+        <view class="section">
+          <view class="section-title">基础难度</view>
+          <view class="card-group" style="grid-template-columns:repeat({{gridColumns}}, 1fr);">
+            <view bindtap="startGame" class="difficulty-card" data-level="1">
+              <text class="card-name">难度1</text>
+              <text class="card-desc">个位数</text>
+              <block wx:if="{{bestRecords[0]}}">
+                <view class="best-record">{{bestRecords[0].timeDisplay}}</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="2">
+              <text class="card-name">难度2</text>
+              <text class="card-desc">两位数</text>
+              <block wx:if="{{bestRecords[1]}}">
+                <view class="best-record">{{bestRecords[1].timeDisplay}}</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="3">
+              <text class="card-name">难度3</text>
+              <text class="card-desc">三位数</text>
+              <block wx:if="{{bestRecords[2]}}">
+                <view class="best-record">{{bestRecords[2].timeDisplay}}</view>
+              </block>
+            </view>
+          </view>
+        </view>
+        <view class="section">
+          <view class="section-title">进阶难度</view>
+          <view class="card-group" style="grid-template-columns:repeat({{gridColumns}}, 1fr);">
+            <view bindtap="startGame" class="difficulty-card" data-level="4">
+              <text class="card-name">难度4</text>
+              <text class="card-desc">个位数+负数</text>
+              <block wx:if="{{bestRecords[3]}}">
+                <view class="best-record">{{bestRecords[3].timeDisplay}}</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="5">
+              <text class="card-name">难度5</text>
+              <text class="card-desc">两位数+负数</text>
+              <block wx:if="{{bestRecords[4]}}">
+                <view class="best-record">{{bestRecords[4].timeDisplay}}</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="6">
+              <text class="card-name">难度6</text>
+              <text class="card-desc">三位数+负数</text>
+              <block wx:if="{{bestRecords[5]}}">
+                <view class="best-record">{{bestRecords[5].timeDisplay}}</view>
+              </block>
+            </view>
+          </view>
+        </view>
+        <view class="section">
+          <view class="section-title">挑战难度</view>
+          <view class="card-group" style="grid-template-columns:repeat({{gridColumns}}, 1fr);">
+            <view bindtap="startGame" class="difficulty-card" data-level="7">
+              <text class="card-name">难度7</text>
+              <text class="card-desc">双列个位数</text>
+              <block wx:if="{{bestRecords[6]}}">
+                <view class="best-record">{{bestRecords[6].timeDisplay}}</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="8">
+              <text class="card-name">难度8</text>
+              <text class="card-desc">双列两位数</text>
+              <block wx:if="{{bestRecords[7]}}">
+                <view class="best-record">{{bestRecords[7].timeDisplay}}</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="9">
+              <text class="card-name">难度9</text>
+              <text class="card-desc">双列三位数</text>
+              <block wx:if="{{bestRecords[8]}}">
+                <view class="best-record">{{bestRecords[8].timeDisplay}}</view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="minimal-list">
+          <view bindtap="startGame" class="minimal-item" data-level="1">
+            <text class="minimal-text">难度1</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="2">
+            <text class="minimal-text">难度2</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="3">
+            <text class="minimal-text">难度3</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="4">
+            <text class="minimal-text">难度4</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="5">
+            <text class="minimal-text">难度5</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="6">
+            <text class="minimal-text">难度6</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="7">
+            <text class="minimal-text">难度7</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="8">
+            <text class="minimal-text">难度8</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="9">
+            <text class="minimal-text">难度9</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="game-page">
+      <block wx:if="{{(!showResult)}}">
+        <view class="progress-bar">
+          <text class="progress-text">{{currentNumber}}/10</text>
+          <view class="progress-inner" style="width:{{((currentNumber / 10) * 100)}}%" />
+        </view>
+      </block>
+      <block wx:if="{{(((level &lt; 7) &amp;&amp; (!showAnswerInput)) &amp;&amp; (!showResult))}}">
+        <view bindtap="nextNumber" class="number-display {{(showNumberAnimation ? 'flip' : '')}}">
+          <text class="number">{{currentDisplayNumber}}</text>
+        </view>
+      </block>
+      <block wx:elif="{{(((level &gt;= 7) &amp;&amp; (!showAnswerInput)) &amp;&amp; (!showResult))}}">
+        <view bindtap="nextNumber" class="dual-number-display">
+          <view class="left {{(showNumberAnimation ? 'flip' : '')}}">
+            <text class="number">{{leftNumber}}</text>
+          </view>
+          <view class="right {{(showNumberAnimation ? 'flip' : '')}}">
+            <text class="number">{{rightNumber}}</text>
+          </view>
+        </view>
+      </block>
+      <block wx:elif="{{(showAnswerInput &amp;&amp; (!showResult))}}">
+        <view class="waiting-area">
+          <block wx:if="{{(level &lt; 7)}}">
+            <view class="waiting-text">请输入10个数的总和</view>
+          </block>
+          <block wx:else>
+            <view class="waiting-text">分别输入左右两边的总和</view>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{showResult}}">
+        <view class="result-compact">
+          <view class="compact-summary">
+            <text class="compact-time">⏱ {{usedTime}}</text>
+            <block wx:if="{{(level &lt; 7)}}">
+              <text class="compact-answer">答案: {{correctSum}}</text>
+            </block>
+            <block wx:else>
+              <text class="compact-answer">左: {{correctLeftSum}} | 右: {{correctRightSum}}</text>
+            </block>
+          </view>
+          <block wx:if="{{(level &lt; 7)}}">
+            <view class="compact-numbers">
+              <view class="number-row">
+                <block wx:for="{{numbers}}" wx:key="index">
+                  <block wx:if="{{(index &lt; 5)}}">
+                    <view class="num-cell">
+                      <text class="num-value">{{item}}</text>
+                      <text class="num-idx">{{(index + 1)}}</text>
+                    </view>
+                  </block>
+                </block>
+              </view>
+              <view class="number-row">
+                <block wx:for="{{numbers}}" wx:key="index">
+                  <block wx:if="{{(index &gt;= 5)}}">
+                    <view class="num-cell">
+                      <text class="num-value">{{item}}</text>
+                      <text class="num-idx">{{(index + 1)}}</text>
+                    </view>
+                  </block>
+                </block>
+              </view>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="compact-dual">
+              <view class="dual-col">
+                <view class="dual-stack">
+                  <block wx:for="{{leftNumbers}}" wx:key="index">
+                    <view class="dual-cell">
+                      <text class="dual-num">{{item}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+              <view class="dual-divider" />
+              <view class="dual-col">
+                <view class="dual-stack">
+                  <block wx:for="{{rightNumbers}}" wx:key="index">
+                    <view class="dual-cell">
+                      <text class="dual-num">{{item}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{showAnswerInput}}">
+        <view class="answer-page">
+          <view catchtap="onMaskTap" class="keyboard-mask {{(showKeyboard ? 'mask-show' : '')}}" />
+          <view class="answer-display">
+            <block wx:if="{{(level &lt; 7)}}">
+              <view bindtap="{{((!hasSubmitted) ? 'showKeyboard' : '')}}" class="answer-box {{((!hasSubmitted) ? 'clickable' : '')}} {{(hasSubmitted ? (isCorrect ? 'correct' : 'wrong') : '')}}" hoverClass="{{((!hasSubmitted) ? 'answer-box-hover' : '')}}"><block wx:if="{{hasSubmitted}}"><text class="result-icon">{{(isCorrect ? '✓' : '✗')}}</text></block>{{(userAnswer || '点击输入答案')}}</view>
+            </block>
+            <block wx:else>
+              <view bindtap="{{((!hasSubmitted) ? 'showKeyboard' : '')}}" class="answer-box {{((!hasSubmitted) ? 'clickable' : '')}} {{((currentInputType === 'left') ? 'active' : '')}} {{(hasSubmitted ? (isLeftCorrect ? 'correct' : 'wrong') : '')}}" data-type="left" hoverClass="{{((!hasSubmitted) ? 'answer-box-hover' : '')}}"><block wx:if="{{hasSubmitted}}"><text class="result-icon">{{(isLeftCorrect ? '✓' : '✗')}}</text></block>{{(leftAnswer || '点击输入左边')}}</view>
+              <view bindtap="{{((!hasSubmitted) ? 'showKeyboard' : '')}}" class="answer-box {{((!hasSubmitted) ? 'clickable' : '')}} {{((currentInputType === 'right') ? 'active' : '')}} {{(hasSubmitted ? (isRightCorrect ? 'correct' : 'wrong') : '')}}" data-type="right" hoverClass="{{((!hasSubmitted) ? 'answer-box-hover' : '')}}"><block wx:if="{{hasSubmitted}}"><text class="result-icon">{{(isRightCorrect ? '✓' : '✗')}}</text></block>{{(rightAnswer || '点击输入右边')}}</view>
+            </block>
+          </view>
+          <block wx:if="{{(showKeyboard &amp;&amp; (!hasSubmitted))}}">
+            <view catchtap="onKeyboardTap" class="keyboard {{(showKeyboard ? 'keyboard-show' : '')}} {{(isKeyboardSwitching ? 'keyboard-switch' : '')}}">
+              <view class="keyboard-input-display">
+                <text class="input-label">{{currentInputLabel}}：</text>
+                <text class="input-value {{(currentInputValue ? 'has-value' : '')}}">{{(currentInputValue || '0')}}</text>
+              </view>
+              <block wx:for="{{[['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['±', '0', '←']]}}" wx:key="index">
+                <view class="keyboard-row">
+                  <block wx:for="{{item}}" wx:key="*this">
+                    <view bindtap="onKeyPress" class="key-btn {{((item === '±') ? 'sign-key' : ((item === '←') ? 'delete-key' : ''))}}" data-key="{{item}}" hoverClass="key-btn-hover">{{item}}</view>
+                  </block>
+                </view>
+              </block>
+              <view class="keyboard-row">
+                <view bindtap="checkAnswer" class="key-btn submit-key" hoverClass="submit-key-hover">提交答案</view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{showResult}}">
+        <view class="button-group">
+          <button bindtap="restartGame" class="action-btn restart-btn">重新开始</button>
+          <button bindtap="backToSelect" class="action-btn back-btn">返回选择</button>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>
+<block wx:if="{{(!gameStarted)}}">
+  <view class="bottom-spacer" />
+</block>

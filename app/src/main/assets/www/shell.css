@@ -1,0 +1,91 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  color: #111;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+[hidden] { display: none !important; }
+#astra-header {
+  color: #000;
+  background: #c7edcc;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  z-index: 9;
+}
+#astra-heading {
+  max-width: calc(100% - 160px);
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#astra-back, #astra-menu {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  box-shadow: none;
+}
+#astra-back { left: 6px; width: 36px; height: 38px; background: transparent; }
+#astra-back span {
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+#astra-menu {
+  width: 51px;
+  height: 27px;
+  right: 8px;
+  border: 1px solid rgba(0, 0, 0, .18);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .25);
+  font: 12px/1 sans-serif;
+  letter-spacing: 1px;
+}
+#astra-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; contain: paint; }
+#astra-stage > .astra-page { overflow: auto; height: 100%; }
+#astra-tabs {
+  display: flex;
+  flex: 0 0 50px;
+  z-index: 9;
+  box-sizing: border-box;
+  border-top: 1px solid #dedede;
+  background: #fff;
+  padding: 3px 0 2px;
+}
+#astra-tabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--astra-tab-color);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  line-height: 1.2;
+}
+#astra-tabs button span { font-size: 10px; }
+#astra-tabs button img { width: 25px; height: 25px; object-fit: contain; }
+#astra-tabs button[aria-current="page"] { color: var(--astra-tab-selected); }

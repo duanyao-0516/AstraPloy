@@ -1,0 +1,272 @@
+<block wx:if="{{((currentStyle !== 'minimal') &amp;&amp; (num &lt;= total))}}">
+  <view class="container {{responsiveClass}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+    <view class="result-bar">
+      <text class="result-item left">{{num}}/{{total}}</text>
+      <view class="result-right">
+        <view bindtap="canvasswitch" class="canvas-btn-wrapper">
+          <block wx:if="{{isPenMode}}">
+            <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+          </block>
+          <block wx:else>
+            <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+          </block>
+        </view>
+        <text class="result-item time">{{time}}</text>
+      </view>
+    </view>
+    <view class="question-area formula-display">
+      <view class="formula-container">
+        <block wx:if="{{leftFormulaNodes}}">
+          <rich-text class="katex-display left-formula" nodes="{{leftFormulaNodes}}" />
+        </block>
+        <text class="operator-display">{{daxiao}}</text>
+        <block wx:if="{{rightFormulaNodes}}">
+          <rich-text class="katex-display right-formula" nodes="{{rightFormulaNodes}}" />
+        </block>
+      </view>
+    </view>
+    <view catchtouchmove="noTouch" class="keyboard-area" hidden="{{isLoading}}">
+      <view class="keyboard-row">
+        <block wx:if="{{isPenMode}}">
+          <view bindtap="click" class="keyboard-btn dayu-btn {{((daxiao === '&gt;') ? 'selected' : '')}}" data-tihao="{{tihao}}" id="dayu">大于</view>
+        </block>
+        <block wx:else>
+          <view bindtouchend="click" class="keyboard-btn dayu-btn {{((daxiao === '&gt;') ? 'selected' : '')}}" data-tihao="{{tihao}}" id="dayu">大于</view>
+        </block>
+        <block wx:if="{{isPenMode}}">
+          <view bindtap="click" class="keyboard-btn xiaoyu-btn {{((daxiao === '&lt;') ? 'selected' : '')}}" data-tihao="{{tihao}}" id="xiaoyu">小于</view>
+        </block>
+        <block wx:else>
+          <view bindtouchend="click" class="keyboard-btn xiaoyu-btn {{((daxiao === '&lt;') ? 'selected' : '')}}" data-tihao="{{tihao}}" id="xiaoyu">小于</view>
+        </block>
+      </view>
+      <view class="keyboard-row">
+        <block wx:if="{{isPenMode}}">
+          <view bindtap="click" class="keyboard-btn action-btn" data-tihao="{{tihao}}" id="reback">重开</view>
+        </block>
+        <block wx:else>
+          <view bindtouchend="click" class="keyboard-btn action-btn" data-tihao="{{tihao}}" id="reback">重开</view>
+        </block>
+        <block wx:if="{{((!isQuickFeedback) &amp;&amp; isPenMode)}}">
+          <view bindtap="click" class="keyboard-btn confirm-btn" data-tihao="{{tihao}}" id="enter">{{sbtn}}</view>
+        </block>
+        <block wx:if="{{((!isQuickFeedback) &amp;&amp; (!isPenMode))}}">
+          <view bindtouchend="click" class="keyboard-btn confirm-btn" data-tihao="{{tihao}}" id="enter">{{sbtn}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{((currentStyle !== 'minimal') &amp;&amp; (num &gt; total))}}">
+  <view class="container {{responsiveClass}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+    <view class="result-canvas-fixed">
+      <view bindtap="canvasswitch" class="canvas-btn-wrapper">
+        <block wx:if="{{isPenMode}}">
+          <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+        </block>
+        <block wx:else>
+          <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+        </block>
+      </view>
+    </view>
+    <view class="result-header-compact">
+      <view class="result-title">练习完成</view>
+      <view class="result-subtitle">用时：{{haoshi}}</view>
+    </view>
+    <view class="result-detail-list">
+      <view class="result-list-header">
+        <view class="result-list-left">
+          <text class="header-index">序号</text>
+          <text class="header-content">题目</text>
+        </view>
+        <view class="result-list-right">
+          <text class="header-answer">你的回答</text>
+          <text class="header-status">结果</text>
+        </view>
+      </view>
+      <block wx:for="{{list}}" wx:key="index">
+        <view class="result-list-row">
+          <view class="result-list-left">
+            <text class="row-index">{{(index + 1)}}.</text>
+            <text class="row-content">{{item.a}}/{{item.b}} {{item.c1}} {{item.a1}}/{{item.b1}}</text>
+          </view>
+          <view class="result-list-right">
+            <text class="row-answer">{{item.c}}</text>
+            <text class="row-status {{((item.p == 1) ? 'status-correct' : 'status-wrong')}}">{{item.e}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class="result-bottom-actions">
+      <block wx:if="{{isPenMode}}">
+        <view bindtap="click" class="result-action-btn result-btn-secondary" data-tihao="{{tihao}}" id="back">返回</view>
+      </block>
+      <block wx:else>
+        <view bindtouchend="click" class="result-action-btn result-btn-secondary" data-tihao="{{tihao}}" id="back">返回</view>
+      </block>
+      <block wx:if="{{isPenMode}}">
+        <view bindtap="click" class="result-action-btn" data-tihao="{{tihao}}" id="reback">重新练习</view>
+      </block>
+      <block wx:else>
+        <view bindtouchend="click" class="result-action-btn" data-tihao="{{tihao}}" id="reback">重新练习</view>
+      </block>
+    </view>
+  </view>
+</block>
+<block wx:if="{{((currentStyle === 'minimal') &amp;&amp; (num &lt;= total))}}">
+  <view class="minimal-container {{responsiveClass}}">
+    <view class="minimal-header">
+      <text class="minimal-progress">{{num}}/{{total}}</text>
+      <view class="minimal-header-right">
+        <image bindtap="canvasswitch" class="minimal-canvas-icon" src="/images/caogao.png" />
+        <text class="minimal-time">{{time}}</text>
+      </view>
+    </view>
+    <view class="minimal-question-area formula-display">
+      <view class="formula-container">
+        <block wx:if="{{leftFormulaNodes}}">
+          <rich-text class="katex-display left-formula" nodes="{{leftFormulaNodes}}" />
+        </block>
+        <text class="operator-display">{{daxiao}}</text>
+        <block wx:if="{{rightFormulaNodes}}">
+          <rich-text class="katex-display right-formula" nodes="{{rightFormulaNodes}}" />
+        </block>
+      </view>
+    </view>
+    <view class="minimal-keyboard-area">
+      <view class="minimal-keyboard-row">
+        <block wx:if="{{isPenMode}}">
+          <view bindtap="click" class="minimal-keyboard-btn minimal-btn-dayu {{((daxiao === '&gt;') ? 'minimal-selected' : '')}}" data-tihao="{{tihao}}" id="dayu">大于</view>
+        </block>
+        <block wx:else>
+          <view bindtouchend="click" class="minimal-keyboard-btn minimal-btn-dayu {{((daxiao === '&gt;') ? 'minimal-selected' : '')}}" data-tihao="{{tihao}}" id="dayu">大于</view>
+        </block>
+        <block wx:if="{{isPenMode}}">
+          <view bindtap="click" class="minimal-keyboard-btn minimal-btn-xiaoyu {{((daxiao === '&lt;') ? 'minimal-selected' : '')}}" data-tihao="{{tihao}}" id="xiaoyu">小于</view>
+        </block>
+        <block wx:else>
+          <view bindtouchend="click" class="minimal-keyboard-btn minimal-btn-xiaoyu {{((daxiao === '&lt;') ? 'minimal-selected' : '')}}" data-tihao="{{tihao}}" id="xiaoyu">小于</view>
+        </block>
+      </view>
+      <view class="minimal-keyboard-row">
+        <block wx:if="{{isPenMode}}">
+          <view bindtap="click" class="minimal-keyboard-btn minimal-btn-action" data-tihao="{{tihao}}" id="reback">重开</view>
+        </block>
+        <block wx:else>
+          <view bindtouchend="click" class="minimal-keyboard-btn minimal-btn-action" data-tihao="{{tihao}}" id="reback">重开</view>
+        </block>
+        <block wx:if="{{((!isQuickFeedback) &amp;&amp; isPenMode)}}">
+          <view bindtap="click" class="minimal-keyboard-btn minimal-btn-confirm" data-tihao="{{tihao}}" id="enter">{{sbtn}}</view>
+        </block>
+        <block wx:if="{{((!isQuickFeedback) &amp;&amp; (!isPenMode))}}">
+          <view bindtouchend="click" class="minimal-keyboard-btn minimal-btn-confirm" data-tihao="{{tihao}}" id="enter">{{sbtn}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:if="{{((currentStyle === 'minimal') &amp;&amp; (num &gt; total))}}">
+  <view class="minimal-container {{responsiveClass}}">
+    <view class="result-canvas-fixed">
+      <view bindtap="canvasswitch" class="canvas-btn-wrapper">
+        <block wx:if="{{isPenMode}}">
+          <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+        </block>
+        <block wx:else>
+          <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+        </block>
+      </view>
+    </view>
+    <view class="minimal-result-header">
+      <view class="minimal-result-title">练习完成</view>
+      <view class="minimal-result-time">用时：{{haoshi}}</view>
+    </view>
+    <view class="minimal-result-detail-list">
+      <view class="minimal-result-list-header">
+        <view class="minimal-result-list-left">
+          <text class="minimal-header-index">序号</text>
+          <text class="minimal-header-content">题目</text>
+        </view>
+        <view class="minimal-result-list-right">
+          <text class="minimal-header-answer">回答</text>
+          <text class="minimal-header-status">结果</text>
+        </view>
+      </view>
+      <block wx:for="{{list}}" wx:key="index">
+        <view class="minimal-result-list-row">
+          <view class="minimal-result-list-left">
+            <text class="minimal-row-index">{{(index + 1)}}.</text>
+            <text class="minimal-row-content">{{item.a}}/{{item.b}} {{item.c1}} {{item.a1}}/{{item.b1}}</text>
+          </view>
+          <view class="minimal-result-list-right">
+            <text class="minimal-row-answer">{{item.c}}</text>
+            <text class="minimal-row-status {{((item.p == 1) ? 'minimal-status-correct' : 'minimal-status-wrong')}}">{{item.e}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class="minimal-result-bottom-actions">
+      <block wx:if="{{isPenMode}}">
+        <view bindtap="click" class="minimal-result-btn minimal-result-btn-secondary" data-tihao="{{tihao}}" id="back">返回</view>
+      </block>
+      <block wx:else>
+        <view bindtouchend="click" class="minimal-result-btn minimal-result-btn-secondary" data-tihao="{{tihao}}" id="back">返回</view>
+      </block>
+      <block wx:if="{{isPenMode}}">
+        <view bindtap="click" class="minimal-result-btn" data-tihao="{{tihao}}" id="reback">重新练习</view>
+      </block>
+      <block wx:else>
+        <view bindtouchend="click" class="minimal-result-btn" data-tihao="{{tihao}}" id="reback">重新练习</view>
+      </block>
+    </view>
+  </view>
+</block>
+<block wx:if="{{(canvasshow == 1)}}">
+  <view class="tuya">
+    <view class="canvasbg" />
+    <view class="canvas_area">
+      <canvas bindmousedown="mouseDown" bindmousemove="mouseMove" bindmouseup="mouseUp" bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" canvasId="myCanvas" class="myCanvas" disableScroll="true" />
+    </view>
+    <view class="canvas_tools">
+      <button bindtap="colorMenu" class="color menu" style="background-color:{{obvious}};" />
+      <block wx:if="{{(!isColorSelect)}}">
+        <view class="color-list-wrapper">
+          <view class="firstLine">
+            <button catchtap="hidecolor" class="color red" data-param="red" />
+            <button catchtap="hidecolor" class="color blue" data-param="blue" />
+            <button catchtap="hidecolor" class="color green" data-param="green" />
+            <button catchtap="hidecolor" class="color purple" data-param="purple" />
+            <button catchtap="hidecolor" class="color orange" data-param="orange" />
+            <button catchtap="hidecolor" class="color black" data-param="black" />
+          </view>
+        </view>
+      </block>
+      <block wx:if="{{(!isColorSelect)}}">
+        <view catchtap="closeColorList" class="color-mask" />
+      </block>
+      <view bindtap="undoCanvas" class="undo-btn {{((drawHistory.length &gt; 0) ? 'can-undo' : 'cannot-undo')}}">⟲</view>
+      <image bindtap="clearAll" class="delete" src="../../../images/delete.png" style="width:100rpx;height:100rpx;" />
+      <image bindtap="delCanvas" class="fanhui" src="../../../images/fanhui.png" style="width:100rpx;height:100rpx;" />
+    </view>
+  </view>
+</block>
+<block wx:if="{{showPenModeDialog}}">
+  <view class="dialog-container">
+    <view bindtap="hidePenModeInfo" class="dialog-mask" />
+    <view class="dialog-content">
+      <text class="dialog-title">触控笔模式</text>
+      <text class="dialog-text">适合在平板上使用pencil的场景，避免出现二次点击问题。如果使用手指操作请关闭这个开关，否则可能会影响灵敏度。</text>
+      <button bindtap="hidePenModeInfo" class="dialog-btn">知道了</button>
+    </view>
+  </view>
+</block>
+<block wx:if="{{showFeedbackDialog}}">
+  <view class="dialog-container {{((currentStyle === 'night') ? 'night-dialog' : '')}}">
+    <view bindtap="hideFeedbackInfo" class="dialog-mask" />
+    <view class="dialog-content">
+      <text class="dialog-title">快速反馈模式</text>
+      <text class="dialog-text">开启快速反馈后，答题结果将以简单形式快速显示，而不是弹出对话框，可以提高答题速度。</text>
+      <button bindtap="hideFeedbackInfo" class="dialog-btn">知道了</button>
+    </view>
+  </view>
+</block>

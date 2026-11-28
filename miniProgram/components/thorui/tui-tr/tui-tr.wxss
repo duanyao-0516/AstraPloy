@@ -1,0 +1,14 @@
+.tui-table__row {
+  box-sizing:border-box;
+  display:-webkit-flex;
+  display:flex;
+  width:100%
+}
+.tui-flex-wrap {
+  -webkit-flex-wrap:wrap;
+  flex-wrap:wrap
+}
+.tui-table__fixed {
+  position:fixed;
+  z-index:99
+}

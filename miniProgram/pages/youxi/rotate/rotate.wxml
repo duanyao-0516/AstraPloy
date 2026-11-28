@@ -1,0 +1,248 @@
+<page-meta rootBackgroundColor="{{((currentStyle === 'night') ? '#000000' : ((currentStyle === 'minimal') ? '#ffffff' : '#e9f7eb'))}}" />
+<view class="container {{responsiveClass}} {{((currentStyle === 'minimal') ? 'minimal-style' : '')}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+  <block wx:if="{{(!gameStarted)}}">
+    <view class="difficulty-page">
+      <block wx:if="{{(currentStyle !== 'minimal')}}">
+        <view class="page-header">
+          <text class="page-title">图形旋转</text>
+        </view>
+        <view class="section">
+          <view class="section-title">规则说明</view>
+          <view class="rule-card">
+            <text class="rule-text">屏幕上会显示各种几何图形</text>
+            <text class="rule-text">需要判断图形是否可以通过旋转重合</text>
+            <text class="rule-text">锻炼空间想象能力和图形识别能力</text>
+          </view>
+        </view>
+        <view class="section">
+          <view class="section-title">选择难度</view>
+          <view class="card-group" style="grid-template-columns:repeat({{gridColumns}}, 1fr);">
+            <view bindtap="startGame" class="difficulty-card" data-level="1">
+              <text class="card-name">难度1</text>
+              <text class="card-desc">基础判断</text>
+              <block wx:if="{{bestRecords[0]}}">
+                <view class="best-record">{{(bestRecords[0].time / 1000)}}秒</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="2">
+              <text class="card-name">难度2</text>
+              <text class="card-desc">旋转匹配</text>
+              <block wx:if="{{bestRecords[1]}}">
+                <view class="best-record">{{(bestRecords[1].time / 1000)}}秒</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="3">
+              <text class="card-name">难度3</text>
+              <text class="card-desc">大图分解</text>
+              <block wx:if="{{bestRecords[2]}}">
+                <view class="best-record">{{(bestRecords[2].time / 1000)}}秒</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card" data-level="4">
+              <text class="card-name">难度4</text>
+              <text class="card-desc">多组配对</text>
+              <block wx:if="{{bestRecords[3]}}">
+                <view class="best-record">{{(bestRecords[3].time / 1000)}}秒</view>
+              </block>
+            </view>
+            <view bindtap="startGame" class="difficulty-card disabled" data-level="5">
+              <text class="card-name">难度5</text>
+              <text class="card-desc">建设中</text>
+            </view>
+            <view bindtap="startGame" class="difficulty-card disabled" data-level="6">
+              <text class="card-name">难度6</text>
+              <text class="card-desc">建设中</text>
+            </view>
+            <view bindtap="startGame" class="difficulty-card disabled" data-level="7">
+              <text class="card-name">难度7</text>
+              <text class="card-desc">建设中</text>
+            </view>
+            <view bindtap="startGame" class="difficulty-card disabled" data-level="8">
+              <text class="card-name">难度8</text>
+              <text class="card-desc">建设中</text>
+            </view>
+            <view bindtap="startGame" class="difficulty-card disabled" data-level="9">
+              <text class="card-name">难度9</text>
+              <text class="card-desc">建设中</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="minimal-list">
+          <view bindtap="startGame" class="minimal-item" data-level="1">
+            <text class="minimal-text">难度1</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="2">
+            <text class="minimal-text">难度2</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="3">
+            <text class="minimal-text">难度3</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item" data-level="4">
+            <text class="minimal-text">难度4</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item disabled" data-level="5">
+            <text class="minimal-text">难度5</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item disabled" data-level="6">
+            <text class="minimal-text">难度6</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item disabled" data-level="7">
+            <text class="minimal-text">难度7</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item disabled" data-level="8">
+            <text class="minimal-text">难度8</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+          <view bindtap="startGame" class="minimal-item disabled" data-level="9">
+            <text class="minimal-text">难度9</text>
+            <text class="minimal-arrow">&gt;</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:if="{{(gameStarted &amp;&amp; (!showResult))}}">
+    <view class="game-page">
+      <view class="score-board">
+        <text>得分: {{score}}/{{totalQuestions}}</text>
+        <text>用时: {{timeText}}</text>
+      </view>
+      <block wx:if="{{(level === 1)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <view class="shape-container">
+              <view class="shape standard">
+                <canvas class="shape-canvas" id="standardCanvas" type="2d" />
+              </view>
+              <view class="shape rotated">
+                <canvas class="shape-canvas" id="rotatedCanvas" type="2d" />
+              </view>
+            </view>
+            <view class="question-type">判断：这两个图形是否可以通过旋转重合？</view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="true">可以</button>
+          <button bindtap="checkAnswer" class="answer-btn" data-answer="false">不可以</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 2)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <view class="standard-shape">
+              <canvas class="shape-canvas" id="standardCanvas" type="2d" />
+            </view>
+            <view class="question-type">选择所有可以通过旋转得到的选项</view>
+            <view class="options-container">
+              <view class="option-row">
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[0] ? 'selected' : '')}} {{optionStates[0]}}" data-index="0">
+                  <canvas class="option-canvas" id="optionCanvas0" type="2d" />
+                </view>
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[1] ? 'selected' : '')}} {{optionStates[1]}}" data-index="1">
+                  <canvas class="option-canvas" id="optionCanvas1" type="2d" />
+                </view>
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[2] ? 'selected' : '')}} {{optionStates[2]}}" data-index="2">
+                  <canvas class="option-canvas" id="optionCanvas2" type="2d" />
+                </view>
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[3] ? 'selected' : '')}} {{optionStates[3]}}" data-index="3">
+                  <canvas class="option-canvas" id="optionCanvas3" type="2d" />
+                </view>
+              </view>
+              <view class="option-row">
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[4] ? 'selected' : '')}} {{optionStates[4]}}" data-index="4">
+                  <canvas class="option-canvas" id="optionCanvas4" type="2d" />
+                </view>
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[5] ? 'selected' : '')}} {{optionStates[5]}}" data-index="5">
+                  <canvas class="option-canvas" id="optionCanvas5" type="2d" />
+                </view>
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[6] ? 'selected' : '')}} {{optionStates[6]}}" data-index="6">
+                  <canvas class="option-canvas" id="optionCanvas6" type="2d" />
+                </view>
+                <view bindtap="toggleOption" class="option-item {{(selectedOptions[7] ? 'selected' : '')}} {{optionStates[7]}}" data-index="7">
+                  <canvas class="option-canvas" id="optionCanvas7" type="2d" />
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkMultipleAnswer" class="submit-btn">确认答案</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 3)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <view class="large-shape">
+              <canvas class="large-canvas" id="largeCanvas" type="2d" />
+            </view>
+            <view class="question-type">找出不属于上方大图形的组成部分</view>
+            <view class="level3-options-container">
+              <view bindtap="selectOption" class="level3-option-item {{(selectedOptions[0] ? 'selected' : '')}} {{optionStates[0]}}" data-index="0">
+                <canvas class="option-canvas" id="optionCanvas0" type="2d" />
+              </view>
+              <view bindtap="selectOption" class="level3-option-item {{(selectedOptions[1] ? 'selected' : '')}} {{optionStates[1]}}" data-index="1">
+                <canvas class="option-canvas" id="optionCanvas1" type="2d" />
+              </view>
+              <view bindtap="selectOption" class="level3-option-item {{(selectedOptions[2] ? 'selected' : '')}} {{optionStates[2]}}" data-index="2">
+                <canvas class="option-canvas" id="optionCanvas2" type="2d" />
+              </view>
+              <view bindtap="selectOption" class="level3-option-item {{(selectedOptions[3] ? 'selected' : '')}} {{optionStates[3]}}" data-index="3">
+                <canvas class="option-canvas" id="optionCanvas3" type="2d" />
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="answer-area">
+          <button bindtap="checkLevel3Answer" class="submit-btn">确认答案</button>
+        </view>
+      </block>
+      <block wx:if="{{(level === 4)}}">
+        <view class="question-area">
+          <view class="question-content">
+            <view class="question-type">找出所有可以通过旋转重合的图形对</view>
+            <view bindtap="cancelSelection" class="match-grid">
+              <block wx:for="{{[0, 1, 2, 3]}}" wx:for-index="row" wx:key="*this">
+                <view class="match-row">
+                  <block wx:for="{{[0, 1, 2, 3]}}" wx:for-index="col" wx:key="*this">
+                    <view catchtap="selectMatchItem" class="match-item {{((selectedIndex === ((row * 4) + col)) ? 'selected' : '')}} {{(selectedPair.includes(((row * 4) + col)) ? 'selected' : '')}} {{(matchedPairs[((row * 4) + col)] ? 'matched' : '')}}" data-index="{{((row * 4) + col)}}">
+                      <canvas class="match-canvas" id="matchCanvas{{((row * 4) + col)}}" type="2d" />
+                    </view>
+                  </block>
+                </view>
+              </block>
+            </view>
+            <view class="match-info">
+              <text>已匹配: {{matchedCount}}/8 组</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:if="{{showResult}}">
+    <view class="result-page">
+      <view class="result-title">训练结果</view>
+      <view class="result-content">
+        <view class="final-score">
+          <block wx:if="{{(level !== 4)}}">
+            <view>正确率: {{accuracyText}}%</view>
+          </block>
+          <view>用时: {{usedTimeText}}秒</view>
+        </view>
+      </view>
+      <button bindtap="backToLevels" class="back-btn">返回选择难度</button>
+    </view>
+  </block>
+</view>
+<block wx:if="{{(!gameStarted)}}">
+  <view class="bottom-spacer" />
+</block>

@@ -1,0 +1,265 @@
+<block wx:if="{{((currentStyle === 'default') || (currentStyle === 'night'))}}">
+  <view class="container {{responsiveClass}} {{((currentStyle === 'night') ? 'night-style' : '')}}">
+    <view class="usersLists">
+      <block wx:if="{{showLanternFestival}}">
+        <view class="lantern-festival-banner">
+          <view class="moon" />
+          <view class="floating-lantern lantern-1">🏮</view>
+          <view class="floating-lantern lantern-2">🎐</view>
+          <view class="floating-lantern lantern-3">🏮</view>
+          <view class="floating-lantern lantern-4">🎐</view>
+          <view class="floating-lantern lantern-5">🏮</view>
+          <view class="tangyuan-ball tangyuan-1">⚪</view>
+          <view class="tangyuan-ball tangyuan-2">🟣</view>
+          <view class="tangyuan-ball tangyuan-3">🟡</view>
+          <view class="tangyuan-ball tangyuan-4">🟢</view>
+          <view class="tangyuan-ball tangyuan-5">🔴</view>
+          <view class="lantern-blessing">
+            <text class="lantern-title">正月十五</text>
+            <text class="lantern-main">元宵节快乐</text>
+            <text class="lantern-sub">花灯如昼 · 月圆人团圆</text>
+          </view>
+        </view>
+      </block>
+      <view class="title" />
+      <view class="top_tip" />
+      <view class="power">
+        <navigator url="/pages/choose/choose?t=2">
+          <view class="power_info">
+            <view class="power_info_text">
+              <view class="power_info_text_title">基础计算练习</view>
+              <view class="power_info_text_tip">训练最基本的加减乘除，打好数资基础</view>
+            </view>
+            <image class="power_item_icon" src="../../images/arrow.svg" />
+          </view>
+        </navigator>
+      </view>
+      <block wx:for="{{powerList}}" wx:for-item="power" wx:key="title">
+        <view class="power">
+          <view bindtap="onClickPowerInfo" class="power_info" data-index="{{index}}">
+            <view class="power_info_text">
+              <view class="power_info_text_title">{{power.title}}</view>
+              <view class="power_info_text_tip">{{power.tip}}</view>
+            </view>
+            <block wx:if="{{(!power.showItem)}}">
+              <image class="power_info_more" src="../../images/arrow.svg" />
+            </block>
+            <block wx:if="{{power.showItem}}">
+              <image class="power_info_less" src="../../images/arrow.svg" />
+            </block>
+          </view>
+          <block wx:if="{{power.showItem}}">
+            <view>
+              <block wx:for="{{power.item}}" wx:key="title">
+                <view>
+                  <view class="line" />
+                  <view bindtap="jumpPage" class="power_item" data-page="{{item.page}}">
+                    <view class="power_item_title">{{item.title}}</view>
+                    <view class="power_info_text_tip">{{item.tip}}</view>
+                    <image class="power_item_icon" src="../../images/arrow.svg" />
+                  </view>
+                </view>
+              </block>
+            </view>
+          </block>
+        </view>
+      </block>
+      <view class="power">
+        <navigator url="/pages/youxi/youxi">
+          <view class="power_info">
+            <view class="power_info_text">
+              <view class="power_info_text_title">思维能力训练</view>
+              <view class="power_info_text_tip">在潜移默化中提升思维能力或反应能力</view>
+            </view>
+            <image class="power_item_icon" src="../../images/arrow.svg" />
+          </view>
+        </navigator>
+      </view>
+      <view class="power">
+        <navigator url="/package-shutui/pages/shutui/index">
+          <view class="power_info">
+            <view class="power_info_text">
+              <view class="power_info_text_title">数字推理训练</view>
+              <view class="power_info_text_tip">通过大量训练提高数字推理的敏感性</view>
+            </view>
+            <image class="power_item_icon" src="../../images/arrow.svg" />
+          </view>
+        </navigator>
+      </view>
+    </view>
+    <view class="bottom-area">
+      <view class="bottom-left">
+        <block wx:if="{{(appPlatform != 'qq')}}">
+          <view bindtap="rizhi" class="update-btn">
+            <text>V1.0.9更新</text>
+          </view>
+        </block>
+      </view>
+      <view class="bottom-center">
+        <text class="copyright">By网友红领巾</text>
+      </view>
+      <view class="bottom-right" />
+    </view>
+    <block wx:if="{{showModal}}">
+      <view catchtouchmove="preventTouchMove" class="mask" />
+    </block>
+    <block wx:if="{{showModal}}">
+      <view class="modalDlg">
+        <image class="erweima" src="/images/blma.png" />
+        <text>id：网友红领巾</text>
+        <text>截图保存扫码识别</text>
+        <button bindtap="go">关闭对话框</button>
+      </view>
+    </block>
+    <block wx:if="{{showModalWB}}">
+      <view catchtouchmove="preventTouchMoveWB" class="mask" />
+    </block>
+    <block wx:if="{{showModalWB}}">
+      <view class="modalDlg">
+        <image class="erweima" src="/images/wbma.png" />
+        <text>id：网友红领巾</text>
+        <text>截图保存扫码识别</text>
+        <text style="font-size:24rpx;">（没办法，要求减少直接跳转链接）</text>
+        <button bindtap="go">关闭对话框</button>
+      </view>
+    </block>
+    <block wx:if="{{showRizhi}}">
+      <view bindtap="go" catchtouchmove="preventTouchMove" class="mask" />
+    </block>
+    <block wx:if="{{showRizhi}}">
+      <view catchtap class="rizhikuang">
+        <text class="rizhi-title">版本 1.0.9</text>
+        <view class="rizhi-content">
+          <text decode="{{true}}">1. UI优化：增加极简风格/夜间模式（右下角圆形按钮），界面布局更适配平板和鸿蒙系统</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;✅️ 基础计算训练</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;✅️ 资料分析实战题</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;□ 思维能力训练（完成一半）</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;□ 资料分析填空题（完成一半）</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;□ 数字推理训练（待完成）</text>
+          <text decode="{{true}}">2. 缓存优化：修复历史记录过多导致不再增加新记录的问题（没有开通云服务，数据都是存在本地），旧记录会被清理</text>
+          <text decode="{{true}}">3. 内容优化：基础训练增加"自定义"题型，增加乱序键盘模式；资料分析分数类题目转为使用公式渲染</text>
+        </view>
+        <button bindtap="go" class="rizhi-btn" type="primary">关闭</button>
+      </view>
+    </block>
+    <tui-fab bgColor="{{bgColor}}" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+  </view>
+</block>
+<block wx:if="{{(currentStyle === 'minimal')}}">
+  <view class="container minimal-container {{responsiveClass}}">
+    <block wx:if="{{showLanternFestival}}">
+      <view class="lantern-festival-banner minimal-lantern-banner">
+        <view class="moon" />
+        <view class="floating-lantern lantern-1">🏮</view>
+        <view class="floating-lantern lantern-2">🎐</view>
+        <view class="floating-lantern lantern-3">🏮</view>
+        <view class="tangyuan-ball tangyuan-1">⚪</view>
+        <view class="tangyuan-ball tangyuan-2">🟣</view>
+        <view class="tangyuan-ball tangyuan-3">🟡</view>
+        <view class="lantern-blessing">
+          <text class="lantern-title">正月十五</text>
+          <text class="lantern-main">元宵节快乐</text>
+          <text class="lantern-sub">花灯如昼 · 月圆人团圆</text>
+        </view>
+      </view>
+    </block>
+    <view class="minimal-list">
+      <navigator class="minimal-item" url="/pages/choose/choose?t=2">
+        <text class="minimal-text">基础计算练习</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <view bindtap="onClickPowerInfo" class="minimal-item minimal-expandable" data-index="0">
+        <text class="minimal-text">资料分析专项</text>
+        <text class="minimal-arrow">{{(powerList[0].showItem ? '∨' : '&gt;')}}</text>
+      </view>
+      <block wx:if="{{powerList[0].showItem}}">
+        <view class="minimal-sublist">
+          <block wx:for="{{powerList[0].item}}" wx:key="title">
+            <view bindtap="jumpPage" class="minimal-subitem" data-page="{{item.page}}">
+              <text class="minimal-subtext">{{item.title}}</text>
+            </view>
+          </block>
+        </view>
+      </block>
+      <navigator class="minimal-item" url="/pages/youxi/youxi">
+        <text class="minimal-text">思维能力训练</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+      <navigator class="minimal-item" url="/package-shutui/pages/shutui/index">
+        <text class="minimal-text">数字推理训练</text>
+        <text class="minimal-arrow">&gt;</text>
+      </navigator>
+    </view>
+    <view class="minimal-bottom">
+      <block wx:if="{{(appPlatform != 'qq')}}">
+        <text bindtap="rizhi" class="minimal-version">V1.0.9更新</text>
+      </block>
+      <text class="minimal-copyright">By网友红领巾</text>
+    </view>
+    <block wx:if="{{showModal}}">
+      <view catchtouchmove="preventTouchMove" class="mask" />
+    </block>
+    <block wx:if="{{showModal}}">
+      <view class="modalDlg">
+        <image class="erweima" src="/images/blma.png" />
+        <text>id：网友红领巾</text>
+        <text>截图保存扫码识别</text>
+        <button bindtap="go">关闭对话框</button>
+      </view>
+    </block>
+    <block wx:if="{{showModalWB}}">
+      <view catchtouchmove="preventTouchMoveWB" class="mask" />
+    </block>
+    <block wx:if="{{showModalWB}}">
+      <view class="modalDlg">
+        <image class="erweima" src="/images/wbma.png" />
+        <text>id：网友红领巾</text>
+        <text>截图保存扫码识别</text>
+        <text style="font-size:24rpx;">（没办法，要求减少直接跳转链接）</text>
+        <button bindtap="go">关闭对话框</button>
+      </view>
+    </block>
+    <block wx:if="{{showRizhi}}">
+      <view bindtap="go" catchtouchmove="preventTouchMove" class="mask" />
+    </block>
+    <block wx:if="{{showRizhi}}">
+      <view catchtap class="rizhikuang">
+        <text class="rizhi-title">版本 1.0.9</text>
+        <view class="rizhi-content">
+          <text decode="{{true}}">1. UI优化：增加极简风格/夜间模式（右下角圆形按钮），界面布局更适配平板和鸿蒙系统</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;✅️ 基础计算训练</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;✅️ 资料分析实战题</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;□ 思维能力训练（完成一半）</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;□ 资料分析填空题（完成一半）</text>
+          <text decode="{{true}}">&amp;ensp;&amp;ensp;□ 数字推理训练（待完成）</text>
+          <text decode="{{true}}">2. 缓存优化：修复历史记录过多导致不再增加新记录的问题（没有开通云服务，数据都是存在本地），旧记录会被清理</text>
+          <text decode="{{true}}">3. 内容优化：基础训练增加"自定义"题型，增加乱序键盘模式；资料分析分数类题目转为使用公式渲染</text>
+        </view>
+        <button bindtap="go" class="rizhi-btn" type="primary">关闭</button>
+      </view>
+    </block>
+    <tui-fab bgColor="#333" bind:click="onClick" bottom="{{bottom}}" btnList="{{btnList}}" left="{{left}}" right="{{right}}" />
+  </view>
+</block>
+<block wx:if="{{showStylePicker}}">
+  <view bindtap="closeStylePicker" class="mask" />
+</block>
+<block wx:if="{{showStylePicker}}">
+  <view class="style-picker">
+    <view class="style-picker-title">选择界面风格</view>
+    <view class="style-list">
+      <block wx:for="{{styleList}}" wx:key="key">
+        <view bindtap="switchStyle" class="style-item" data-style="{{item.key}}">
+          <text class="style-icon">{{item.icon}}</text>
+          <view class="style-info">
+            <text class="style-name">{{item.name}}</text>
+            <text class="style-desc">{{item.desc}}</text>
+          </view>
+          <view class="style-check {{((currentStyle === item.key) ? 'checked' : '')}}" />
+        </view>
+      </block>
+    </view>
+    <view bindtap="closeStylePicker" class="style-picker-cancel">取消</view>
+  </view>
+</block>
+<ad-custom bindclose="adClose" binderror="adError" bindload="adLoad" unitId="adunit-f3549d08c97528d7" />

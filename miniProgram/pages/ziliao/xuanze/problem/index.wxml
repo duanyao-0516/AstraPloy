@@ -1,0 +1,143 @@
+<page-container bindbeforeenter="onBeforeEnter" bindbeforeleave="beforeleave" bindclickoverlay="onClickOverlay" bindenter="onEnter" bindleave="onLeave" class="page-container {{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}}" closeOnSlideDown="{{false}}" duration="0" overlay="{{false}}" position="right" round="{{false}}" show="{{showContainer}}">
+  <view class="{{((currentStyle === 'night') ? 'night-mode' : '')}} {{((currentStyle === 'minimal') ? 'minimal-mode' : '')}} viewpage1">
+    <view class="progress">
+      <block wx:for="{{tishu}}" wx:for-index="indx" wx:key="nouse">
+        <block wx:if="{{(indx &lt;= swipeIndex)}}">
+          <view class="proitem1 proitem-progress" style="width:{{((705 - total) / total)}}rpx;" />
+        </block>
+      </block>
+    </view>
+    <swiper bindanimationfinish="swiperBindTransitionFinish" bindchange="swiperSwitch" bindtransition="swiperBindtransition" class="viewpage" current="{{swipeIndex}}">
+      <block wx:for="{{list}}" wx:key="index">
+        <swiper-item>
+          <view class="title">
+            <view>
+              <block wx:if="{{isPenMode}}">
+                <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+              </block>
+              <block wx:else>
+                <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+              </block>
+            </view>
+            <text class="right">{{time1}}</text>
+          </view>
+          <view class="question-info">
+            <view class="question-info-inline">第{{(index + 1)}}题/共{{total}}题</view>
+            <view class="question-info-time">本题用时{{item.time}}秒</view>
+            <view>
+              <text class="left">难度：{{nandu}}</text>
+            </view>
+          </view>
+          <view bindtap="hideModal" class="mask-screen" hidden="{{(!showModalStatus)}}" />
+          <view animation="{{animationData}}" class="region-box" hidden="{{(!showModalStatus)}}">
+            <block wx:if="{{currentFormulaNodes}}">
+              <rich-text class="formula-display" nodes="{{currentFormulaNodes}}" />
+            </block>
+          </view>
+          <view class="divider-line" />
+          <block wx:if="{{((tishow == 1) &amp;&amp; item.formulaNodes)}}">
+            <rich-text class="formula-display" nodes="{{item.formulaNodes}}" />
+          </block>
+          <block wx:if="{{(tishow == 0)}}">
+            <view>
+              <block wx:if="{{(((item.name == '年均增长率') || (item.name == '平均值')) || (item.name == '增长率'))}}">
+                <tui-table borderRight="{{true}}">
+                  <tui-tr>
+                    <block wx:for="{{header}}" wx:key="index">
+                      <tui-td bold borderWidth="0" padding="2rpx 2rpx" span="{{8}}">{{item.title}}</tui-td>
+                    </block>
+                  </tui-tr>
+                  <block wx:for="{{item.table}}" wx:key="index">
+                    <tui-tr backgroundColor="{{(((index % 2) != 0) ? '#FAFAFA' : '#fff')}}">
+                      <block wx:for="{{header}}" wx:for-item="obj" wx:for-index="idx" wx:key="idx">
+                        <tui-td backgroundColor="transparent" borderWidth="0" padding="2rpx 2rpx" span="{{8}}">{{item[obj.key]}}</tui-td>
+                      </block>
+                    </tui-tr>
+                  </block>
+                </tui-table>
+              </block>
+              <view class="question-text-container">
+                <block wx:if="{{(((item.name !== '年均增长率') &amp;&amp; (item.name !== '平均值')) &amp;&amp; (item.name !== '增长率'))}}">
+                  <text class="question-text">{{item.timu}}</text>
+                </block>
+              </view>
+            </view>
+          </block>
+          <view class="divider-line" />
+          <block wx:if="{{(tishow == 0)}}">
+            <view>
+              <view class="question-wenti-container">
+                <text class="question-wenti">问：{{item.wenti}}</text>
+              </view>
+            </view>
+          </block>
+          <scroll-view class="options-scroll-view" scrollY="true">
+            <radio-group bindchange="chooseAnswer" class="group">
+              <block wx:for="{{item.selectData}}" wx:for-item="itemName" wx:key="itemName">
+                <label class="radioItem"><radio disabled="{{(!swiperIsFinish)}}" value="{{itemName}}" />{{itemName}}<block wx:if="{{(item.name == '两期比重差')}}"><text><text style="font-size:x-small;">百分点</text></text></block><block wx:if="{{(item.name == '两期比重差逆向')}}"><text>%</text></block><block wx:if="{{(item.name == '本期比重')}}"><text>%</text></block><block wx:if="{{(item.name == '基期比重')}}"><text>%</text></block><block wx:if="{{(item.name == '增长率')}}"><text>%</text></block><block wx:if="{{(item.name == '年均增长率')}}"><text>%</text></block><block wx:if="{{(item.name == '间隔增长率')}}"><text>%</text></block><block wx:if="{{(item.name == '混合增长率')}}"><text>%</text></block><block wx:if="{{(item.name == '差值增长率')}}"><text>%</text></block><block wx:if="{{(item.name == '平均数增长率')}}"><text>%</text></block><block wx:if="{{(item.name == '增长贡献率')}}"><text>%</text></block><block wx:if="{{(item.name == '拉动增长')}}"><text><text style="font-size:x-small;">个百分点</text></text></block></label>
+              </block>
+            </radio-group>
+          </scroll-view>
+          <block wx:if="{{(daanshow == 1)}}">
+            <view class="daan daan-show">
+              <text>{{item.selectData[item.answerIndex]}}</text>
+            </view>
+          </block>
+        </swiper-item>
+      </block>
+    </swiper>
+    <view class="bottom-bar">
+      <scroll-view class="bottom-scroll" scrollWithAnimation="{{true}}" scrollY="{{true}}">
+        <view class="btn-container">
+          <view class="action-btn-group">
+            <block wx:if="{{((istoukan == 1) &amp;&amp; (tishow == 0))}}">
+              <button bindtap="daanswitch" class="action-btn">偷看答案</button>
+            </block>
+            <block wx:if="{{((istoukan == 0) &amp;&amp; (tishow == 0))}}">
+              <button bindtap="daanDel1" class="action-btn">隐藏答案</button>
+            </block>
+            <block wx:if="{{(tishow == 1)}}">
+              <button bindtap="daanswitch" class="action-btn">偷看答案</button>
+            </block>
+            <block wx:if="{{(tishow == 1)}}">
+              <button bindtap="daanDel" class="action-btn">隐藏答案</button>
+            </block>
+            <block wx:if="{{(tishow == 0)}}">
+              <button bindtap="showModal" class="action-btn">查看公式</button>
+            </block>
+          </view>
+          <view class="action-btn-group">
+            <button bindtap="jiaojuan" class="action-btn">提交练习</button>
+            <button bindtap="reback" class="action-btn">重新开始</button>
+          </view>
+        </view>
+        <view class="ad-container">
+          <ad bindclose="adClose" binderror="adError" bindload="adLoad" class="ad-component" unitId="adunit-d9efd54aadacc111" />
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  <block wx:if="{{(canvasshow == 1)}}">
+    <view class="tuya">
+      <view class="canvasbg" />
+      <view class="canvas_area">
+        <canvas bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" canvasId="myCanvas" class="myCanvas" disableScroll="true" />
+      </view>
+      <view class="canvas_tools">
+        <button bindtap="colorMenu" class="color menu" style="background-color:{{obvious}};" />
+        <view hidden="{{isColorSelect}}">
+          <view class="firstLine">
+            <button bindtap="hidecolor" class="color red" data-param="red" />
+            <button bindtap="hidecolor" class="color blue" data-param="blue" />
+            <button bindtap="hidecolor" class="color green" data-param="green" />
+            <button bindtap="hidecolor" class="color purple" data-param="purple" />
+            <button bindtap="hidecolor" class="color orange" data-param="orange" />
+            <button bindtap="hidecolor" class="color black" data-param="black" />
+          </view>
+        </view>
+        <image bindtap="clearAll" class="delete canvas-btn" src="/images/delete.png" />
+        <image bindtap="delCanvas" class="fanhui canvas-btn" src="/images/fanhui.png" />
+      </view>
+    </view>
+  </block>
+</page-container>

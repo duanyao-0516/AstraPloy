@@ -1,0 +1,52 @@
+<view class="container {{responsiveClass}}">
+  <view class="progress">
+    <block wx:for="{{[1, 2, 3, 4, 5]}}" wx:for-index="indx" wx:key="nouse">
+      <block wx:if="{{(indx &lt; currentProgress)}}">
+        <view class="proitem1" />
+      </block>
+    </block>
+    <block wx:for="{{[1, 2, 3, 4, 5]}}" wx:for-index="indx" wx:key="nouse">
+      <block wx:if="{{(indx &lt; (5 - currentProgress))}}">
+        <view class="proitem" />
+      </block>
+    </block>
+  </view>
+  <text class="result-item right">{{time1}}</text>
+  <view style="display:flex;flex-direction:column;height:100%;padding-top:{{numbersTop}}%;">
+    <view class="numbers">
+      <view bindtap="btnNum" class="btn {{currentTimuPageObject[0].selected}} btn1" data-index="0" data-value="{{currentTimuPageObject[0].value}}" style="visibility:{{currentTimuPageObject[0].visibility}};height:{{btnHeight}}rpx;line-height:{{(btnHeight - 15)}}rpx;font-size:{{currentTimuPageObject[0].fontsize}}rem">{{currentTimuPageObject[0].disp}}</view>
+      <view bindtap="btnNum" class="btn {{currentTimuPageObject[1].selected}} btn2" data-index="1" data-value="{{currentTimuPageObject[1].value}}" style="visibility:{{currentTimuPageObject[1].visibility}};height:{{btnHeight}}rpx;line-height:{{(btnHeight - 15)}}rpx;font-size:{{currentTimuPageObject[1].fontsize}}rem">{{currentTimuPageObject[1].disp}}</view>
+      <view bindtap="btnNum" class="btn {{currentTimuPageObject[2].selected}} btn3" data-index="2" data-value="{{currentTimuPageObject[2].value}}" style="visibility:{{currentTimuPageObject[2].visibility}};height:{{btnHeight}}rpx;line-height:{{(btnHeight - 15)}}rpx;font-size:{{currentTimuPageObject[2].fontsize}}rem">{{currentTimuPageObject[2].disp}}</view>
+      <view bindtap="btnNum" class="btn {{currentTimuPageObject[3].selected}} btn4" data-index="3" data-value="{{currentTimuPageObject[3].value}}" style="visibility:{{currentTimuPageObject[3].visibility}};height:{{btnHeight}}rpx;line-height:{{(btnHeight - 15)}}rpx;font-size:{{currentTimuPageObject[3].fontsize}}rem">{{currentTimuPageObject[3].disp}}</view>
+    </view>
+    <view class="operators">
+      <view bindtap="btnplus" class="btn {{operatorStatus[0]}} btnplus" style="height:{{operatorBtnHeight}}rpx;line-height:{{(operatorBtnHeight - 15)}}rpx">+</view>
+      <view bindtap="btnminus" class="btn {{operatorStatus[1]}} btnminus" style="height:{{operatorBtnHeight}}rpx;line-height:{{(operatorBtnHeight - 15)}}rpx">-</view>
+      <view bindtap="btnmulti" class="btn {{operatorStatus[2]}} btnmulti" style="height:{{operatorBtnHeight}}rpx;line-height:{{(operatorBtnHeight - 15)}}rpx">×</view>
+      <view bindtap="btndivide" class="btn {{operatorStatus[3]}} btndivide" style="height:{{operatorBtnHeight}}rpx;line-height:{{(operatorBtnHeight - 15)}}rpx">÷</view>
+    </view>
+    <view class="btnGroup">
+      <view bindtap="btnmode" class="btn btnmode" style="height:{{controlBtnHeight}}rpx;line-height:{{(controlBtnHeight - 15)}}rpx">模式</view>
+      <view bindtap="btnreplay" class="btn btnmode" style="height:{{controlBtnHeight}}rpx;line-height:{{(controlBtnHeight - 15)}}rpx">重置</view>
+      <view bindtap="showHint" class="btn btnmode" style="height:{{controlBtnHeight}}rpx;line-height:{{(controlBtnHeight - 15)}}rpx">提示</view>
+      <view bindtap="wanfa" class="btn btnmode" style="height:{{controlBtnHeight}}rpx;line-height:{{(controlBtnHeight - 15)}}rpx">
+        <text class="btn-text">玩法</text>
+      </view>
+    </view>
+  </view>
+  <modal bindtap="radiotap" cancelText="" class="mask" confirmText="" style="display:{{modeMaskStatus}};">
+    <view style="font-size:1rem;height:100px;padding:5% 0;text-align:left;z-index:999;">
+      <radio-group bindchange="radioChange" class="radio-group">
+        <view style="margin:15px 10px;">
+          <label class="radio"><radio checked="{{normalCheck}}" data-value="0" id="r1" value="0" />正常模式<text style="font-size:12px;">4个数字均小于10</text></label>
+        </view>
+        <view style="margin:15px 10px;">
+          <label class="radio"><radio checked="{{hardCheck}}" data-value="1" id="r2" value="1" />挑战模式<text style="font-size:12px;">至少有一个数字不小于10</text></label>
+        </view>
+      </radio-group>
+    </view>
+  </modal>
+  <view class="videomask" style="display:{{videomaskStatus}};">
+    <video autoplay="true" bindended="" customCache="false" src="{{helpvideoUrl}}" />
+  </view>
+</view>

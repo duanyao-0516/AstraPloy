@@ -1,0 +1,25 @@
+<block wx:if="{{logs.length}}">
+  <view class="chart_container">
+    <canvas bindtouchstart="touchHandler" canvasId="ringCanvas" class="ringchartCanvas" />
+  </view>
+  <scroll-view class="itemcontainer" scrollY="true">
+    <block wx:for="{{logs}}" wx:for-item="log" wx:for-index="$index">
+      <view class="log_item">
+        <text class="log_start">{{log.startTimeShow}}</text>
+        <text class="log_action">	 	{{log.action}} {{((log.action == '开始') ? '▷' : '◉')}} </text>
+        <text class="{{((log.name == '休息') ? 'log_name_rest' : 'log_name_work')}}">{{log.name}}</text>
+      </view>
+    </block>
+  </scroll-view>
+  <view class="clear">
+    <image bindtap="switchModal" class="deletelog" src="../../../images/delete1.png" />
+  </view>
+  <modal bindcancel="switchModal" bindconfirm="clearLog" cancelText="取消" confirmText="确定" hidden="{{modalHidden}}" title="清除所有记录？" />
+</block>
+<block wx:else>
+  <view class="nodata">
+    <image class="nodata_img" src="../../../images/nodata.png" />
+    <text class="nodata_text">暂无专注记录</text>
+  </view>
+</block>
+<toast bindchange="hideToast" hidden="{{toastHidden}}">已清空</toast>

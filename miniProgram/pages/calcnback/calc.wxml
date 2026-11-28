@@ -1,0 +1,364 @@
+<page-container bindbeforeenter="onBeforeEnter" bindbeforeleave="beforeleave" bindclickoverlay="onClickOverlay" bindenter="onEnter" bindleave="onLeave" class="page-container" closeOnSlideDown="{{false}}" duration="0" overlay="{{false}}" position="right" round="{{false}}" show="{{showContainer}}">
+  <block wx:if="{{(num &lt; abcde)}}">
+    <view class="container {{(isNightMode ? 'night-mode' : '')}}">
+      <view class="">
+        <view class="result">
+          <text class="result-item left">{{num}}/{{total}}</text>
+          <text class="result-item right">{{time}}</text>
+          <view bindtap="canvasswitch">
+            <block wx:if="{{isPenMode}}">
+              <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+            </block>
+            <block wx:else>
+              <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+            </block>
+          </view>
+        </view>
+      </view>
+      <view class="">
+        <view class="question">
+          <text class="question-item">{{canshu1}}</text>
+          <text class="question-item">{{operator}}</text>
+          <text class="question-item">{{canshu2}}</text>
+          <block wx:if="{{(tihao == 8)}}">
+            <text class="question-item">{{operator}}</text>
+          </block>
+          <block wx:if="{{(tihao == 8)}}">
+            <text class="question-item">{{canshu3}}</text>
+          </block>
+          <block wx:if="{{(tihao == 8)}}">
+            <text class="question-item">{{operator}}</text>
+          </block>
+          <block wx:if="{{(tihao == 8)}}">
+            <text class="question-item">{{canshu4}}</text>
+          </block>
+          <text class="question-item">=</text>
+          <text class="question-item">？</text>
+        </view>
+        <view class="hint {{(isNightMode ? 'night-mode' : '')}}" hidden="{{hideKeyboard}}" style="text-align:center;">
+          <text class="hint-text {{(isNightMode ? 'night-mode' : '')}}">请输入上{{moshi}}题的答案：</text>
+          <text class="answer-text {{(isNightMode ? 'night-mode' : '')}}">{{answer}}</text>
+        </view>
+      </view>
+      <block wx:for="{{tihaolist}}" wx:key="index">
+        <block wx:if="{{(item.tihao == tihao)}}">
+          <view class="tips">
+            <block wx:if="{{([6, 11, 15, 16].indexOf(item.tihao) === (-1))}}">
+              <view>合格：{{item.time1}}s 良好：{{item.time2}}s 优秀：{{item.time3}}s</view>
+            </block>
+            <block wx:else>
+              <view>
+                <block wx:if="{{(item.tihao == 6)}}">
+                  <text>允许误差范围：±1%
+</text>
+                </block>
+                <block wx:if="{{(item.tihao == 11)}}">
+                  <text>允许误差范围：±3%
+</text>
+                </block>
+                <block wx:if="{{(item.tihao == 15)}}">
+                  <text>允许误差范围：±5%
+</text>
+                </block>
+                <block wx:if="{{(item.tihao == 16)}}">
+                  <text>允许误差范围：±3%
+</text>
+                </block>
+                <text>合格：{{item.time1}}s  良好：{{item.time2}}s  优秀：{{item.time3}}s</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </block>
+      <view class="answer-input">
+        <input bindconfirm="handleConfirm" bindinput="inputAnswer" class="answer-input-item" confirmHold="true" focus="{{focus}}" placeholder="点击这里唤起原生键盘" type="digit" value="{{inputValue}}" />
+      </view>
+      <view bindtap="click" bindtouchend="confirmButtonEnd" bindtouchstart="confirmButtonStart" catchtouchmove="confirmButtonMove" class="btn_Suspension" data-tihao="{{tihao}}" id="enter" style="top:{{confirmButtonTop}}px;left:{{confirmButtonLeft}}px;">确定<block wx:if="{{(corner_data == 0)}}"><view /></block><block wx:else><view><view class="cornorMark"><text>{{corner_data}}</text></view></view></block></view>
+      <view bindtap="click" bindtouchend="restartButtonEnd" bindtouchstart="restartButtonStart" catchtouchmove="restartButtonMove" class="btn_Suspension" data-tihao="{{tihao}}" id="reback" style="top:{{restartButtonTop}}px;left:{{restartButtonLeft}}px;">重开</view>
+      <view class="kbbackground" hidden="{{(!hideKeyboard)}}" style="align-items:center;padding-left:2%;">
+        <text>请把第{{num}}题的答案记在心里，等到第{{(moshi + num)}}题出现时再作答。确保已经记住后并点击确定开始训练</text>
+      </view>
+      <view catchtouchmove="noTouch" class="keyboard" hidden="{{(isLoading || hideKeyboard)}}">
+        <view class="keyboard-flex">
+          <block wx:if="{{isPenMode}}">
+            <view bindtap="click" class="keyboard-item1 key-small" data-tihao="{{tihao}}" id="-">±</view>
+          </block>
+          <block wx:else>
+            <view bindtouchend="click" class="keyboard-item1 key-small" data-tihao="{{tihao}}" id="-">±</view>
+          </block>
+          <block wx:if="{{isPenMode}}">
+            <view bindtap="click" class="keyboard-item1 clear" data-tihao="{{tihao}}" id="clear">清空</view>
+          </block>
+          <block wx:else>
+            <view bindtouchend="click" class="keyboard-item1 clear" data-tihao="{{tihao}}" id="clear">清空</view>
+          </block>
+          <block wx:if="{{isPenMode}}">
+            <view bindtap="click" class="keyboard-item1 key1" data-tihao="{{tihao}}" id="delete">退格</view>
+          </block>
+          <block wx:else>
+            <view bindtouchend="click" class="keyboard-item1 key1" data-tihao="{{tihao}}" id="delete">退格</view>
+          </block>
+        </view>
+        <block wx:if="{{isReversedKeyboard}}">
+          <view class="keyboard-flex" style="padding-top:3%;">
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key7" data-tihao="{{tihao}}" id="7">7</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key7" data-tihao="{{tihao}}" id="7">7</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key8" data-tihao="{{tihao}}" id="8">8</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key8" data-tihao="{{tihao}}" id="8">8</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key9" data-tihao="{{tihao}}" id="9">9</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key9" data-tihao="{{tihao}}" id="9">9</view>
+            </block>
+          </view>
+          <view class="keyboard-flex">
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key4" data-tihao="{{tihao}}" id="4">4</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key4" data-tihao="{{tihao}}" id="4">4</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key5" data-tihao="{{tihao}}" id="5">5</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key5" data-tihao="{{tihao}}" id="5">5</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key6" data-tihao="{{tihao}}" id="6">6</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key6" data-tihao="{{tihao}}" id="6">6</view>
+            </block>
+          </view>
+          <view class="keyboard-flex">
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key1" data-tihao="{{tihao}}" id="1">1</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key1" data-tihao="{{tihao}}" id="1">1</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key2" data-tihao="{{tihao}}" id="2">2</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key2" data-tihao="{{tihao}}" id="2">2</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key3" data-tihao="{{tihao}}" id="3">3</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key3" data-tihao="{{tihao}}" id="3">3</view>
+            </block>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="keyboard-flex" style="padding-top:3%;">
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key1" data-tihao="{{tihao}}" id="1">1</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key1" data-tihao="{{tihao}}" id="1">1</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key2" data-tihao="{{tihao}}" id="2">2</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key2" data-tihao="{{tihao}}" id="2">2</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key3" data-tihao="{{tihao}}" id="3">3</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key3" data-tihao="{{tihao}}" id="3">3</view>
+            </block>
+          </view>
+          <view class="keyboard-flex">
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key4" data-tihao="{{tihao}}" id="4">4</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key4" data-tihao="{{tihao}}" id="4">4</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key5" data-tihao="{{tihao}}" id="5">5</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key5" data-tihao="{{tihao}}" id="5">5</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key6" data-tihao="{{tihao}}" id="6">6</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key6" data-tihao="{{tihao}}" id="6">6</view>
+            </block>
+          </view>
+          <view class="keyboard-flex">
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key7" data-tihao="{{tihao}}" id="7">7</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key7" data-tihao="{{tihao}}" id="7">7</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key8" data-tihao="{{tihao}}" id="8">8</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key8" data-tihao="{{tihao}}" id="8">8</view>
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <view bindtap="click" class="keyboard-item key9" data-tihao="{{tihao}}" id="9">9</view>
+            </block>
+            <block wx:else>
+              <view bindtouchend="click" class="keyboard-item key9" data-tihao="{{tihao}}" id="9">9</view>
+            </block>
+          </view>
+        </block>
+        <view class="keyboard-flex">
+          <block wx:if="{{isPenMode}}">
+            <view bindtap="click" class="keyboard-item key1" data-tihao="{{tihao}}" id=".">·</view>
+          </block>
+          <block wx:else>
+            <view bindtouchend="click" class="keyboard-item key1" data-tihao="{{tihao}}" id=".">·</view>
+          </block>
+          <block wx:if="{{isPenMode}}">
+            <view bindtap="click" class="keyboard-item key0" data-tihao="{{tihao}}" id="0">0</view>
+          </block>
+          <block wx:else>
+            <view bindtouchend="click" class="keyboard-item key0" data-tihao="{{tihao}}" id="0">0</view>
+          </block>
+          <block wx:if="{{isPenMode}}">
+            <view bindtap="click" class="keyboard-item key" data-tihao="{{tihao}}" id="enter">{{sbtn}}</view>
+          </block>
+          <block wx:else>
+            <view bindtouchend="click" class="keyboard-item key" data-tihao="{{tihao}}" id="enter">{{sbtn}}</view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="container {{(isNightMode ? 'night-mode' : '')}}">
+      <view class="result">
+        <view class="title-container">
+          <view class="title-text">{{title}}({{nback}}-back)</view>
+          <view bindtap="canvasswitch">
+            <block wx:if="{{(!isPenMode)}}">
+              <image bindtap="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+            </block>
+            <block wx:if="{{isPenMode}}">
+              <image bindtouchend="canvasswitch" class="caogao-icon" src="/images/caogao.png" />
+            </block>
+          </view>
+        </view>
+      </view>
+      <view class="practice-time">
+        <text>本次练习用时{{haoshi}}{{pingjia}}</text>
+      </view>
+      <scroll-view class="scroll-container" scrollY="true">
+        <block wx:if="{{(((((tihao != 8) &amp;&amp; (tihao != 6)) &amp;&amp; (tihao != 11)) &amp;&amp; (tihao != 16)) &amp;&amp; (tihao != 18))}}">
+          <view class="daan">
+            <view class="record-header">
+              <text class="question-col">题目</text>
+              <text class="equal-col" />
+              <text class="answer-col">正确答案</text>
+              <text class="user-answer-col">你的答案</text>
+            </view>
+            <block wx:for="{{list}}" wx:key="index">
+              <view class="record-row">
+                <text class="question-col"><text class="question-number">{{(index + 1)}}</text>{{item.a}}{{item.f}}{{item.b}}</text>
+                <text class="equal-col">=</text>
+                <text class="answer-col">{{item.d}}</text>
+                <text class="user-answer-col" style="color:{{((item.p == 1) ? '#096e3f' : 'red')}}">{{(item.c ? item.c : '未作答')}}{{item.e}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+        <block wx:if="{{(total == 15)}}">
+          <view class="daan">
+            <block wx:for="{{list.slice(10)}}" wx:key="index">
+              <view class="record-row">
+                <text class="question-col"><text class="question-number">{{(index + 11)}}</text>{{item.a}}{{item.f}}{{item.b}}</text>
+                <text class="equal-col">=</text>
+                <text class="answer-col">{{item.d}}</text>
+                <text class="user-answer-col" style="color:{{((item.p == 1) ? '#096e3f' : 'red')}}">{{(item.c ? item.c : '未作答')}}{{item.e}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+        <block wx:if="{{(tihao == 8)}}">
+          <view class="daan8">
+            <view class="record-header">
+              <text class="question-col">题目</text>
+              <text class="equal-col" />
+              <text class="answer-col">正确答案</text>
+              <text class="user-answer-col">你的答案</text>
+            </view>
+            <block wx:for="{{list}}" wx:key="index">
+              <view class="record-row">
+                <text class="question-col"><text class="question-number">{{(index + 1)}}</text>{{item.a}}{{operator}}{{item.b}}{{operator}}{{item.g}}{{operator}}{{item.h}}</text>
+                <text class="equal-col">=</text>
+                <text class="answer-col">{{item.d}}</text>
+                <text class="user-answer-col" style="color:{{((item.p == 1) ? '#096e3f' : 'red')}}">{{(item.c ? item.c : '未作答')}}{{item.e}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+        <block wx:if="{{((((tihao == 6) || (tihao == 11)) || (tihao == 16)) || (tihao == 18))}}">
+          <view class="daan">
+            <view class="record-header">
+              <text class="question-col">题目</text>
+              <text class="equal-col" />
+              <text class="answer-col">正确答案</text>
+              <text class="user-answer-col">你的答案</text>
+            </view>
+            <block wx:for="{{list}}" wx:key="index">
+              <view class="record-row">
+                <text class="question-col"><text class="question-number">{{(index + 1)}}</text>{{item.a}}{{item.f}}{{item.b}}</text>
+                <text class="equal-col">=</text>
+                <text class="answer-col">{{item.dx}}</text>
+                <text class="user-answer-col" style="color:{{((item.p == 1) ? '#096e3f' : 'red')}}">{{(item.c ? item.c : '未作答')}}{{item.e}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </scroll-view>
+      <view class="btnGroup">
+        <view bindtouchend="click" class="btn btnmode" data-tihao="{{tihao}}" id="reback">重来</view>
+        <view bindtouchend="click" class="btn btnmode" data-tihao="{{tihao}}" id="back">返回</view>
+      </view>
+    </view>
+  </block>
+  <block wx:if="{{(canvasshow == 1)}}">
+    <view class="tuya">
+      <view class="canvasbg" />
+      <view class="canvas_area">
+        <canvas bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" canvasId="myCanvas" class="myCanvas" disableScroll="true" />
+      </view>
+      <view class="canvas_tools">
+        <button bindtap="colorMenu" class="color menu" style="background-color:{{obvious}};" />
+        <view hidden="{{isColorSelect}}">
+          <view class="firstLine">
+            <button bindtap="hidecolor" class="color red" data-param="red" />
+            <button bindtap="hidecolor" class="color blue" data-param="blue" />
+            <button bindtap="hidecolor" class="color green" data-param="green" />
+            <button bindtap="hidecolor" class="color purple" data-param="purple" />
+            <button bindtap="hidecolor" class="color orange" data-param="orange" />
+            <button bindtap="hidecolor" class="color black" data-param="black" />
+          </view>
+        </view>
+        <image bindtap="clearAll" class="delete" src="../../images/delete.png" style="width:100rpx;height:100rpx;" />
+        <image bindtap="delCanvas" class="fanhui" src="../../images/fanhui.png" style="width:100rpx;height:100rpx;" />
+      </view>
+    </view>
+  </block>
+</page-container>
