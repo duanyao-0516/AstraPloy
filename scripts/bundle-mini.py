@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local Android WebView assets from the archived front end."""
+"""Build a v93 reference bundle for the JavaScript oracle and browser regression tests."""
 import argparse
 import json
 from pathlib import Path

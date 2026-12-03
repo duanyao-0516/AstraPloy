@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "AstraPloy"
-include(":app")
+include(":app", ":shared")

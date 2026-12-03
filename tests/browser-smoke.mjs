@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const shell = path.join(root, "app/src/main/assets/www");
+const shell = path.join(root, "tests/reference/www");
 const generated = fs.mkdtempSync(path.join(os.tmpdir(), "astra-web-test-"));
 const mime = {
   ".js": "text/javascript", ".html": "text/html", ".css": "text/css",

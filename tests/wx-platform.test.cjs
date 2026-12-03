@@ -4,7 +4,7 @@ const path = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const scriptPath = path.resolve(__dirname, '../app/src/main/assets/www/wx-platform.js');
+const scriptPath = path.resolve(__dirname, '../tests/reference/www/wx-platform.js');
 
 function fixture(overrides = {}) {
     const storage = new Map();

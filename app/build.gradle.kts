@@ -1,43 +1,5 @@
-import org.gradle.process.ExecOperations
-import javax.inject.Inject
-
 plugins {
-    id("com.android.application") version "9.3.3"
-}
-
-abstract class BundleMiniProgram : DefaultTask() {
-    @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDirectory: DirectoryProperty
-
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bundler: RegularFileProperty
-
-    @get:OutputDirectory
-    abstract val outputDirectory: DirectoryProperty
-
-    @get:Inject
-    abstract val execOperations: ExecOperations
-
-    @TaskAction
-    fun bundle() {
-        execOperations.exec {
-            commandLine(
-                "python3", bundler.get().asFile.absolutePath,
-                "--input", sourceDirectory.get().asFile.absolutePath,
-                "--output", outputDirectory.get().dir("www").asFile.absolutePath,
-            )
-        }
-    }
-}
-
-val bundleMiniProgram by tasks.registering(BundleMiniProgram::class) {
-    group = "build"
-    description = "Package the offline mini program as WebView assets."
-    sourceDirectory.set(rootProject.layout.projectDirectory.dir("miniProgram"))
-    bundler.set(rootProject.layout.projectDirectory.file("scripts/bundle-mini.py"))
-    outputDirectory.set(layout.buildDirectory.dir("generated/miniAssets"))
+    id("com.android.application")
 }
 
 val debugKey = rootProject.layout.projectDirectory.file(".local/signing/debug.keystore")
@@ -66,8 +28,8 @@ android {
         applicationId = "com.duanyao.astraploy"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 12
+        versionName = "0.3.4"
     }
 
     signingConfigs {
@@ -82,16 +44,7 @@ android {
     }
 }
 
-androidComponents.onVariants { variant ->
-    variant.sources.assets?.addGeneratedSourceDirectory(
-        bundleMiniProgram, BundleMiniProgram::outputDirectory,
-    )
-}
-
-tasks.named("preBuild") {
-    dependsOn(bundleMiniProgram)
-}
-
 dependencies {
-    implementation("androidx.webkit:webkit:1.18.0")
+    implementation(project(":shared"))
+    implementation("androidx.activity:activity-compose:1.11.0")
 }

@@ -65,6 +65,14 @@ if [[ ! -f "$key" || ! -f "$password" ]]; then
 fi
 
 unsigned="$project_dir/app/build/outputs/apk/release/app-release-unsigned.apk"
+# The release ships the KMP application. Catch a reintroduced v0.1 web bundle.
+jar_tool="${JAVA_HOME:+$JAVA_HOME/bin/}jar"
+if ! "$jar_tool" tf "$unsigned" | awk '
+    /^assets\/www\// || /\.(js|mjs|cjs|wxml|wxss)$/ { print "Unexpected web asset in APK: " $0 > "/dev/stderr"; found = 1 }
+    END { exit found ? 1 : 0 }
+'; then
+    exit 1
+fi
 "$build_tools/zipalign" -c 4 "$unsigned"
 temporary_apk="$(mktemp "$(dirname "$output")/.astraploy.XXXXXX")"
 "$build_tools/apksigner" sign --ks "$key" --ks-key-alias astraploy \

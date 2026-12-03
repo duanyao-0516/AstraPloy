@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const runtimePath = path.join(root, "app/src/main/assets/www/runtime.js");
+const runtimePath = path.join(root, "tests/reference/www/runtime.js");
 function loadCore() {
   assert.ok(fs.existsSync(runtimePath), "The page runtime is available");
   const scope = { window: {}, URLSearchParams };
